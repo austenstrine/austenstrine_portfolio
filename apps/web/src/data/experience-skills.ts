@@ -3,10 +3,9 @@
  * Reverse inheritance: detail → highlight → role (bubble up for match).
  * Siblings do not inherit sideways.
  *
- * Agents: `SKILL_TAG_DEFS` / `SKILL_TAGS` + tags on `experience.ts` highlights
- * are the tailor/match vocabulary + Skills-section SSOT (label + category).
- * Prefer editing tags/defs here and `experience.ts` over hardcoding skill lists
- * in `cv-content.ts` or section JSX — see `experience.ts` header.
+ * Agents: tag SSOT is `experience/skill-tags.json` (+ roles in
+ * `experience/roles.json`). Prefer editing JSON (or the admin HUD Save)
+ * over hardcoding skill lists in `cv-content.ts` or section JSX.
  *
  * Thin vs rich (same highlight node — both always exist):
  * - Collapsed UI → `summary` (thin / condensed).
@@ -17,90 +16,48 @@
  *   Do not “replace thin with rich” by deleting the short summary — they run in parallel.
  */
 
-export const SKILL_CATEGORIES = [
+import skillTagsJson from './experience/skill-tags.json';
+
+export const SKILL_CATEGORIES = skillTagsJson.categories as unknown as readonly [
 	'Frontend',
 	'Backend',
 	'Data & search',
 	'Mobile',
 	'Infrastructure',
 	'How I work',
-] as const;
+];
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
+export type SkillTagDef = {
+	id: string;
+	label: string;
+	category?: SkillCategory;
+};
+
 /**
- * Skill-tag SSOT: id (match / reverse-inherit), user-facing label, optional
- * homepage/CV category. Tags without `category` stay match vocabulary only.
- * Homepage `#skills` + CV skill grid derive groups from tags present on
+ * Skill-tag SSOT (JSON): id (match / reverse-inherit), user-facing label,
+ * optional homepage/CV category. Tags without `category` stay match vocabulary
+ * only. Homepage `#skills` + CV skill grid derive groups from tags present on
  * software professional experience (union), grouped by `category`.
  */
-export const SKILL_TAG_DEFS = [
-	// Frontend
-	{ id: 'nextjs', label: 'Next.js', category: 'Frontend' },
-	{ id: 'react', label: 'React', category: 'Frontend' },
-	{ id: 'typescript', label: 'TypeScript', category: 'Frontend' },
-	{ id: 'tailwind', label: 'Tailwind CSS', category: 'Frontend' },
-	{ id: 'mui', label: 'MUI', category: 'Frontend' },
-	{ id: 'html', label: 'HTML5', category: 'Frontend' },
-	{ id: 'css', label: 'CSS3', category: 'Frontend' },
-	{ id: 'chartjs', label: 'Chart.js', category: 'Frontend' },
-	{ id: 'javascript', label: 'JavaScript', category: 'Frontend' },
-	{ id: 'jquery', label: 'jQuery', category: 'Frontend' },
-	// Backend
-	{ id: 'nodejs', label: 'Node.js', category: 'Backend' },
-	{ id: 'nestjs', label: 'NestJS (Nest.js)', category: 'Backend' },
-	{ id: 'php', label: 'PHP', category: 'Backend' },
-	{ id: 'laravel', label: 'Laravel', category: 'Backend' },
-	{ id: 'api-integrations', label: 'REST APIs', category: 'Backend' },
-	{ id: 'prisma', label: 'Prisma', category: 'Backend' },
-	{ id: 'swagger', label: 'Swagger', category: 'Backend' },
-	{ id: 'stripe', label: 'Stripe', category: 'Backend' },
-	// Data & search
-	{ id: 'postgres', label: 'PostgreSQL (Postgres)', category: 'Data & search' },
-	{ id: 'mysql', label: 'MySQL', category: 'Data & search' },
-	{ id: 'mongodb', label: 'MongoDB', category: 'Data & search' },
-	{ id: 'elasticsearch', label: 'Elasticsearch', category: 'Data & search' },
-	{ id: 'opensearch', label: 'OpenSearch', category: 'Data & search' },
-	{ id: 'unbxd', label: 'Unbxd', category: 'Data & search' },
-	{ id: 'redis', label: 'Redis', category: 'Data & search' },
-	{ id: 'search', label: 'Search', category: 'Data & search' },
-	// Mobile
-	{ id: 'swift', label: 'Swift', category: 'Mobile' },
-	{ id: 'ios', label: 'iOS', category: 'Mobile' },
-	{ id: 'sqlite', label: 'SQLite', category: 'Mobile' },
-	{ id: 'dart', label: 'Dart', category: 'Mobile' },
-	{ id: 'flutter', label: 'Flutter', category: 'Mobile' },
-	{ id: 'mobile', label: 'Mobile', category: 'Mobile' },
-	// Infrastructure
-	{ id: 'aws', label: 'AWS', category: 'Infrastructure' },
-	{ id: 'ubuntu', label: 'Ubuntu', category: 'Infrastructure' },
-	{ id: 'apache', label: 'Apache', category: 'Infrastructure' },
-	{ id: 'bash', label: 'Bash', category: 'Infrastructure' },
-	{ id: 'git', label: 'Git', category: 'Infrastructure' },
-	{ id: 'ci-cd', label: 'CI/CD', category: 'Infrastructure' },
-	{ id: 'devops', label: 'DevOps', category: 'Infrastructure' },
-	// How I work (labels migrate CV soft-skill copy)
-	{ id: 'delivery', label: 'Unsupervised ownership', category: 'How I work' },
-	{ id: 'product-collaboration', label: 'Product-owner communication', category: 'How I work' },
-	{ id: 'mentorship', label: 'Junior mentorship', category: 'How I work' },
-	// Match vocabulary only (no Skills-section category)
-	{ id: 'support', label: 'Support' },
-	{ id: 'full-stack', label: 'Full-stack' },
-	{ id: 'ecommerce', label: 'E-commerce' },
-	{ id: 'seniority', label: 'Seniority' },
-	{ id: 'cs-foundation', label: 'CS foundation' },
-	{ id: 'python', label: 'Python' },
-	{ id: 'java', label: 'Java' },
-	{ id: 'cpp', label: 'C++' },
-	{ id: 'ops', label: 'Operations' },
-	{ id: 'sales', label: 'Sales' },
-	{ id: 'theater', label: 'Theater' },
-	{ id: 'education', label: 'Education' },
-	{ id: 'leadership', label: 'Leadership' },
-] as const;
+export const SKILL_TAG_DEFS: readonly SkillTagDef[] = skillTagsJson.tags.map(
+	(tag) => {
+		if(tag.category) {
+			return {
+				id: tag.id,
+				label: tag.label,
+				category: tag.category as SkillCategory,
+			};
+		}
+		return {
+			id: tag.id,
+			label: tag.label,
+		};
+	},
+);
 
-export type SkillTagDef = (typeof SKILL_TAG_DEFS)[number];
-export type SkillTag = SkillTagDef['id'];
+export type SkillTag = (typeof skillTagsJson.tags)[number]['id'];
 
 export const SKILL_TAGS: readonly SkillTag[] = SKILL_TAG_DEFS.map(
 	(def) => def.id,
@@ -135,7 +92,7 @@ export function skillGroupsFromPresentTags(
 	for(const category of SKILL_CATEGORIES) {
 		const labels: string[] = [];
 		for(const def of SKILL_TAG_DEFS) {
-			if(!('category' in def) || def.category !== category) {
+			if(!def.category || def.category !== category) {
 				continue;
 			}
 			if(!have.has(def.id)) {

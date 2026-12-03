@@ -2,13 +2,14 @@
  * Shared CV chrome copy (summary paragraphs + skill groups).
  *
  * Agents — preferred pattern:
- * - Job / role bullets and education narratives: `experience.ts` (SSOT).
+ * - Job / role bullets and education narratives: `experience/roles.json` (SSOT)
+ *   via `experience.ts` loaders.
  * - `/cv` must render experience from `professionalExperience` filters
  *   (`cvPrimaryExperienceRoles`, `cvAdditionalExperienceRoles`,
  *   `educationExperienceRoles`, `extracurricularExperienceRoles`), not
  *   hardcoded `<li>` job lists in `CvDocument.tsx`.
- * - Skill groups: derived from experience skill tags (`SKILL_TAG_DEFS` in
- *   `experience-skills.ts`) — do not hardcode a parallel skill list here.
+ * - Skill groups: derived from experience skill tags (`experience/skill-tags.json`
+ *   via `experience-skills.ts`) — do not hardcode a parallel skill list here.
  * - Verbosity: CV-complete rich **details**; keep highlight **summaries** thin
  *   (collapsed). Fill lorem details from CV / `additional-details.txt`.
  */

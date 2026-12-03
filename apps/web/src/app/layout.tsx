@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { BackendDownBanner } from '../components/BackendDownBanner';
+import { ExperienceAdminHud } from '../components/experience-admin/ExperienceAdminHud';
 import { JsonLd } from '../components/JsonLd';
 import {
 	SITE_DESCRIPTION,
@@ -99,6 +100,7 @@ export default function RootLayout({
 				/>
 				<BackendDownBanner />
 				{children}
+				<ExperienceAdminHud />
 			</body>
 		</html>
 	);

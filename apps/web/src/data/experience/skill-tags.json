@@ -1,0 +1,274 @@
+{
+	"categories": [
+		"Frontend",
+		"Backend",
+		"Data & search",
+		"Mobile",
+		"Infrastructure",
+		"How I work"
+	],
+	"tags": [
+		{
+			"id": "nextjs",
+			"label": "Next.js",
+			"category": "Frontend"
+		},
+		{
+			"id": "react",
+			"label": "React",
+			"category": "Frontend"
+		},
+		{
+			"id": "typescript",
+			"label": "TypeScript",
+			"category": "Frontend"
+		},
+		{
+			"id": "tailwind",
+			"label": "Tailwind CSS",
+			"category": "Frontend"
+		},
+		{
+			"id": "mui",
+			"label": "MUI",
+			"category": "Frontend"
+		},
+		{
+			"id": "html",
+			"label": "HTML5",
+			"category": "Frontend"
+		},
+		{
+			"id": "css",
+			"label": "CSS3",
+			"category": "Frontend"
+		},
+		{
+			"id": "chartjs",
+			"label": "Chart.js",
+			"category": "Frontend"
+		},
+		{
+			"id": "javascript",
+			"label": "JavaScript",
+			"category": "Frontend"
+		},
+		{
+			"id": "jquery",
+			"label": "jQuery",
+			"category": "Frontend"
+		},
+		{
+			"id": "nodejs",
+			"label": "Node.js",
+			"category": "Backend"
+		},
+		{
+			"id": "nestjs",
+			"label": "NestJS (Nest.js)",
+			"category": "Backend"
+		},
+		{
+			"id": "php",
+			"label": "PHP",
+			"category": "Backend"
+		},
+		{
+			"id": "laravel",
+			"label": "Laravel",
+			"category": "Backend"
+		},
+		{
+			"id": "api-integrations",
+			"label": "REST APIs",
+			"category": "Backend"
+		},
+		{
+			"id": "prisma",
+			"label": "Prisma",
+			"category": "Backend"
+		},
+		{
+			"id": "swagger",
+			"label": "Swagger",
+			"category": "Backend"
+		},
+		{
+			"id": "stripe",
+			"label": "Stripe",
+			"category": "Backend"
+		},
+		{
+			"id": "postgres",
+			"label": "PostgreSQL (Postgres)",
+			"category": "Data & search"
+		},
+		{
+			"id": "mysql",
+			"label": "MySQL",
+			"category": "Data & search"
+		},
+		{
+			"id": "mongodb",
+			"label": "MongoDB",
+			"category": "Data & search"
+		},
+		{
+			"id": "elasticsearch",
+			"label": "Elasticsearch",
+			"category": "Data & search"
+		},
+		{
+			"id": "opensearch",
+			"label": "OpenSearch",
+			"category": "Data & search"
+		},
+		{
+			"id": "unbxd",
+			"label": "Unbxd",
+			"category": "Data & search"
+		},
+		{
+			"id": "redis",
+			"label": "Redis",
+			"category": "Data & search"
+		},
+		{
+			"id": "search",
+			"label": "Search",
+			"category": "Data & search"
+		},
+		{
+			"id": "swift",
+			"label": "Swift",
+			"category": "Mobile"
+		},
+		{
+			"id": "ios",
+			"label": "iOS",
+			"category": "Mobile"
+		},
+		{
+			"id": "sqlite",
+			"label": "SQLite",
+			"category": "Mobile"
+		},
+		{
+			"id": "dart",
+			"label": "Dart",
+			"category": "Mobile"
+		},
+		{
+			"id": "flutter",
+			"label": "Flutter",
+			"category": "Mobile"
+		},
+		{
+			"id": "mobile",
+			"label": "Mobile",
+			"category": "Mobile"
+		},
+		{
+			"id": "aws",
+			"label": "AWS",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "ubuntu",
+			"label": "Ubuntu",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "apache",
+			"label": "Apache",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "bash",
+			"label": "Bash",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "git",
+			"label": "Git",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "ci-cd",
+			"label": "CI/CD",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "devops",
+			"label": "DevOps",
+			"category": "Infrastructure"
+		},
+		{
+			"id": "delivery",
+			"label": "Unsupervised ownership",
+			"category": "How I work"
+		},
+		{
+			"id": "product-collaboration",
+			"label": "Product-owner communication",
+			"category": "How I work"
+		},
+		{
+			"id": "mentorship",
+			"label": "Junior mentorship",
+			"category": "How I work"
+		},
+		{
+			"id": "support",
+			"label": "Support"
+		},
+		{
+			"id": "full-stack",
+			"label": "Full-stack"
+		},
+		{
+			"id": "ecommerce",
+			"label": "E-commerce"
+		},
+		{
+			"id": "seniority",
+			"label": "Seniority"
+		},
+		{
+			"id": "cs-foundation",
+			"label": "CS foundation"
+		},
+		{
+			"id": "python",
+			"label": "Python"
+		},
+		{
+			"id": "java",
+			"label": "Java"
+		},
+		{
+			"id": "cpp",
+			"label": "C++"
+		},
+		{
+			"id": "ops",
+			"label": "Operations"
+		},
+		{
+			"id": "sales",
+			"label": "Sales"
+		},
+		{
+			"id": "theater",
+			"label": "Theater"
+		},
+		{
+			"id": "education",
+			"label": "Education"
+		},
+		{
+			"id": "leadership",
+			"label": "Leadership"
+		}
+	]
+}

@@ -7,6 +7,7 @@ import { HealthModule } from './modules/health/health.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { CheckoutModule } from './modules/checkout/checkout.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ExperienceAdminModule } from './modules/experience-admin/experience-admin.module';
 import { ProjectsModule } from './modules/projects/projects.module';
 import { RoadmapModule } from './modules/roadmap/roadmap.module';
 
@@ -34,6 +35,7 @@ function defaultThrottleLimit(): number {
 		HealthModule,
 		ProjectsModule,
 		RoadmapModule,
+		ExperienceAdminModule,
 		CatalogModule,
 		CheckoutModule,
 		NotificationsModule,
