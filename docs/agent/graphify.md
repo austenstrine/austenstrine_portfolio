@@ -25,9 +25,9 @@ Prefer incremental ensure — **not** a full rebuild every time:
 | `npm prepare` | Same install on `npm install` / land |
 | `ops/tooling/git-hooks/post-merge` + `post-checkout` | After merge/checkout. Install links `.git/hooks` **and**, when Cursor `core.hooksPath` → agent-hooks, adds `post-*` → `.dispatcher` (stock overlay only has commit-msg/prepare-commit-msg; without those entries post-* never runs). Proof marker: `graphify-out/.agent_graphify_last_hook` |
 
-Stamp is vs **git HEAD** (SHA), not file mtime — `graphify update` does not always bump `graph.json` mtime. AST-only; no API key. `graphify-out/` stays gitignored.
+Stamp is vs **git HEAD** (SHA), not file mtime — `graphify update` does not always bump `graph.json` mtime. AST-only; no API key. `graphify-out/` stays **gitignored**, but must **not** be in `.cursorignore` — Cursor sandbox needs read/write there for ensure/query (see `docs/agent/graphify-agent-usability.md` if friction returns).
 
-**Soft-fail:** `graphify-ensure.sh` exits **0** on rebuild errors (upstream `graphifyy` TypeError / `Rebuild failed`, missing `tree_sitter_sql` warnings alone are non-fatal). Leaves stamp untouched so the next ensure retries. Git post-merge/post-checkout never fail the merge.
+**Soft-fail:** `graphify-ensure.sh` exits **0** on rebuild errors (upstream `graphifyy` TypeError / `Rebuild failed`, missing `tree_sitter_sql` warnings alone are non-fatal). Leaves stamp untouched so the next ensure retries. Git post-merge/post-checkout never fail the merge. Agents: prefer `./bin/agent-cli graphify --json` and check `usable` / `graphPresent` before `query` — soft-exit 0 is not a healthy graph.
 
 CLI install (host): `uv tool install 'graphifyy[sql]' --force` (or upgrade) — silences SQL extractor warn; does not replace the soft-fail wrapper.
 
