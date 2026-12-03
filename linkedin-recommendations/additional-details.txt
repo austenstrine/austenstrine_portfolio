@@ -48,3 +48,9 @@ with the seasons - previously they just had to call one of the programmers and t
 On plumbersstock I built a system that allowed me to push a "cookie/session clear" to clients so that problems that
 were caused by stale cookies or session data could be wiped before they happened.
 
+At Lumber Marketplace, nextjs, nestjs, opensearch, tailwind, mui, and stripe were all skills I used on the job.
+The stack was initially Next/Nest with TS on the backend and JS/mui on the frontend, and that all got transitioned
+to Next/Nest with TS on both backend and frontend, and tailwindcss plus a custom component library on the frontend.
+AWS was also used at that position, which is where opensearch came in - I was the search guy since I already had
+experience with elasticsearch at plumbersstock.
+

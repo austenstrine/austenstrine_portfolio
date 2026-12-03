@@ -5,6 +5,22 @@ import {
 	type SkillTag,
 } from './experience-skills';
 
+/**
+ * SSOT for resume/experience copy (agents — prefer this pattern):
+ * - Edit roles/highlights HERE (and skill tags in `experience-skills.ts`).
+ * - `/cv` (`CvDocument`), timeline print, and tailored `/for` must read from
+ *   `professionalExperience` — do not hardcode duplicate job bullets in the CV.
+ * - Verbosity target = full CV: expanding+selecting every node then printing
+ *   should match `/cv`. Prefer CV-length **detail** text; keep **summary** thin.
+ * - Thin ‖ rich on every highlight: collapsed UI uses `summary`; expanded UI and
+ *   print use rich `details` (`thinHighlight` / `richHighlight` in experience-skills).
+ *   Filling a leaf means writing rich detail — do not erase the thin summary.
+ * - Source notes / long-form memory: `linkedin-recommendations/additional-details.txt`
+ *   (fold into highlights here; do not leave truth only in that file).
+ * - `cv-content.ts` keeps summary paragraphs + skill groups; job/education
+ *   narratives live in this tree.
+ */
+
 export type ExperienceKind = 'software' | 'non-software';
 
 /** Timeline facet separate from software/non-software; AND’d with kind includes. */
@@ -75,7 +91,26 @@ export const professionalExperience: ExperienceRole[] = [
 		organization: 'Lumber Marketplace',
 		dates: 'Jan 2024 – Jun 2025 · 1 yr 6 mos',
 		location: 'Remote · Columbia, TN',
-		tags: ['full-stack', 'delivery', 'postgres', 'prisma', 'bash', 'api-integrations'],
+		tags: [
+			'full-stack',
+			'delivery',
+			'postgres',
+			'prisma',
+			'bash',
+			'api-integrations',
+			'nextjs',
+			'nestjs',
+			'typescript',
+			'react',
+			'javascript',
+			'aws',
+			'opensearch',
+			'tailwind',
+			'mui',
+			'stripe',
+			'search',
+			'ci-cd',
+		],
 		highlights: [
 			richHighlight(
 				'lumber-h0',
@@ -87,29 +122,70 @@ export const professionalExperience: ExperienceRole[] = [
 				'lumber-h1',
 				'Built Prisma generators that synthesized class suites (DTOs, entities, validators, Swagger) for…',
 				'Built Prisma generators that synthesized class suites (DTOs, entities, validators, Swagger) for every model, plus helpers to coerce DTO data into Prisma clauses.',
-				['api-integrations', 'full-stack'],
+				['api-integrations', 'full-stack', 'prisma', 'swagger', 'nestjs', 'typescript'],
 			),
-			thinHighlight(
+			richHighlight(
 				'lumber-h2',
-				'Rebuilt the core Product feature on frontend and backend.',
-				['full-stack'],
+				'Rebuilt the core Product feature on frontend and backend on the Next.js / NestJS stack.',
+				'Rebuilt the core Product feature end-to-end on frontend and backend. Product work ran on Next.js and NestJS as part of owning catalog/product surfaces across the stack.',
+				['full-stack', 'nextjs', 'nestjs', 'typescript', 'react'],
 			),
 			richHighlight(
 				'lumber-h3',
 				'Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.',
 				'Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.',
-				['bash', 'devops'],
+				['bash', 'devops', 'postgres'],
 			),
 			richHighlight(
 				'lumber-h4',
 				'Worked without a CTO, reporting to the owners.',
 				'Worked without a CTO, reporting to the owners. I showed ownership and initiative that compensated for the team’s lack of technical direction.',
-				['delivery'],
+				['delivery', 'product-collaboration'],
 			),
-			thinHighlight(
+			richHighlight(
 				'lumber-h5',
 				'Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.',
+				'Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.',
 				['delivery'],
+			),
+			richHighlight(
+				'lumber-h6',
+				'Owned the Next/Nest stack transition from JS/MUI frontend to TypeScript/Tailwind + custom components.',
+				'At Lumber Marketplace the stack started as Next.js / NestJS with TypeScript on the backend and JavaScript with MUI on the frontend. I helped move that to Next.js / NestJS with TypeScript on both backend and frontend, plus Tailwind CSS and a custom component library on the frontend.',
+				[
+					'nextjs',
+					'nestjs',
+					'typescript',
+					'javascript',
+					'react',
+					'mui',
+					'tailwind',
+					'full-stack',
+				],
+			),
+			richHighlight(
+				'lumber-h7',
+				'Owned search on AWS OpenSearch, applying Elasticsearch experience from GO Green / plumbersstock.com.',
+				'AWS was part of the Lumber Marketplace platform; OpenSearch was the search stack. I was the search person there because I already had Elasticsearch experience from plumbersstock.com at GO Green Enterprises.',
+				[
+					'aws',
+					'opensearch',
+					'search',
+					'elasticsearch',
+					'api-integrations',
+				],
+			),
+			richHighlight(
+				'lumber-h8',
+				'Used Stripe on marketplace payment / checkout flows.',
+				'Used Stripe on marketplace payment and checkout flows at Lumber Marketplace.',
+				['stripe', 'api-integrations', 'ecommerce'],
+			),
+			richHighlight(
+				'lumber-h9',
+				'Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping.',
+				'Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping on the Lumber Marketplace stack.',
+				['aws', 'ci-cd', 'devops', 'delivery'],
 			),
 		],
 	},
@@ -155,37 +231,37 @@ export const professionalExperience: ExperienceRole[] = [
 				'gogreen-h0',
 				'Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).',
 				'Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).',
-				['ecommerce', 'php', 'laravel'],
+				['ecommerce', 'php', 'laravel', 'javascript', 'jquery', 'css'],
 			),
 			richHighlight(
 				'gogreen-h1',
 				'Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).',
 				'Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).',
-				['mobile', 'ios', 'swift', 'ecommerce'],
+				['mobile', 'ios', 'swift', 'sqlite', 'ecommerce'],
 			),
 			richHighlight(
 				'gogreen-h2',
 				'Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized…',
 				'Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation.',
-				['api-integrations', 'search', 'ecommerce'],
+				['api-integrations', 'search', 'elasticsearch', 'unbxd', 'ecommerce'],
 			),
 			richHighlight(
 				'gogreen-h3',
 				'Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch…',
 				'Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast.',
-				['api-integrations', 'search', 'ecommerce'],
+				['api-integrations', 'search', 'elasticsearch', 'unbxd', 'ecommerce'],
 			),
 			richHighlight(
 				'gogreen-h4',
 				'Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.',
 				'Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.',
-				['api-integrations', 'search'],
+				['api-integrations', 'search', 'elasticsearch', 'chartjs'],
 			),
 			richHighlight(
 				'gogreen-h5',
 				'Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB).',
 				'Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB). Mentored junior developers; helped establish pull-request culture.',
-				['mentorship', 'mongodb', 'mysql', 'bash', 'devops'],
+				['mentorship', 'mongodb', 'mysql', 'bash', 'devops', 'apache', 'ubuntu', 'git'],
 			),
 			richHighlight(
 				'gogreen-h6',
@@ -215,13 +291,13 @@ export const professionalExperience: ExperienceRole[] = [
 				'gogreen-h10',
 				'On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths…',
 				'On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths and diagnose issues customers could not describe—including reports days after the fact.',
-				['ecommerce'],
+				['ecommerce', 'product-collaboration'],
 			),
 			richHighlight(
 				'gogreen-h11',
 				'On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.',
 				'On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.',
-				['ecommerce'],
+				['ecommerce', 'product-collaboration'],
 			),
 			richHighlight(
 				'gogreen-h12',
@@ -233,11 +309,13 @@ export const professionalExperience: ExperienceRole[] = [
 				'gogreen-h13',
 				'Also used Dart/Flutter, TypeScript, Node.js, and React during this period.',
 				'Also used Dart/Flutter, TypeScript, Node.js, and React during this period.',
-				['typescript', 'nodejs', 'react'],
+				['typescript', 'nodejs', 'react', 'flutter', 'dart', 'mobile'],
 			),
-			thinHighlight(
+			richHighlight(
 				'gogreen-h14',
 				'Maintained decades-old production systems that the company still depended on.',
+				'Maintained decades-old production systems that the company still depended on.',
+				['delivery', 'seniority'],
 			),
 		],
 	},
@@ -286,7 +364,7 @@ export const professionalExperience: ExperienceRole[] = [
 				'edu-swatc-h0',
 				'Certified proficiency in C++, Python, Java, and Swift.',
 				'Certified proficiency in C++, Python, Java, and Swift.',
-				['mobile', 'ios', 'swift'],
+				['mobile', 'ios', 'swift', 'cpp', 'python', 'java', 'cs-foundation'],
 			),
 		],
 	},
@@ -304,17 +382,23 @@ export const professionalExperience: ExperienceRole[] = [
 				'First student of brother Brenton Strine\'s Refcode coding bootcamp (used to test curriculum flow and…',
 				'First student of brother Brenton Strine\'s Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties).',
 			),
-			thinHighlight(
+			richHighlight(
 				'edu-refcode-h1',
 				'Core project: rock-paper-scissors web game (posted to GitHub November 2016).',
+				'Core project: rock-paper-scissors web game (posted to GitHub November 2016).',
+				['javascript', 'git'],
 			),
-			thinHighlight(
+			richHighlight(
 				'edu-refcode-h2',
 				'Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.',
+				'Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.',
+				['html', 'css', 'javascript', 'git'],
 			),
-			thinHighlight(
+			richHighlight(
 				'edu-refcode-h3',
 				'By early 2017 had progressed to formal C++ coursework and fluent technical discussion.',
+				'By early 2017 had progressed to formal C++ coursework and fluent technical discussion.',
+				['cpp', 'cs-foundation'],
 			),
 		],
 	},
@@ -357,13 +441,15 @@ export const professionalExperience: ExperienceRole[] = [
 		location: 'Cedar City, UT',
 		tags: ['support', 'devops'],
 		highlights: [
-			thinHighlight(
+			richHighlight(
 				'infowest-h0',
-				'Troubleshot Ubiquiti WISP equipment at customer and tower levels; router setup, PPPoE, IMAP/POP email, VoIP ATA.',
+				'Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.',
+				'Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.',
 				['support', 'devops'],
 			),
-			thinHighlight(
+			richHighlight(
 				'infowest-h1',
+				'Built an internal troubleshooting flow app (WISP-T) that reached beta.',
 				'Built an internal troubleshooting flow app (WISP-T) that reached beta.',
 				['support', 'devops'],
 			),
@@ -706,6 +792,16 @@ export const educationExperienceRoles = professionalExperience.filter(
 
 export const extracurricularExperienceRoles = professionalExperience.filter(
 	(role) => role.category === 'extracurricular',
+);
+
+/** `/cv` primary Experience section — software professional roles only. */
+export const cvPrimaryExperienceRoles = professionalExperience.filter(
+	(role) => role.kind === 'software' && role.category === 'professional',
+);
+
+/** `/cv` Additional Experience table — non-software professional roles. */
+export const cvAdditionalExperienceRoles = professionalExperience.filter(
+	(role) => role.kind === 'non-software' && role.category === 'professional',
 );
 
 export {

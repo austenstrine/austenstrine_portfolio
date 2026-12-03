@@ -12,6 +12,10 @@ One homepage shell (`HomepageShell`). `/` = default tailor. `/for/[slug]` = same
    - `skillSet` (`SkillTag[]` from `experience-skills.ts`)
    - optional `preExpandHighlightIds` (default = reverse-inheritance match on `skillSet`)
 3. Tag experience highlights/details in `experience.ts` so match can find them.
+   **SSOT:** job/education narrative lives in `experience.ts` at CV verbosity;
+   `/cv` reads those roles — do not hardcode parallel bullets in `CvDocument.tsx`.
+   **Thin ‖ rich:** collapsed UI = `summary`; expanded/print = rich `details`
+   (parallel on one highlight — fill detail without deleting the thin summary).
 4. Unknown slug → **404** (`notFound()`), not silent default home.
 
 ## Schema sketch
