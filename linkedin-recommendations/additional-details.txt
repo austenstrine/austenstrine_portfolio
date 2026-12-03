@@ -1,0 +1,50 @@
+At gogreen I was responsible for normalizing product data for plumbersstock.com and feeding it into the unbxd api. 
+I was also responsible for keeping the unbxd script updated, functional, and compatible with other scripts on the 
+site. A previous coworker was responsible for search done in-house through elasticsearch, and he didn't do a good 
+job, so they transitioned to unbxd for plumbersstock.com. He'd trained me on elasticsearch, so when he left I 
+inherited elasticsearch and unbxd. Elasticsearch was still used for other sites such as adamsandco.net, and I was 
+able to get it working regularly and reliably enough that it was stable and fast. I also built in some reports 
+tools that used elasticsearch indexes to pull sales and inventory data and visualize them with chart.js.
+
+The product data in plumbersstock was in mongodb. When I got there, they were still using zizaco/mongolid as their
+ODM, but they needed to upgrade to a version of php that didn't use ext-mongo any more, and zizaco/mongolid was 
+only compatible with ext-mongo, and was abandoned. So I implemented the transition to leroy-merlin-br/mongolid and 
+made sure the whole system that everyone was used to programming with still worked exactly as before (seamlessly) 
+by putting a light zizaco-like ODM wrapper around the leroy-merlin ODM. That was the priority at the time - they 
+needed to upgrade php without completely updating every line of code in the site that used the old mongolid in a 
+mongolid way. (That meant changing to jenssegers/mongodb wasn't an option.)
+
+I put a lot of work into optimizing the way this wrapper accessed documents (including making true select-style 
+document retreival an option), and got it performing about 9x faster than the original zizaco. (Not the hardest 
+task, to be fair, and it still didn't really compete with MySQL for speed, but the data in MySQL was like...raw 
+sql/csv data dumped regularly from Epicor Eclipse, so it was a total mess and was only a copy of a copy of the 
+source of truth.)
+
+The way we referenced classes in the custom laravel app at the foundation of plumbersstock.com and adamsandco.net
+was through the app helper (e.g. app('Product')->where(<and so on>)). I ran some tests and found out that every
+time we referenced a class, we were also initializing an empty/default instance of that class, which sometimes was
+an extremely heavy operation involving databases. The pattern was everywhere in the codebase, and I couldn't really
+ask everyone to stop writing code that way (neither did I have the authority). So instead I extended all the classes 
+we most often called with app to have a static singleton of that first created instance, and that singleton was used 
+every time the app helper was used. I made sure if you actually did need a fresh instance, you could do 
+app('Product')->fresh() to get one (I mean, you could also do like `new app('Product)::class`, but I thought 
+->fresh() was cleaner, prettier, and worked better with the style/purpose of the app helper). It improved the speed 
+of the backend by about 20% in aggregate, according to my benchmarks. Later on, I think I ended up discovering that 
+cloning that singleton was cheap enough that I could just do that every time instead of relying on ->fresh()
+
+I also built a benchmark and logging suite to prove that it was faster.
+
+I built a cache ORM class for Redis that allowed us to use Redis to speed up identical backend operations by caching 
+them with remember/set/get/delete operations. This sped up certain pages by 5x-7x original pageload speeds.
+
+On adamsandco I built a session click recorder admin tool that allowed adamsandco CRM to view sessions that 
+customers had on the site, and see what they may or may not have been doing wrong, and to see what exactly was 
+broken if the customer was not able to successfully describe the difficulty they were having, particularly for
+situations when a customer calls days later to report that they had issues "back then".
+
+On adamsandco, I built an admin tool that allowed them to change the layout and content of the homepage as needed 
+with the seasons - previously they just had to call one of the programmers and tell them what to do 9x+ a year.
+
+On plumbersstock I built a system that allowed me to push a "cookie/session clear" to clients so that problems that
+were caused by stale cookies or session data could be wiped before they happened.
+

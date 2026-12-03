@@ -16,15 +16,19 @@ export const SITE_EXPERIENCE_PRINT_TITLE = `${SITE_FILE_STEM}-Experience`;
 export const SITE_TITLE =
 	'Austen Strine | Senior Product, Catalog, and Search Software Engineer';
 
+/** Location-oriented status tag (hero, CV, contact, meta). */
+export const SITE_LOCATION_TAG =
+	'Murray, Utah · Available to work in January 2027';
+
 export const SITE_DESCRIPTION =
-	'Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. Based in Parowan, Utah; in Murray Mondays and Tuesdays; relocating to Murray full-time in January 2027.';
+	`Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. ${SITE_LOCATION_TAG}.`;
 
 export const SITE_HEADLINE =
 	'Senior Product, Catalog, and Search Software Engineer';
 
 /** Default hero self-description (untailored `/`). */
 export const SITE_BLURB =
-	'I\'m a Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. I live in Parowan, Utah. I\'m in Murray Mondays and Tuesdays, and I\'m moving there full-time in January 2027. I\'m open to on-site and hybrid roles in the Salt Lake Valley.';
+	`I'm a Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. ${SITE_LOCATION_TAG}. I'm open to on-site and hybrid roles in the Salt Lake Valley.`;
 
 export const SITE_OG_IMAGE = '/pp1_sq_sm.jpg';
 
@@ -51,7 +55,7 @@ export const personJsonLd = {
 	jobTitle: 'Senior Product, Catalog, and Search Software Engineer',
 	homeLocation: {
 		'@type': 'Place',
-		name: 'Parowan, Utah',
+		name: 'Murray, Utah',
 	},
 	description: SITE_DESCRIPTION,
 	sameAs: [SITE_LINKEDIN, SITE_GITHUB],

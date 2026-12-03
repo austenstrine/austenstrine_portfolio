@@ -4,6 +4,7 @@ import { CdnImg } from '../CdnImg';
 import { NavigatePersistentArrow } from '../catalog/NavigatePersistentArrow';
 import { PILL_CTA_BASE_CLASS } from '../catalog/pillCta';
 import { useHomepageTailor } from '../../lib/homepage-tailor';
+import { SITE_LOCATION_TAG } from '../../lib/site';
 
 export function HeroSection() {
 	const { headline, blurb } = useHomepageTailor();
@@ -14,9 +15,7 @@ export function HeroSection() {
 				relative
 				rounded-none
 				sm:rounded-3xl
-				bg-gradient-to-br
-				from-sky
-				to-asgreen
+				bg-asgreen
 				flex
 				min-h-dvh
 				items-center
@@ -66,7 +65,7 @@ export function HeroSection() {
 							text-white/80
 						"
 					>
-						Parowan, Utah · Murray in January 2027
+						{SITE_LOCATION_TAG}
 					</p>
 					<h1
 						className="
@@ -142,7 +141,7 @@ export function HeroSection() {
 							`}
 							href="#featured-build"
 						>
-							Explore a demo of my skills
+							Explore a demo of my agentic skills
 							<NavigatePersistentArrow />
 						</a>
 						<a

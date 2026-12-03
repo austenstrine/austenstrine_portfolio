@@ -5,7 +5,7 @@ import {
 	type SkillTag,
 } from './experience-skills';
 import { professionalExperience } from './experience';
-import { SITE_BLURB, SITE_HEADLINE } from '../lib/site';
+import { SITE_BLURB, SITE_HEADLINE, SITE_LOCATION_TAG } from '../lib/site';
 
 function experienceHighlightsById(): Map<string, ExperienceHighlight> {
 	const map = new Map<string, ExperienceHighlight>();
@@ -48,7 +48,7 @@ export const FOR_TARGETS: Record<string, ForTargetConfig> = {
 		slug: 'REDO-Senior-Staff-Software-Engineer',
 		headline: 'Senior Software Engineer',
 		blurb:
-			'I\'m targeting Senior Software Engineer roles with evidenced strength in full-stack web apps, API integrations, and mentoring. At GO Green Enterprises I was Senior Application Developer on production e-commerce sites (plumbersstock.com, adamsandco.net, swplumbing.com), owned Unbxd/Elasticsearch search integrations, mentored juniors, and helped establish pull-request culture. I was also sole/lead developer for an in-house iOS order-processing app. At Lumber Marketplace I rebuilt core product surfaces end-to-end and shipped Prisma/API tooling. During the GoGreen period I also used TypeScript, Node.js, and React. I live in Parowan, Utah; I\'m in Murray Mondays and Tuesdays; relocating to Murray full-time in January 2027. Open to on-site and hybrid in the Salt Lake Valley.',
+			`I'm targeting Senior Software Engineer roles with evidenced strength in full-stack web apps, API integrations, and mentoring. At GO Green Enterprises I was Senior Application Developer on production e-commerce sites (plumbersstock.com, adamsandco.net, swplumbing.com), owned Unbxd/Elasticsearch search integrations, mentored juniors, and helped establish pull-request culture. I was also sole/lead developer for an in-house iOS order-processing app. At Lumber Marketplace I rebuilt core product surfaces end-to-end and shipped Prisma/API tooling. During the GoGreen period I also used TypeScript, Node.js, and React. ${SITE_LOCATION_TAG}. Open to on-site and hybrid in the Salt Lake Valley.`,
 		skillSet: [
 			'full-stack',
 			'api-integrations',
