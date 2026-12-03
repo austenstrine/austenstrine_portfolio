@@ -222,15 +222,23 @@ export function ExperienceAdminHud() {
 				}
 				setSaveWritable(status.writable);
 				if(!status.writable) {
-					setSaveState('unavailable');
+					const parts = [
+						status.reason ?? 'not writable',
+						status.dir ? `dir ${status.dir}` : null,
+					].filter(Boolean);
+					setSaveState(parts.join(' · '));
 				}
 			}
-			catch {
+			catch(error) {
 				if(cancelled) {
 					return;
 				}
 				setSaveWritable(false);
-				setSaveState('unavailable');
+				setSaveState(
+					error instanceof AuthApiError
+						? error.message
+						: 'status failed',
+				);
 			}
 		})();
 		return () => {
@@ -711,83 +719,96 @@ export function ExperienceAdminHud() {
 							key={role.id}
 							style={{ marginBottom: 6 }}
 						>
-							<button
-								type="button"
-								onClick={() => setSelection({ kind: 'role', roleId: role.id })}
-								style={{
-									...treeBtnStyle(
-										selection?.kind === 'role' && selection.roleId === role.id,
-									),
-								}}
-							>
-								{role.id}
-							</button>
-							<ul style={{ listStyle: 'none', margin: '4px 0 0', paddingLeft: 10 }}>
-								{role.highlights.map((highlight, index) => (
-									<li
-										key={highlight.id}
-										style={{ marginBottom: 4 }}
-									>
+							<details>
+								<summary
+									style={{
+										...treeBtnStyle(
+											selection?.kind === 'role' && selection.roleId === role.id,
+										),
+										cursor: 'pointer',
+										listStyle: 'none',
+									}}
+									onClick={(event) => {
+										// Select role without blocking open/close.
+										if((event.target as HTMLElement).tagName === 'SUMMARY') {
+											setSelection({ kind: 'role', roleId: role.id });
+										}
+									}}
+								>
+									{role.id}
+								</summary>
+								<ul style={{ listStyle: 'none', margin: '4px 0 0', paddingLeft: 10 }}>
+									{role.highlights.map((highlight, index) => (
+										<li
+											key={highlight.id}
+											style={{ marginBottom: 4 }}
+										>
+											<details>
+												<summary
+													style={{
+														...treeBtnStyle(
+															selection?.kind === 'highlight'
+															&& selection.highlightId === highlight.id,
+														),
+														cursor: 'pointer',
+														listStyle: 'none',
+													}}
+													onClick={() => setSelection({
+														kind: 'highlight',
+														roleId: role.id,
+														highlightId: highlight.id,
+													})}
+												>
+													{`h${index}`}
+												</summary>
+												<ul style={{ listStyle: 'none', margin: '2px 0 0', paddingLeft: 10 }}>
+													{(
+														[
+															['tags', 'tags'],
+															['thin', 'thin'],
+															['rich', 'rich'],
+														] as const
+													).map(([kind, label]) => (
+														<li key={kind}>
+															<button
+																type="button"
+																onClick={() => setSelection({
+																	kind,
+																	roleId: role.id,
+																	highlightId: highlight.id,
+																})}
+																style={treeBtnStyle(
+																	selection?.kind === kind
+																	&& 'highlightId' in selection
+																	&& selection.highlightId === highlight.id,
+																)}
+															>
+																{label}
+															</button>
+														</li>
+													))}
+												</ul>
+											</details>
+										</li>
+									))}
+									<li>
 										<button
 											type="button"
 											onClick={() => setSelection({
-												kind: 'highlight',
+												kind: 'tags',
 												roleId: role.id,
-												highlightId: highlight.id,
 											})}
 											style={treeBtnStyle(
-												selection?.kind === 'highlight'
-												&& selection.highlightId === highlight.id,
+												selection?.kind === 'tags'
+												&& selection.roleId === role.id
+												&& !selection.highlightId,
 											)}
 										>
-											{`h${index}`}
+											tags
 										</button>
-										<ul style={{ listStyle: 'none', margin: '2px 0 0', paddingLeft: 10 }}>
-											{(
-												[
-													['tags', 'tags'],
-													['thin', 'thin'],
-													['rich', 'rich'],
-												] as const
-											).map(([kind, label]) => (
-												<li key={kind}>
-													<button
-														type="button"
-														onClick={() => setSelection({
-															kind,
-															roleId: role.id,
-															highlightId: highlight.id,
-														})}
-														style={treeBtnStyle(
-															selection?.kind === kind
-															&& 'highlightId' in selection
-															&& selection.highlightId === highlight.id,
-														)}
-													>
-														{label}
-													</button>
-												</li>
-											))}
-										</ul>
 									</li>
-								))}
-								<li>
-									<button
-										type="button"
-										onClick={() => setSelection({
-											kind: 'tags',
-											roleId: role.id,
-										})}
-										style={treeBtnStyle(
-											selection?.kind === 'tags'
-											&& selection.roleId === role.id
-											&& !selection.highlightId,
-										)}
-									>
-										tags
-									</button>
-								</li>
-							</ul>
+								</ul>
+							</details>
 						</li>
 					))}
 				</ul>

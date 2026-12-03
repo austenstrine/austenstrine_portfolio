@@ -11,18 +11,15 @@ TypeScript loaders: `../experience.ts`, `../experience-skills.ts`. Consumers (ho
 
 ## Save (admin HUD)
 
-Signed-in `admin@austenstrine.dev` only. Nest `PUT /api/experience-admin` writes **only** these JSON files (never `.ts`).
+Signed-in `admin@austenstrine.dev` only. Nest `PUT /api/experience-admin` writes **only** these JSON files (never `.ts`). Status: `GET /api/experience-admin/status` → `{ dir, writable, reason }`.
 
 ### Where writes are allowed
 
 | Context | Behavior |
 |---------|----------|
-| Local host Nest (`NODE_ENV!=production`, not Docker) | Auto-resolve monorepo candidates that already contain both JSON files |
-| Docker or `NODE_ENV=production` | **Requires** `EXPERIENCE_JSON_DIR` (absolute path to this folder). No auto-write of image-bundled trees — otherwise `503` |
-| HUD | Calls `GET /api/experience-admin/status`; Save disabled when `writable: false` |
+| Local dssh Docker | Root `.env` sets `EXPERIENCE_JSON_DIR=/app/apps/web/src/data/experience` (monorepo bind-mounted at `/app`). Without the env, Nest still accepts that path when it already contains both JSON files and is writable |
+| Host Nest (`NODE_ENV!=production`) | Auto-resolve monorepo candidates that already contain both JSON files |
+| `NODE_ENV=production` / image without mount | Requires a writable `EXPERIENCE_JSON_DIR` bind; otherwise `503`. Live compose does not mount this folder |
+| HUD | Disables Save when `writable: false`; shows `reason` + `dir` |
 
-Example (host Nest writing this worktree/checkout):
-
-```bash
-EXPERIENCE_JSON_DIR=/absolute/path/to/apps/web/src/data/experience
-```
+After changing `.env`, restart Nest (`dssh backend restart` in a user terminal).
