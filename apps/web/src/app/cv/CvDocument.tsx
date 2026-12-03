@@ -9,6 +9,7 @@ import {
 	SITE_GITHUB,
 	SITE_HEADLINE,
 	SITE_LINKEDIN,
+	SITE_LOCATION_TAG,
 	SITE_NAME,
 	SITE_OG_IMAGE,
 	SITE_PHONE,
@@ -74,27 +75,7 @@ export function CvDocument() {
 							</li>
 						</ul>
 						<p className="cv-location">
-							<span>
-								Parowan, UT
-							</span>
-							<span
-								className="cv-sep"
-								aria-hidden="true"
-							>
-								·
-							</span>
-							<span>
-								Murray Mon/Tue
-							</span>
-							<span
-								className="cv-sep"
-								aria-hidden="true"
-							>
-								·
-							</span>
-							<span>
-								relocating full-time January 2027
-							</span>
+							{SITE_LOCATION_TAG}
 						</p>
 					</div>
 				</div>

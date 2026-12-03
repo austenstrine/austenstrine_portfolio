@@ -7,7 +7,7 @@ import { EmailIcon } from '../icons/EmailIcon';
 import { GithubIcon } from '../icons/GithubIcon';
 import { LinkedInIcon } from '../icons/LinkedInIcon';
 import { PhoneIcon } from '../icons/PhoneIcon';
-import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '../../lib/site';
+import { SITE_EMAIL, SITE_LOCATION_TAG, SITE_PHONE, SITE_PHONE_HREF } from '../../lib/site';
 import { ContactMethodRow } from './ContactMethodRow';
 
 type ContactMethod = {
@@ -126,9 +126,9 @@ export function ContactSection() {
 					text-slate-200
 				"
 			>
-				I&apos;m looking for software engineering work in the Salt Lake Valley. I
-				live in Parowan, Utah. I&apos;m in Murray Mondays and Tuesdays, and I&apos;m
-				moving to Murray full-time in January 2027.
+				I&apos;m looking for software engineering work in the Salt Lake Valley.
+				{' '}
+				{SITE_LOCATION_TAG}.
 			</p>
 
 			<div
