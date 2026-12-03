@@ -13,4 +13,16 @@ TypeScript loaders: `../experience.ts`, `../experience-skills.ts`. Consumers (ho
 
 Signed-in `admin@austenstrine.dev` only. Nest `PUT /api/experience-admin` writes **only** these JSON files (never `.ts`).
 
-Local/dev: Nest must resolve this directory (cwd under monorepo, or set `EXPERIENCE_JSON_DIR` to this folder’s absolute path). Live/production without a writable checkout mount returns an error — Save is checkout-oriented.
+### Where writes are allowed
+
+| Context | Behavior |
+|---------|----------|
+| Local host Nest (`NODE_ENV!=production`, not Docker) | Auto-resolve monorepo candidates that already contain both JSON files |
+| Docker or `NODE_ENV=production` | **Requires** `EXPERIENCE_JSON_DIR` (absolute path to this folder). No auto-write of image-bundled trees — otherwise `503` |
+| HUD | Calls `GET /api/experience-admin/status`; Save disabled when `writable: false` |
+
+Example (host Nest writing this worktree/checkout):
+
+```bash
+EXPERIENCE_JSON_DIR=/absolute/path/to/apps/web/src/data/experience
+```
