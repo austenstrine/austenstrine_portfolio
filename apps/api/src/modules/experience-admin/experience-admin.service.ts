@@ -12,8 +12,18 @@ import type { SaveExperienceDto } from './dto/save-experience.dto';
 const ROLES_FILE = 'roles.json';
 const SKILL_TAGS_FILE = 'skill-tags.json';
 
+/** In-container path when dssh bind-mounts the monorepo at `/app`. */
+export const DOCKER_BIND_EXPERIENCE_DIR =
+	'/app/apps/web/src/data/experience';
+
 const WRITE_UNAVAILABLE =
-	'Experience JSON write unavailable. Set EXPERIENCE_JSON_DIR to a writable checkout path (apps/web/src/data/experience). Docker/production never auto-write image-bundled trees.';
+	'Experience JSON write unavailable. Set EXPERIENCE_JSON_DIR to a writable checkout path (local dssh: /app/apps/web/src/data/experience). Production/image without a bind mount stays refused.';
+
+export type ExperienceAdminStatus = {
+	dir: string;
+	writable: boolean;
+	reason: string | null;
+};
 
 @Injectable()
 export class ExperienceAdminService {
@@ -30,17 +40,18 @@ export class ExperienceAdminService {
 	/** Absolute path to `apps/web/src/data/experience` when writes are allowed. */
 	resolveExperienceDir(): string {
 		if(process.env.EXPERIENCE_JSON_DIR) {
-			return resolve(process.env.EXPERIENCE_JSON_DIR);
+			const dir = resolve(process.env.EXPERIENCE_JSON_DIR);
+			if(!this.isTrustedLocalCheckout(dir)) {
+				throw new ServiceUnavailableException(
+					`EXPERIENCE_JSON_DIR is not a writable experience JSON checkout: ${dir}`,
+				);
+			}
+			return dir;
 		}
 		if(this.requiresExplicitExperienceDir()) {
 			throw new ServiceUnavailableException(WRITE_UNAVAILABLE);
 		}
-		const candidates = [
-			join(process.cwd(), 'apps/web/src/data/experience'),
-			join(process.cwd(), '../web/src/data/experience'),
-			join(process.cwd(), '../../apps/web/src/data/experience'),
-		];
-		for(const candidate of candidates) {
+		for(const candidate of this.localCandidates()) {
 			if(this.isTrustedLocalCheckout(candidate)) {
 				return candidate;
 			}
@@ -48,16 +59,29 @@ export class ExperienceAdminService {
 		throw new ServiceUnavailableException(WRITE_UNAVAILABLE);
 	}
 
-	readStatus(): { dir: string; writable: boolean } {
+	readStatus(): ExperienceAdminStatus {
 		try {
 			const dir = this.resolveExperienceDir();
+			const writable = this.isWritableDir(dir) || this.parentWritable(dir);
 			return {
 				dir,
-				writable: this.isWritableDir(dir) || this.parentWritable(dir),
+				writable,
+				reason: writable
+					? null
+					: `Cannot write under ${dir}`,
 			};
 		}
-		catch {
-			return { dir: '', writable: false };
+		catch(error) {
+			const reason = error instanceof Error
+				? error.message
+				: WRITE_UNAVAILABLE;
+			return {
+				dir: process.env.EXPERIENCE_JSON_DIR
+					? resolve(process.env.EXPERIENCE_JSON_DIR)
+					: '',
+				writable: false,
+				reason,
+			};
 		}
 	}
 
@@ -85,20 +109,28 @@ export class ExperienceAdminService {
 		return { written: [rolesPath, skillTagsPath] };
 	}
 
-	/** Docker / production must set EXPERIENCE_JSON_DIR explicitly. */
+	/**
+	 * Production always requires EXPERIENCE_JSON_DIR.
+	 * Local Docker (/.dockerenv + NODE_ENV!=production) may auto-resolve a
+	 * trusted bind-mounted checkout; image trees without a writable mount fail
+	 * the trusted check.
+	 */
 	private requiresExplicitExperienceDir(): boolean {
-		if(process.env.NODE_ENV === 'production') {
-			return true;
-		}
-		if(existsSync('/.dockerenv')) {
-			return true;
-		}
-		return false;
+		return process.env.NODE_ENV === 'production';
+	}
+
+	private localCandidates(): string[] {
+		return [
+			DOCKER_BIND_EXPERIENCE_DIR,
+			join(process.cwd(), 'apps/web/src/data/experience'),
+			join(process.cwd(), '../web/src/data/experience'),
+			join(process.cwd(), '../../apps/web/src/data/experience'),
+		];
 	}
 
 	/**
-	 * Local auto-resolve only when the committed SSOT already exists under a
-	 * monorepo-shaped path — never a bare container image tree.
+	 * Local / bind-mount only when the committed SSOT already exists and the
+	 * tree is writable — never a bare read-only image copy.
 	 */
 	private isTrustedLocalCheckout(dir: string): boolean {
 		if(!existsSync(join(dir, ROLES_FILE))) {

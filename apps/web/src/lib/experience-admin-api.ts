@@ -3,6 +3,7 @@ import { AuthApiError, authedFetch } from './auth-api';
 export type ExperienceAdminStatus = {
 	dir: string;
 	writable: boolean;
+	reason: string | null;
 };
 
 export type SaveExperiencePayload = {

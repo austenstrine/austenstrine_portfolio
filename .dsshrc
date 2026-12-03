@@ -86,6 +86,9 @@ dssh_rlog_containers=backend,frontend,crm,proxy,cdn
 dssh_rlog_dir=./ops/diagnostics
 
 # Nest API — container name matches docker-compose.prod.yml (portfolio-api)
+# Local docker-run bind-mounts project root → /app and loads root .env
+# (--env-file). EXPERIENCE_JSON_DIR=/app/apps/web/src/data/experience there
+# so admin HUD Save writes the bind-mounted checkout (not an image-only tree).
 backend=./apps/api
 backend_aliases=api
 backend_service=api
