@@ -1,0 +1,1467 @@
+[
+	{
+		"id": "timberline",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Door Builder",
+		"organization": "Timberline Cabinets (via Express Employment Professionals)",
+		"dates": "Jul 2026 – Sep 2026 · 3 mos",
+		"location": "Cedar City, UT",
+		"tags": [
+			"ops"
+		],
+		"highlights": [
+			{
+				"id": "timberline-h0",
+				"summary": "Cut, ripped, drilled, banded, assembled, ran CNC, cleaned, and palletized cabinet doors.",
+				"details": [
+					{
+						"id": "timberline-h0-d0",
+						"text": "LOREM_IPSUM:timberline-h0-d0"
+					}
+				]
+			},
+			{
+				"id": "timberline-h1",
+				"summary": "Color matching, detail work, and shop problem-solving.",
+				"details": [
+					{
+						"id": "timberline-h1-d0",
+						"text": "LOREM_IPSUM:timberline-h1-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "burger-king",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Team Member",
+		"organization": "Burger King (New Era Management, LLC)",
+		"dates": "Aug 2025 – May 2026 · 10 mos",
+		"location": "Cedar City, UT",
+		"tags": [
+			"ops"
+		],
+		"highlights": [
+			{
+				"id": "burger-king-h0",
+				"summary": "Drive-through, front counter, cash handling, fryers, fryer maintenance, quality control, and expediting.",
+				"details": [
+					{
+						"id": "burger-king-h0-d0",
+						"text": "LOREM_IPSUM:burger-king-h0-d0"
+					}
+				]
+			},
+			{
+				"id": "burger-king-h1",
+				"summary": "Received C-suite commendation for drive-through customer service. Began management training.",
+				"details": [
+					{
+						"id": "burger-king-h1-d0",
+						"text": "LOREM_IPSUM:burger-king-h1-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "lumber",
+		"kind": "software",
+		"category": "professional",
+		"title": "Full-stack Developer",
+		"organization": "Lumber Marketplace",
+		"dates": "Jan 2024 – Jun 2025 · 1 yr 6 mos",
+		"location": "Remote · Columbia, TN",
+		"tags": [
+			"full-stack",
+			"delivery",
+			"postgres",
+			"prisma",
+			"bash",
+			"api-integrations",
+			"nextjs",
+			"nestjs",
+			"typescript",
+			"react",
+			"javascript",
+			"aws",
+			"opensearch",
+			"tailwind",
+			"mui",
+			"stripe",
+			"search",
+			"ci-cd"
+		],
+		"highlights": [
+			{
+				"id": "lumber-h0",
+				"summary": "Built a custom, industry-specific regex synthesis engine and library for raw textual data processing, inventory upload, and search keyword harvesting.",
+				"tags": [
+					"api-integrations",
+					"search",
+					"ecommerce",
+					"full-stack"
+				],
+				"details": [
+					{
+						"id": "lumber-h0-d0",
+						"text": "Built a custom, industry-specific regex synthesis engine and library for raw textual data processing, inventory upload, and search keyword harvesting.",
+						"tags": [
+							"api-integrations",
+							"search",
+							"ecommerce",
+							"full-stack"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h1",
+				"summary": "Built Prisma generators that synthesized class suites (DTOs, entities, validators, Swagger) for…",
+				"tags": [
+					"api-integrations",
+					"full-stack",
+					"prisma",
+					"swagger",
+					"nestjs",
+					"typescript"
+				],
+				"details": [
+					{
+						"id": "lumber-h1-d0",
+						"text": "Built Prisma generators that synthesized class suites (DTOs, entities, validators, Swagger) for every model, plus helpers to coerce DTO data into Prisma clauses.",
+						"tags": [
+							"api-integrations",
+							"full-stack",
+							"prisma",
+							"swagger",
+							"nestjs",
+							"typescript"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h2",
+				"summary": "Rebuilt the core Product feature on frontend and backend on the Next.js / NestJS stack.",
+				"tags": [
+					"full-stack",
+					"nextjs",
+					"nestjs",
+					"typescript",
+					"react"
+				],
+				"details": [
+					{
+						"id": "lumber-h2-d0",
+						"text": "Rebuilt the core Product feature end-to-end on frontend and backend. Product work ran on Next.js and NestJS as part of owning catalog/product surfaces across the stack.",
+						"tags": [
+							"full-stack",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h3",
+				"summary": "Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.",
+				"tags": [
+					"bash",
+					"devops",
+					"postgres"
+				],
+				"details": [
+					{
+						"id": "lumber-h3-d0",
+						"text": "Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.",
+						"tags": [
+							"bash",
+							"devops",
+							"postgres"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h4",
+				"summary": "Worked without a CTO, reporting to the owners.",
+				"tags": [
+					"delivery",
+					"product-collaboration"
+				],
+				"details": [
+					{
+						"id": "lumber-h4-d0",
+						"text": "Worked without a CTO, reporting to the owners. I showed ownership and initiative that compensated for the team’s lack of technical direction.",
+						"tags": [
+							"delivery",
+							"product-collaboration"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h5",
+				"summary": "Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.",
+				"tags": [
+					"delivery"
+				],
+				"details": [
+					{
+						"id": "lumber-h5-d0",
+						"text": "Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.",
+						"tags": [
+							"delivery"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h6",
+				"summary": "Owned the Next/Nest stack transition from JS/MUI frontend to TypeScript/Tailwind + custom components.",
+				"tags": [
+					"nextjs",
+					"nestjs",
+					"typescript",
+					"javascript",
+					"react",
+					"mui",
+					"tailwind",
+					"full-stack"
+				],
+				"details": [
+					{
+						"id": "lumber-h6-d0",
+						"text": "At Lumber Marketplace the stack started as Next.js / NestJS with TypeScript on the backend and JavaScript with MUI on the frontend. I helped move that to Next.js / NestJS with TypeScript on both backend and frontend, plus Tailwind CSS and a custom component library on the frontend.",
+						"tags": [
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"javascript",
+							"react",
+							"mui",
+							"tailwind",
+							"full-stack"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h7",
+				"summary": "Owned search on AWS OpenSearch, applying Elasticsearch experience from GO Green / plumbersstock.com.",
+				"tags": [
+					"aws",
+					"opensearch",
+					"search",
+					"elasticsearch",
+					"api-integrations"
+				],
+				"details": [
+					{
+						"id": "lumber-h7-d0",
+						"text": "AWS was part of the Lumber Marketplace platform; OpenSearch was the search stack. I was the search person there because I already had Elasticsearch experience from plumbersstock.com at GO Green Enterprises.",
+						"tags": [
+							"aws",
+							"opensearch",
+							"search",
+							"elasticsearch",
+							"api-integrations"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h8",
+				"summary": "Used Stripe on marketplace payment / checkout flows.",
+				"tags": [
+					"stripe",
+					"api-integrations",
+					"ecommerce"
+				],
+				"details": [
+					{
+						"id": "lumber-h8-d0",
+						"text": "Used Stripe on marketplace payment and checkout flows at Lumber Marketplace.",
+						"tags": [
+							"stripe",
+							"api-integrations",
+							"ecommerce"
+						]
+					}
+				]
+			},
+			{
+				"id": "lumber-h9",
+				"summary": "Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping.",
+				"tags": [
+					"aws",
+					"ci-cd",
+					"devops",
+					"delivery"
+				],
+				"details": [
+					{
+						"id": "lumber-h9-d0",
+						"text": "Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping on the Lumber Marketplace stack.",
+						"tags": [
+							"aws",
+							"ci-cd",
+							"devops",
+							"delivery"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "impac-white-christmas",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Mentor / Cast Member",
+		"organization": "White Christmas · IMPAC",
+		"dates": "December 2023",
+		"location": "Cedar City",
+		"tags": [
+			"mentorship",
+			"theater"
+		],
+		"highlights": [
+			{
+				"id": "impac-white-christmas-h0",
+				"summary": "Paid mentor and cast member in a dual-performance production (mentors-only and mentees-only cast).",
+				"tags": [
+					"mentorship"
+				],
+				"details": [
+					{
+						"id": "impac-white-christmas-h0-d0",
+						"text": "Paid mentor and cast member in a dual-performance production (mentors-only and mentees-only cast). Event: https://events.humanitix.com/white-christmas-at-impac-student-cast",
+						"tags": [
+							"mentorship"
+						]
+					}
+				]
+			},
+			{
+				"id": "impac-white-christmas-h1",
+				"summary": "Roles: Mike; Ed Sullivan Announcer; Train Conductor; Varius Ensemble.",
+				"details": [
+					{
+						"id": "impac-white-christmas-h1-d0",
+						"text": "LOREM_IPSUM:impac-white-christmas-h1-d0"
+					}
+				]
+			},
+			{
+				"id": "impac-white-christmas-h2",
+				"summary": "Guided the acting technique, character development, and performance skills of my mentee; it was an…",
+				"tags": [
+					"mentorship"
+				],
+				"details": [
+					{
+						"id": "impac-white-christmas-h2-d0",
+						"text": "Guided the acting technique, character development, and performance skills of my mentee; it was an outstanding production and a successful educational experience.",
+						"tags": [
+							"mentorship"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "gogreen",
+		"kind": "software",
+		"category": "professional",
+		"title": "Senior Application Developer",
+		"organization": "GO Green Enterprises",
+		"dates": "Nov 2018 – Nov 2023 · 5 yrs 1 mo",
+		"location": "Southwest Utah · On-site",
+		"tags": [
+			"full-stack",
+			"ecommerce",
+			"php",
+			"laravel",
+			"javascript",
+			"mentorship",
+			"delivery",
+			"seniority"
+		],
+		"highlights": [
+			{
+				"id": "gogreen-h0",
+				"summary": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).",
+				"tags": [
+					"ecommerce",
+					"php",
+					"laravel",
+					"javascript",
+					"jquery",
+					"html",
+					"css"
+				],
+				"details": [
+					{
+						"id": "gogreen-h0-d0",
+						"text": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).",
+						"tags": [
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"jquery",
+							"html",
+							"css"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h1",
+				"summary": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).",
+				"tags": [
+					"mobile",
+					"ios",
+					"swift",
+					"sqlite",
+					"ecommerce"
+				],
+				"details": [
+					{
+						"id": "gogreen-h1-d0",
+						"text": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).",
+						"tags": [
+							"mobile",
+							"ios",
+							"swift",
+							"sqlite",
+							"ecommerce"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h2",
+				"summary": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized…",
+				"tags": [
+					"api-integrations",
+					"search",
+					"elasticsearch",
+					"unbxd",
+					"ecommerce"
+				],
+				"details": [
+					{
+						"id": "gogreen-h2-d0",
+						"text": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation.",
+						"tags": [
+							"api-integrations",
+							"search",
+							"elasticsearch",
+							"unbxd",
+							"ecommerce"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h3",
+				"summary": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch…",
+				"tags": [
+					"api-integrations",
+					"search",
+					"elasticsearch",
+					"unbxd",
+					"ecommerce"
+				],
+				"details": [
+					{
+						"id": "gogreen-h3-d0",
+						"text": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast.",
+						"tags": [
+							"api-integrations",
+							"search",
+							"elasticsearch",
+							"unbxd",
+							"ecommerce"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h4",
+				"summary": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.",
+				"tags": [
+					"api-integrations",
+					"search",
+					"elasticsearch",
+					"chartjs"
+				],
+				"details": [
+					{
+						"id": "gogreen-h4-d0",
+						"text": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.",
+						"tags": [
+							"api-integrations",
+							"search",
+							"elasticsearch",
+							"chartjs"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h5",
+				"summary": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB).",
+				"tags": [
+					"mentorship",
+					"mongodb",
+					"mysql",
+					"bash",
+					"devops",
+					"apache",
+					"ubuntu",
+					"git"
+				],
+				"details": [
+					{
+						"id": "gogreen-h5-d0",
+						"text": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB). Mentored junior developers; helped establish pull-request culture.",
+						"tags": [
+							"mentorship",
+							"mongodb",
+							"mysql",
+							"bash",
+							"devops",
+							"apache",
+							"ubuntu",
+							"git"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h6",
+				"summary": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to…",
+				"tags": [
+					"ecommerce",
+					"mongodb",
+					"php",
+					"laravel"
+				],
+				"details": [
+					{
+						"id": "gogreen-h6-d0",
+						"text": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to leroy-merlin-br/mongolid by wrapping the new ODM in a light zizaco-like layer so the Laravel app could upgrade PHP without rewriting every mongolid-style call (jenssegers/mongodb was not an option).",
+						"tags": [
+							"ecommerce",
+							"mongodb",
+							"php",
+							"laravel"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h7",
+				"summary": "Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about…",
+				"tags": [
+					"mysql"
+				],
+				"details": [
+					{
+						"id": "gogreen-h7-d0",
+						"text": "Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about 9× the original zizaco performance, though it still didn’t really compete with MySQL for speed; MySQL was a messy Epicor Eclipse dump/CSV copy of a copy of the source of truth.",
+						"tags": [
+							"mysql"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h8",
+				"summary": "Fixed a widespread Laravel app() helper pattern that constructed a heavy default instance on every…",
+				"tags": [
+					"php",
+					"laravel"
+				],
+				"details": [
+					{
+						"id": "gogreen-h8-d0",
+						"text": "Fixed a widespread Laravel app() helper pattern that constructed a heavy default instance on every class lookup by adding a static singleton (with ->fresh() for a new instance; later cheap clones); measured about 20% aggregate backend speedup and built a benchmark/logging suite to prove it.",
+						"tags": [
+							"php",
+							"laravel"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h9",
+				"summary": "Built a Redis cache ORM (remember/set/get/delete) that sped up certain pages by about 5×–7×.",
+				"tags": [
+					"redis"
+				],
+				"details": [
+					{
+						"id": "gogreen-h9-d0",
+						"text": "Built a Redis cache ORM (remember/set/get/delete) that sped up certain pages by about 5×–7×.",
+						"tags": [
+							"redis"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h10",
+				"summary": "On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths…",
+				"tags": [
+					"ecommerce",
+					"product-collaboration"
+				],
+				"details": [
+					{
+						"id": "gogreen-h10-d0",
+						"text": "On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths and diagnose issues customers could not describe—including reports days after the fact.",
+						"tags": [
+							"ecommerce",
+							"product-collaboration"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h11",
+				"summary": "On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.",
+				"tags": [
+					"ecommerce",
+					"product-collaboration"
+				],
+				"details": [
+					{
+						"id": "gogreen-h11-d0",
+						"text": "On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.",
+						"tags": [
+							"ecommerce",
+							"product-collaboration"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h12",
+				"summary": "On plumbersstock.com: built a system to push a cookie/session clear to clients so stale cookie or…",
+				"tags": [
+					"ecommerce",
+					"devops"
+				],
+				"details": [
+					{
+						"id": "gogreen-h12-d0",
+						"text": "On plumbersstock.com: built a system to push a cookie/session clear to clients so stale cookie or session problems could be wiped before they caused issues.",
+						"tags": [
+							"ecommerce",
+							"devops"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h13",
+				"summary": "Also used Dart/Flutter, TypeScript, Node.js, and React during this period.",
+				"tags": [
+					"typescript",
+					"nodejs",
+					"react",
+					"flutter",
+					"dart",
+					"mobile"
+				],
+				"details": [
+					{
+						"id": "gogreen-h13-d0",
+						"text": "Also used Dart/Flutter, TypeScript, Node.js, and React during this period.",
+						"tags": [
+							"typescript",
+							"nodejs",
+							"react",
+							"flutter",
+							"dart",
+							"mobile"
+						]
+					}
+				]
+			},
+			{
+				"id": "gogreen-h14",
+				"summary": "Maintained decades-old production systems that the company still depended on.",
+				"tags": [
+					"delivery",
+					"seniority"
+				],
+				"details": [
+					{
+						"id": "gogreen-h14-d0",
+						"text": "Maintained decades-old production systems that the company still depended on.",
+						"tags": [
+							"delivery",
+							"seniority"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "care-and-share",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Warehouse Volunteer",
+		"organization": "Iron County Care and Share",
+		"dates": "2018",
+		"location": "Cedar City / Enoch",
+		"tags": [
+			"ops"
+		],
+		"highlights": [
+			{
+				"id": "care-and-share-h0",
+				"summary": "Stock and Sort: food warehouse sorting, restocking, and prep for group volunteers (Wednesdays 3–5 pm).",
+				"details": [
+					{
+						"id": "care-and-share-h0-d0",
+						"text": "LOREM_IPSUM:care-and-share-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "anderson",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Territory Sales Lead",
+		"organization": "Anderson Merchandisers",
+		"dates": "Jul–Nov 2018",
+		"tags": [
+			"leadership",
+			"sales"
+		],
+		"highlights": [
+			{
+				"id": "anderson-h0",
+				"summary": "Delegation and deadline management across two Walmart locations.",
+				"details": [
+					{
+						"id": "anderson-h0-d0",
+						"text": "LOREM_IPSUM:anderson-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "edu-swatc",
+		"kind": "software",
+		"category": "education",
+		"title": "Technical Certificate, Computer Science",
+		"organization": "Southwest Applied Technology College (now Southwest Technical College)",
+		"dates": "2016–2018",
+		"location": "Cedar City, UT",
+		"tags": [
+			"cs-foundation",
+			"education"
+		],
+		"highlights": [
+			{
+				"id": "edu-swatc-h0",
+				"summary": "Certified proficiency in C++, Python, Java, and Swift.",
+				"tags": [
+					"mobile",
+					"ios",
+					"swift",
+					"cpp",
+					"python",
+					"java",
+					"cs-foundation"
+				],
+				"details": [
+					{
+						"id": "edu-swatc-h0-d0",
+						"text": "Certified proficiency in C++, Python, Java, and Swift.",
+						"tags": [
+							"mobile",
+							"ios",
+							"swift",
+							"cpp",
+							"python",
+							"java",
+							"cs-foundation"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "edu-refcode",
+		"kind": "software",
+		"category": "education",
+		"title": "Introductory Web Development — Refcode (pilot student)",
+		"organization": "Refcode",
+		"dates": "August–November 2016",
+		"tags": [
+			"education",
+			"javascript"
+		],
+		"highlights": [
+			{
+				"id": "edu-refcode-h0",
+				"summary": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and…",
+				"details": [
+					{
+						"id": "edu-refcode-h0-d0",
+						"text": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties)."
+					}
+				]
+			},
+			{
+				"id": "edu-refcode-h1",
+				"summary": "Core project: rock-paper-scissors web game (posted to GitHub November 2016).",
+				"tags": [
+					"javascript",
+					"git"
+				],
+				"details": [
+					{
+						"id": "edu-refcode-h1-d0",
+						"text": "Core project: rock-paper-scissors web game (posted to GitHub November 2016).",
+						"tags": [
+							"javascript",
+							"git"
+						]
+					}
+				]
+			},
+			{
+				"id": "edu-refcode-h2",
+				"summary": "Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.",
+				"tags": [
+					"html",
+					"css",
+					"javascript",
+					"git"
+				],
+				"details": [
+					{
+						"id": "edu-refcode-h2-d0",
+						"text": "Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.",
+						"tags": [
+							"html",
+							"css",
+							"javascript",
+							"git"
+						]
+					}
+				]
+			},
+			{
+				"id": "edu-refcode-h3",
+				"summary": "By early 2017 had progressed to formal C++ coursework and fluent technical discussion.",
+				"tags": [
+					"cpp",
+					"cs-foundation"
+				],
+				"details": [
+					{
+						"id": "edu-refcode-h3-d0",
+						"text": "By early 2017 had progressed to formal C++ coursework and fluent technical discussion.",
+						"tags": [
+							"cpp",
+							"cs-foundation"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "vivint",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Smart Secure Specialist",
+		"organization": "Vivint Smart Home",
+		"dates": "Oct–Dec 2017",
+		"tags": [
+			"support"
+		],
+		"highlights": [
+			{
+				"id": "vivint-h0",
+				"summary": "Inbound tech support for smart home and security systems.",
+				"details": [
+					{
+						"id": "vivint-h0-d0",
+						"text": "LOREM_IPSUM:vivint-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "usher-usf",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Usher",
+		"organization": "Utah Shakespeare Festival",
+		"dates": "2016–2017",
+		"highlights": [
+			{
+				"id": "usher-usf-h0",
+				"summary": "Volunteered as usher for multiple seasons before and after the paid House Manager role, including 2016 and 2017.",
+				"details": [
+					{
+						"id": "usher-usf-h0-d0",
+						"text": "LOREM_IPSUM:usher-usf-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "infowest",
+		"kind": "software",
+		"category": "professional",
+		"title": "Tech Support",
+		"organization": "Infowest Inc.",
+		"dates": "Mar 2016 – Oct 2017 · 1 yr 7 mos",
+		"location": "Cedar City, UT",
+		"tags": [
+			"support",
+			"devops"
+		],
+		"highlights": [
+			{
+				"id": "infowest-h0",
+				"summary": "Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.",
+				"tags": [
+					"support",
+					"devops"
+				],
+				"details": [
+					{
+						"id": "infowest-h0-d0",
+						"text": "Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.",
+						"tags": [
+							"support",
+							"devops"
+						]
+					}
+				]
+			},
+			{
+				"id": "infowest-h1",
+				"summary": "Built an internal troubleshooting flow app (WISP-T) that reached beta.",
+				"tags": [
+					"support",
+					"devops"
+				],
+				"details": [
+					{
+						"id": "infowest-h1-d0",
+						"text": "Built an internal troubleshooting flow app (WISP-T) that reached beta.",
+						"tags": [
+							"support",
+							"devops"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "wedding-singer",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Glen Guglia",
+		"organization": "The Wedding Singer · Cedar Valley Community Theatre",
+		"dates": "Late 2015 – early 2016",
+		"highlights": [
+			{
+				"id": "wedding-singer-h0",
+				"summary": "Played Glen Guglia; production photos: https://utahtheatrebloggers.com/22772/something-to-celebrate-…",
+				"details": [
+					{
+						"id": "wedding-singer-h0-d0",
+						"text": "Played Glen Guglia; production photos: https://utahtheatrebloggers.com/22772/something-to-celebrate-at-the-wedding-singer · https://www.cvct.online/projects-7-6"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "edu-suu",
+		"kind": "non-software",
+		"category": "education",
+		"title": "Musical Theater — pursued",
+		"organization": "Southern Utah University (SUU)",
+		"dates": "2015–2016",
+		"location": "Cedar City, UT",
+		"tags": [
+			"education",
+			"theater"
+		],
+		"highlights": [
+			{
+				"id": "edu-suu-h0",
+				"summary": "Pursued Musical Theater. Withdrew August 2016 — did not complete the degree.",
+				"details": [
+					{
+						"id": "edu-suu-h0-d0",
+						"text": "LOREM_IPSUM:edu-suu-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "shakespeare",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "House Manager",
+		"organization": "Utah Shakespeare Festival",
+		"dates": "Jun–Nov 2015",
+		"location": "Cedar City, UT",
+		"tags": [
+			"ops",
+			"leadership"
+		],
+		"highlights": [
+			{
+				"id": "shakespeare-h0",
+				"summary": "Paid house management; guest experience, ushers, seating, and accessibility for assigned shows.",
+				"details": [
+					{
+						"id": "shakespeare-h0-d0",
+						"text": "LOREM_IPSUM:shakespeare-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "centros",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Dishwasher",
+		"organization": "Centro's Woodfired Pizza",
+		"dates": "May–August 2015",
+		"location": "Cedar City, UT area",
+		"tags": [
+			"ops"
+		],
+		"highlights": [
+			{
+				"id": "centros-h0",
+				"summary": "Washed dishes, glassware, utensils, and cookware by hand and/or using commercial dishwashing equipment.",
+				"details": [
+					{
+						"id": "centros-h0-d0",
+						"text": "LOREM_IPSUM:centros-h0-d0"
+					}
+				]
+			},
+			{
+				"id": "centros-h1",
+				"summary": "Maintained cleanliness of the dish pit, kitchen, and related areas.",
+				"details": [
+					{
+						"id": "centros-h1-d0",
+						"text": "LOREM_IPSUM:centros-h1-d0"
+					}
+				]
+			},
+			{
+				"id": "centros-h2",
+				"summary": "Assisted with basic prep, restocking, and general kitchen support as needed.",
+				"details": [
+					{
+						"id": "centros-h2-d0",
+						"text": "LOREM_IPSUM:centros-h2-d0"
+					}
+				]
+			},
+			{
+				"id": "centros-h3",
+				"summary": "Ensured compliance with health and safety standards for food-service sanitation.",
+				"details": [
+					{
+						"id": "centros-h3-d0",
+						"text": "LOREM_IPSUM:centros-h3-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "convergys",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Customer Service Representative",
+		"organization": "Convergys",
+		"dates": "2014",
+		"location": "Cedar City / St. George, UT area",
+		"tags": [
+			"support"
+		],
+		"highlights": [
+			{
+				"id": "convergys-h0",
+				"summary": "Answered inbound Cingular and AT&T calls; cell-phone and billing support, payments, and account administration.",
+				"details": [
+					{
+						"id": "convergys-h0-d0",
+						"text": "LOREM_IPSUM:convergys-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "local-verifications",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Sales Associate",
+		"organization": "Local Verifications",
+		"dates": "2014",
+		"tags": [
+			"sales"
+		],
+		"highlights": [
+			{
+				"id": "local-verifications-h0",
+				"summary": "Inbound and outbound calls to expand Google Places profiles; trained in sales and marketing techniques.",
+				"details": [
+					{
+						"id": "local-verifications-h0-d0",
+						"text": "LOREM_IPSUM:local-verifications-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "gateway",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Sales Representative",
+		"organization": "Gateway Management Group",
+		"dates": "Oct 2013–Jun 2014",
+		"tags": [
+			"sales",
+			"mentorship",
+			"leadership"
+		],
+		"highlights": [
+			{
+				"id": "gateway-h0",
+				"summary": "Ranked #1 nationally for installs; trained junior reps.",
+				"tags": [
+					"mentorship"
+				],
+				"details": [
+					{
+						"id": "gateway-h0-d0",
+						"text": "LOREM_IPSUM:gateway-h0-d0",
+						"tags": [
+							"mentorship"
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "les-mis",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Marius (lead)",
+		"organization": "Les Misérables · California Regional Theatre",
+		"dates": "Oct 2013",
+		"highlights": [
+			{
+				"id": "les-mis-h0",
+				"summary": "Lead role as Marius; press: https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-…",
+				"details": [
+					{
+						"id": "les-mis-h0-d0",
+						"text": "Lead role as Marius; press: https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/ (archive: https://web.archive.org/web/20240408180702/https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/)"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "anything-goes",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Billy Crocker (lead)",
+		"organization": "Anything Goes · Chico Theater Company",
+		"dates": "Jul–Aug 2013",
+		"highlights": [
+			{
+				"id": "anything-goes-h0",
+				"summary": "Lead role as Billy Crocker; press: https://www.timesheraldonline.com/2013/07/18/anything-goes-at-chi…",
+				"details": [
+					{
+						"id": "anything-goes-h0-d0",
+						"text": "Lead role as Billy Crocker; press: https://www.timesheraldonline.com/2013/07/18/anything-goes-at-chico-theater/"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "ccc-theater-worship",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Theater & Worship leadership",
+		"organization": "Campus City Connection",
+		"dates": "2012–2013",
+		"highlights": [
+			{
+				"id": "ccc-theater-worship-h0",
+				"summary": "Leadership in Theater and Worship; drama team including script writing into early 2013.",
+				"details": [
+					{
+						"id": "ccc-theater-worship-h0-d0",
+						"text": "LOREM_IPSUM:ccc-theater-worship-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "ccc-community-service",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Community service",
+		"organization": "Campus City Connection",
+		"dates": "2011–2013",
+		"highlights": [
+			{
+				"id": "ccc-community-service-h0",
+				"summary": "Weekly food service to the homeless (2012); Torres Shelter cooking and serving for ~65 people (Dec…",
+				"details": [
+					{
+						"id": "ccc-community-service-h0-d0",
+						"text": "Weekly food service to the homeless (2012); Torres Shelter cooking and serving for ~65 people (Dec 2013); comedy night fundraiser for an Africa missions trip (2011)."
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "edu-simpson",
+		"kind": "non-software",
+		"category": "education",
+		"title": "B.S. in Music (Composition) — pursued",
+		"organization": "Simpson University",
+		"dates": "2010–2013",
+		"location": "Redding, CA",
+		"tags": [
+			"education"
+		],
+		"highlights": [
+			{
+				"id": "edu-simpson-h0",
+				"summary": "Pursued B.S. in Music with emphasis in Composition and minor in Psychology. Did not complete the degree.",
+				"details": [
+					{
+						"id": "edu-simpson-h0-d0",
+						"text": "LOREM_IPSUM:edu-simpson-h0-d0"
+					}
+				]
+			},
+			{
+				"id": "edu-simpson-h1",
+				"summary": "University Chorale and Drama Club (VP 2010, President 2011).",
+				"details": [
+					{
+						"id": "edu-simpson-h1-d0",
+						"text": "LOREM_IPSUM:edu-simpson-h1-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "old-navy",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Salesman / Cashier",
+		"organization": "Gap Inc. / Old Navy",
+		"dates": "Oct 2012–Jan 2013",
+		"location": "Chico, CA",
+		"tags": [
+			"sales"
+		],
+		"highlights": [
+			{
+				"id": "old-navy-h0",
+				"summary": "Floor sales, checkout, and restocking.",
+				"details": [
+					{
+						"id": "old-navy-h0-d0",
+						"text": "LOREM_IPSUM:old-navy-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "chartwells",
+		"kind": "non-software",
+		"category": "professional",
+		"title": "Dishwasher / Floor man",
+		"organization": "Chartwells",
+		"dates": "2012",
+		"tags": [
+			"ops"
+		],
+		"highlights": [
+			{
+				"id": "chartwells-h0",
+				"summary": "Dish area, closing the cafeteria, on-call and scheduled shifts.",
+				"details": [
+					{
+						"id": "chartwells-h0-d0",
+						"text": "LOREM_IPSUM:chartwells-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "choir-tours",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Choir tours",
+		"organization": "High school and college",
+		"dates": "2007–2012",
+		"highlights": [
+			{
+				"id": "choir-tours-h0",
+				"summary": "New York City and San Francisco (2007, 2009); Portland, Seattle, and Northwest coast (2010–2012).",
+				"details": [
+					{
+						"id": "choir-tours-h0-d0",
+						"text": "LOREM_IPSUM:choir-tours-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "drama-club-simpson",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Drama Club President",
+		"organization": "Simpson University",
+		"dates": "2010–2011",
+		"highlights": [
+			{
+				"id": "drama-club-simpson-h0",
+				"summary": "President (2011); Vice-President (2010).",
+				"details": [
+					{
+						"id": "drama-club-simpson-h0-d0",
+						"text": "LOREM_IPSUM:drama-club-simpson-h0-d0"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "taming-of-the-shrew",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "Petruchio",
+		"organization": "The Taming of the Shrew · Simpson University Drama Club",
+		"dates": "2011",
+		"highlights": [
+			{
+				"id": "taming-of-the-shrew-h0",
+				"summary": "Role as Petruchio; video: https://www.youtube.com/playlist?list=PLF38A98137436629F",
+				"details": [
+					{
+						"id": "taming-of-the-shrew-h0-d0",
+						"text": "Role as Petruchio; video: https://www.youtube.com/playlist?list=PLF38A98137436629F"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "john-his-story",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "John and Jesus",
+		"organization": "John, His Story · Simpson University Drama Club",
+		"dates": "2011",
+		"highlights": [
+			{
+				"id": "john-his-story-h0",
+				"summary": "Roles as John and Jesus; video: https://www.youtube.com/playlist?list=PL02749288672392F2",
+				"details": [
+					{
+						"id": "john-his-story-h0-d0",
+						"text": "Roles as John and Jesus; video: https://www.youtube.com/playlist?list=PL02749288672392F2"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "edu-chico-hs",
+		"kind": "non-software",
+		"category": "education",
+		"title": "High School Diploma",
+		"organization": "Chico Sr. High School",
+		"dates": "2005–2009",
+		"location": "Chico, CA",
+		"tags": [
+			"education"
+		],
+		"highlights": []
+	},
+	{
+		"id": "high-school-choir",
+		"kind": "non-software",
+		"category": "extracurricular",
+		"title": "High school choir",
+		"organization": "Chico Sr. High School",
+		"dates": "2005–2009",
+		"location": "Chico, CA",
+		"highlights": [
+			{
+				"id": "high-school-choir-h0",
+				"summary": "Sang bass and baritone in Madrigals, a cappella, and Sac Street Boys.",
+				"details": [
+					{
+						"id": "high-school-choir-h0-d0",
+						"text": "LOREM_IPSUM:high-school-choir-h0-d0"
+					}
+				]
+			}
+		]
+	}
+]

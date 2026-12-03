@@ -1,0 +1,810 @@
+'use client';
+
+import {
+	useEffect,
+	useRef,
+	useState,
+	type CSSProperties,
+	type FormEvent,
+	type ReactNode,
+} from 'react';
+import { professionalExperience } from '../../data/experience';
+import {
+	SKILL_CATEGORIES,
+	SKILL_TAG_DEFS,
+	type ExperienceHighlight,
+	type SkillTag,
+} from '../../data/experience-skills';
+import {
+	AuthApiError,
+	loginUser,
+	probeCurrentUser,
+	verifyLoginOtp,
+	type AuthUser,
+} from '../../lib/auth-api';
+import { saveExperienceJson } from '../../lib/experience-admin-api';
+
+const ADMIN_EMAIL = 'admin@austenstrine.dev';
+const DOUBLE_TAP_MS = 450;
+
+type RoleDraft = {
+	id: string;
+	kind: 'software' | 'non-software';
+	category: 'professional' | 'education' | 'extracurricular';
+	title: string;
+	organization: string;
+	dates?: string;
+	location?: string;
+	tags?: SkillTag[];
+	highlights: HighlightDraft[];
+};
+
+type HighlightDraft = {
+	id: string;
+	summary: string;
+	tags?: SkillTag[];
+	details: Array<{
+		id: string;
+		text: string;
+		tags?: SkillTag[];
+	}>;
+};
+
+type Selection =
+	| { kind: 'role'; roleId: string }
+	| { kind: 'highlight'; roleId: string; highlightId: string }
+	| { kind: 'tags'; roleId: string; highlightId?: string }
+	| { kind: 'thin'; roleId: string; highlightId: string }
+	| { kind: 'rich'; roleId: string; highlightId: string };
+
+type LoginStep = 'credentials' | 'otp';
+
+function cloneRoles(): RoleDraft[] {
+	return JSON.parse(JSON.stringify(professionalExperience)) as RoleDraft[];
+}
+
+function cloneSkillTags() {
+	return {
+		categories: [...SKILL_CATEGORIES],
+		tags: SKILL_TAG_DEFS.map((def) => {
+			if(def.category) {
+				return {
+					id: def.id,
+					label: def.label,
+					category: def.category,
+				};
+			}
+			return {
+				id: def.id,
+				label: def.label,
+			};
+		}),
+	};
+}
+
+function isAdminUser(user: AuthUser | null): boolean {
+	return Boolean(user && user.email.toLowerCase() === ADMIN_EMAIL);
+}
+
+function findRole(roles: RoleDraft[], roleId: string): RoleDraft | null {
+	return roles.find((role) => role.id === roleId) ?? null;
+}
+
+function findHighlight(
+	roles: RoleDraft[],
+	roleId: string,
+	highlightId: string,
+): ExperienceHighlight | null {
+	const role = findRole(roles, roleId);
+	if(!role) {
+		return null;
+	}
+	return role.highlights.find((h) => h.id === highlightId) ?? null;
+}
+
+const paneShellStyle: CSSProperties = {
+	position: 'fixed',
+	zIndex: 80,
+	display: 'none',
+	boxSizing: 'border-box',
+	border: '1px solid #3b82f6',
+	margin: '-1px',
+	background: 'rgba(13, 27, 42, 0.94)',
+	color: '#e8eef5',
+	fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+	fontSize: '12px',
+	lineHeight: 1.35,
+	overflow: 'auto',
+};
+
+const fieldStyle: CSSProperties = {
+	width: '100%',
+	boxSizing: 'border-box',
+	background: '#0d1b2a',
+	color: '#e8eef5',
+	border: '1px solid #334155',
+	borderRadius: 0,
+	padding: '6px 8px',
+	font: 'inherit',
+};
+
+const labelStyle: CSSProperties = {
+	display: 'block',
+	marginBottom: 4,
+	opacity: 0.8,
+};
+
+function HudButton({
+	children,
+	onClick,
+	disabled,
+	type = 'button',
+}: {
+	children: ReactNode;
+	onClick?: () => void;
+	disabled?: boolean;
+	type?: 'button' | 'submit';
+}) {
+	return (
+		<button
+			type={type}
+			disabled={disabled}
+			onClick={onClick}
+			style={{
+				border: '1px solid #64748b',
+				background: disabled ? '#1e293b' : '#1b263b',
+				color: '#e8eef5',
+				padding: '4px 10px',
+				cursor: disabled ? 'not-allowed' : 'pointer',
+				font: 'inherit',
+			}}
+		>
+			{children}
+		</button>
+	);
+}
+
+export function ExperienceAdminHud() {
+	const [editMode, setEditMode] = useState(false);
+	const [clickthrough, setClickthrough] = useState(false);
+	const [user, setUser] = useState<AuthUser | null>(null);
+	const [authChecked, setAuthChecked] = useState(false);
+	const [roles, setRoles] = useState<RoleDraft[]>(() => cloneRoles());
+	const [skillTags, setSkillTags] = useState(() => cloneSkillTags());
+	const [selection, setSelection] = useState<Selection | null>(null);
+	const [saveState, setSaveState] = useState<string | null>(null);
+	const [saving, setSaving] = useState(false);
+
+	const [loginStep, setLoginStep] = useState<LoginStep>('credentials');
+	const [loginEmail, setLoginEmail] = useState(ADMIN_EMAIL);
+	const [loginPassword, setLoginPassword] = useState('');
+	const [otpCode, setOtpCode] = useState('');
+	const [pendingToken, setPendingToken] = useState<string | null>(null);
+	const [loginError, setLoginError] = useState<string | null>(null);
+	const [loginBusy, setLoginBusy] = useState(false);
+
+	const ctrlHeld = useRef(false);
+	const backtickTaps = useRef<number[]>([]);
+	const altTaps = useRef<number[]>([]);
+
+	useEffect(() => {
+		let cancelled = false;
+		void (async () => {
+			const probe = await probeCurrentUser();
+			if(cancelled) {
+				return;
+			}
+			if(probe.status === 'ok') {
+				setUser(probe.user);
+			}
+			setAuthChecked(true);
+		})();
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+
+	useEffect(() => {
+		const onKeyDown = (event: KeyboardEvent) => {
+			if(event.key === 'Control') {
+				ctrlHeld.current = true;
+				return;
+			}
+			if(!ctrlHeld.current) {
+				return;
+			}
+			const now = Date.now();
+			if(event.code === 'Backquote' || event.key === '`') {
+				event.preventDefault();
+				backtickTaps.current = backtickTaps.current
+					.filter((t) => now - t < DOUBLE_TAP_MS)
+					.concat(now);
+				if(backtickTaps.current.length >= 2) {
+					backtickTaps.current = [];
+					setEditMode((prev) => {
+						const next = !prev;
+						if(next) {
+							setRoles(cloneRoles());
+							setSkillTags(cloneSkillTags());
+							setSelection(null);
+							setSaveState(null);
+							setClickthrough(false);
+						}
+						return next;
+					});
+				}
+				return;
+			}
+			if(event.key === 'Alt') {
+				event.preventDefault();
+				altTaps.current = altTaps.current
+					.filter((t) => now - t < DOUBLE_TAP_MS)
+					.concat(now);
+				if(altTaps.current.length >= 2) {
+					altTaps.current = [];
+					setClickthrough((prev) => !prev);
+				}
+			}
+		};
+		const onKeyUp = (event: KeyboardEvent) => {
+			if(event.key === 'Control') {
+				ctrlHeld.current = false;
+				backtickTaps.current = [];
+				altTaps.current = [];
+			}
+		};
+		window.addEventListener('keydown', onKeyDown, true);
+		window.addEventListener('keyup', onKeyUp, true);
+		return () => {
+			window.removeEventListener('keydown', onKeyDown, true);
+			window.removeEventListener('keyup', onKeyUp, true);
+		};
+	}, []);
+
+	const admin = isAdminUser(user);
+	const showLogin = editMode && authChecked && !admin;
+	const showPanes = editMode && admin;
+
+	const onLoginCredentials = async (event: FormEvent) => {
+		event.preventDefault();
+		setLoginError(null);
+		setLoginBusy(true);
+		try {
+			const pending = await loginUser(loginEmail.trim(), loginPassword);
+			setPendingToken(pending.pendingToken);
+			setLoginStep('otp');
+		}
+		catch(error) {
+			setLoginError(
+				error instanceof AuthApiError
+					? error.message
+					: 'Sign-in failed.',
+			);
+		}
+		finally {
+			setLoginBusy(false);
+		}
+	};
+
+	const onLoginOtp = async (event: FormEvent) => {
+		event.preventDefault();
+		if(!pendingToken) {
+			return;
+		}
+		setLoginError(null);
+		setLoginBusy(true);
+		try {
+			const session = await verifyLoginOtp(pendingToken, otpCode.trim());
+			setUser(session.user);
+			setLoginStep('credentials');
+			setLoginPassword('');
+			setOtpCode('');
+			setPendingToken(null);
+			if(!isAdminUser(session.user)) {
+				setLoginError('Reserved for admin.');
+			}
+		}
+		catch(error) {
+			setLoginError(
+				error instanceof AuthApiError
+					? error.message
+					: 'Code rejected.',
+			);
+		}
+		finally {
+			setLoginBusy(false);
+		}
+	};
+
+	const onSave = async () => {
+		setSaving(true);
+		setSaveState(null);
+		try {
+			const result = await saveExperienceJson({
+				roles,
+				skillTags,
+			});
+			setSaveState(`Saved ${result.written.length} files`);
+		}
+		catch(error) {
+			setSaveState(
+				error instanceof AuthApiError
+					? error.message
+					: 'Save failed.',
+			);
+		}
+		finally {
+			setSaving(false);
+		}
+	};
+
+	const updateRole = (roleId: string, patch: Partial<RoleDraft>) => {
+		setRoles((prev) => prev.map((role) => (
+			role.id === roleId
+				? { ...role, ...patch }
+				: role
+		)));
+	};
+
+	const updateHighlight = (
+		roleId: string,
+		highlightId: string,
+		patch: Partial<HighlightDraft>,
+	) => {
+		setRoles((prev) => prev.map((role) => {
+			if(role.id !== roleId) {
+				return role;
+			}
+			return {
+				...role,
+				highlights: role.highlights.map((highlight) => (
+					highlight.id === highlightId
+						? { ...highlight, ...patch }
+						: highlight
+				)),
+			};
+		}));
+	};
+
+	const panePointer: CSSProperties = clickthrough
+		? { pointerEvents: 'none', opacity: 0.1 }
+		: { pointerEvents: 'auto', opacity: 1 };
+
+	const leftStyle: CSSProperties = {
+		...paneShellStyle,
+		...panePointer,
+		display: showPanes ? 'block' : 'none',
+		top: 8,
+		left: 8,
+		bottom: 220,
+		width: 280,
+		maxWidth: '36vw',
+		padding: 8,
+	};
+
+	const bottomStyle: CSSProperties = {
+		...paneShellStyle,
+		...panePointer,
+		display: showPanes ? 'block' : 'none',
+		left: 8,
+		right: 8,
+		bottom: 8,
+		height: 200,
+		padding: 8,
+	};
+
+	const modalStyle: CSSProperties = {
+		...paneShellStyle,
+		display: showLogin ? 'block' : 'none',
+		top: '30%',
+		left: '50%',
+		transform: 'translateX(-50%)',
+		width: 320,
+		padding: 12,
+		pointerEvents: 'auto',
+		opacity: 1,
+	};
+
+	let editor: ReactNode = (
+		<p style={{ opacity: 0.7, margin: 0 }}>
+			Select a node
+		</p>
+	);
+
+	if(selection?.kind === 'role') {
+		const role = findRole(roles, selection.roleId);
+		if(role) {
+			editor = (
+				<div style={{ display: 'grid', gap: 8 }}>
+					<label style={labelStyle}>
+						title
+						<input
+							style={fieldStyle}
+							value={role.title}
+							onChange={(e) => updateRole(role.id, { title: e.target.value })}
+						/>
+					</label>
+					<label style={labelStyle}>
+						organization
+						<input
+							style={fieldStyle}
+							value={role.organization}
+							onChange={(e) => updateRole(role.id, { organization: e.target.value })}
+						/>
+					</label>
+					<label style={labelStyle}>
+						dates
+						<input
+							style={fieldStyle}
+							value={role.dates ?? ''}
+							onChange={(e) => updateRole(role.id, {
+								dates: e.target.value || undefined,
+							})}
+						/>
+					</label>
+					<label style={labelStyle}>
+						location
+						<input
+							style={fieldStyle}
+							value={role.location ?? ''}
+							onChange={(e) => updateRole(role.id, {
+								location: e.target.value || undefined,
+							})}
+						/>
+					</label>
+				</div>
+			);
+		}
+	}
+	else if(selection?.kind === 'tags') {
+		const role = findRole(roles, selection.roleId);
+		const highlight = selection.highlightId
+			? findHighlight(roles, selection.roleId, selection.highlightId)
+			: null;
+		const current = selection.highlightId
+			? (highlight?.tags ?? [])
+			: (role?.tags ?? []);
+		const joined = current.join(', ');
+		editor = (
+			<label style={labelStyle}>
+				tags (comma-separated ids)
+				<input
+					style={fieldStyle}
+					value={joined}
+					onChange={(e) => {
+						const next = e.target.value
+							.split(',')
+							.map((part) => part.trim())
+							.filter(Boolean) as SkillTag[];
+						if(selection.highlightId) {
+							updateHighlight(selection.roleId, selection.highlightId, {
+								tags: next.length > 0 ? next : undefined,
+							});
+						}
+						else {
+							updateRole(selection.roleId, {
+								tags: next.length > 0 ? next : undefined,
+							});
+						}
+					}}
+				/>
+			</label>
+		);
+	}
+	else if(selection?.kind === 'thin') {
+		const highlight = findHighlight(
+			roles,
+			selection.roleId,
+			selection.highlightId,
+		);
+		if(highlight) {
+			editor = (
+				<label style={labelStyle}>
+					thin summary
+					<textarea
+						style={{ ...fieldStyle, minHeight: 120, resize: 'vertical' }}
+						value={highlight.summary}
+						onChange={(e) => updateHighlight(
+							selection.roleId,
+							selection.highlightId,
+							{ summary: e.target.value },
+						)}
+					/>
+				</label>
+			);
+		}
+	}
+	else if(selection?.kind === 'rich') {
+		const highlight = findHighlight(
+			roles,
+			selection.roleId,
+			selection.highlightId,
+		);
+		const detailText = highlight?.details.map((d) => d.text).join('\n\n') ?? '';
+		if(highlight) {
+			editor = (
+				<label style={labelStyle}>
+					rich detail
+					<textarea
+						style={{ ...fieldStyle, minHeight: 120, resize: 'vertical' }}
+						value={detailText}
+						onChange={(e) => {
+							const text = e.target.value;
+							const first = highlight.details[0];
+							updateHighlight(selection.roleId, selection.highlightId, {
+								details: [
+									{
+										id: first?.id ?? `${highlight.id}-d0`,
+										text,
+										tags: first?.tags
+											? [...first.tags]
+											: undefined,
+									},
+								],
+							});
+						}}
+					/>
+				</label>
+			);
+		}
+	}
+	else if(selection?.kind === 'highlight') {
+		const highlight = findHighlight(
+			roles,
+			selection.roleId,
+			selection.highlightId,
+		);
+		if(highlight) {
+			editor = (
+				<p style={{ margin: 0 }}>
+					{highlight.id}
+				</p>
+			);
+		}
+	}
+
+	return (
+		<>
+			<div
+				style={modalStyle}
+				aria-hidden={!showLogin}
+			>
+				{loginStep === 'credentials'
+					? (
+						<form
+							onSubmit={onLoginCredentials}
+							style={{ display: 'grid', gap: 8 }}
+						>
+							<label style={labelStyle}>
+								email
+								<input
+									style={fieldStyle}
+									type="email"
+									autoComplete="username"
+									value={loginEmail}
+									onChange={(e) => setLoginEmail(e.target.value)}
+								/>
+							</label>
+							<label style={labelStyle}>
+								password
+								<input
+									style={fieldStyle}
+									type="password"
+									autoComplete="current-password"
+									value={loginPassword}
+									onChange={(e) => setLoginPassword(e.target.value)}
+								/>
+							</label>
+							{loginError
+								? (
+									<p style={{ margin: 0, color: '#fca5a5' }}>
+										{loginError}
+									</p>
+								)
+								: null}
+							<HudButton
+								type="submit"
+								disabled={loginBusy}
+							>
+								{loginBusy ? '…' : 'Continue'}
+							</HudButton>
+						</form>
+					)
+					: (
+						<form
+							onSubmit={onLoginOtp}
+							style={{ display: 'grid', gap: 8 }}
+						>
+							<label style={labelStyle}>
+								code
+								<input
+									style={fieldStyle}
+									inputMode="numeric"
+									autoComplete="one-time-code"
+									value={otpCode}
+									onChange={(e) => setOtpCode(e.target.value)}
+								/>
+							</label>
+							{loginError
+								? (
+									<p style={{ margin: 0, color: '#fca5a5' }}>
+										{loginError}
+									</p>
+								)
+								: null}
+							<HudButton
+								type="submit"
+								disabled={loginBusy}
+							>
+								{loginBusy ? '…' : 'Verify'}
+							</HudButton>
+						</form>
+					)}
+			</div>
+
+			<aside
+				style={leftStyle}
+				aria-hidden={!showPanes}
+			>
+				<div
+					style={{
+						display: 'flex',
+						gap: 8,
+						alignItems: 'center',
+						marginBottom: 8,
+					}}
+				>
+					<strong style={{ flex: 1 }}>experience</strong>
+					<HudButton
+						disabled={saving}
+						onClick={() => {
+							void onSave();
+						}}
+					>
+						{saving ? '…' : 'Save'}
+					</HudButton>
+				</div>
+				{saveState
+					? (
+						<p style={{ margin: '0 0 8px', opacity: 0.85 }}>
+							{saveState}
+						</p>
+					)
+					: null}
+				<ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+					{roles.map((role) => (
+						<li
+							key={role.id}
+							style={{ marginBottom: 6 }}
+						>
+							<button
+								type="button"
+								onClick={() => setSelection({ kind: 'role', roleId: role.id })}
+								style={{
+									...treeBtnStyle(
+										selection?.kind === 'role' && selection.roleId === role.id,
+									),
+								}}
+							>
+								{role.id}
+							</button>
+							<ul style={{ listStyle: 'none', margin: '4px 0 0', paddingLeft: 10 }}>
+								{role.highlights.map((highlight, index) => (
+									<li
+										key={highlight.id}
+										style={{ marginBottom: 4 }}
+									>
+										<button
+											type="button"
+											onClick={() => setSelection({
+												kind: 'highlight',
+												roleId: role.id,
+												highlightId: highlight.id,
+											})}
+											style={treeBtnStyle(
+												selection?.kind === 'highlight'
+												&& selection.highlightId === highlight.id,
+											)}
+										>
+											{`h${index}`}
+										</button>
+										<ul style={{ listStyle: 'none', margin: '2px 0 0', paddingLeft: 10 }}>
+											{(
+												[
+													['tags', 'tags'],
+													['thin', 'thin'],
+													['rich', 'rich'],
+												] as const
+											).map(([kind, label]) => (
+												<li key={kind}>
+													<button
+														type="button"
+														onClick={() => setSelection({
+															kind,
+															roleId: role.id,
+															highlightId: highlight.id,
+														})}
+														style={treeBtnStyle(
+															selection?.kind === kind
+															&& 'highlightId' in selection
+															&& selection.highlightId === highlight.id,
+														)}
+													>
+														{label}
+													</button>
+												</li>
+											))}
+										</ul>
+									</li>
+								))}
+								<li>
+									<button
+										type="button"
+										onClick={() => setSelection({
+											kind: 'tags',
+											roleId: role.id,
+										})}
+										style={treeBtnStyle(
+											selection?.kind === 'tags'
+											&& selection.roleId === role.id
+											&& !selection.highlightId,
+										)}
+									>
+										tags
+									</button>
+								</li>
+							</ul>
+						</li>
+					))}
+				</ul>
+				<details style={{ marginTop: 10 }}>
+					<summary style={{ cursor: 'pointer' }}>
+						skill-tags.json
+					</summary>
+					<textarea
+						style={{ ...fieldStyle, minHeight: 100, marginTop: 6 }}
+						value={JSON.stringify(skillTags, null, '\t')}
+						onChange={(e) => {
+							try {
+								const parsed = JSON.parse(e.target.value) as ReturnType<
+									typeof cloneSkillTags
+								>;
+								if(
+									Array.isArray(parsed.categories)
+									&& Array.isArray(parsed.tags)
+								) {
+									setSkillTags(parsed);
+								}
+							}
+							catch {
+								// keep typing until valid JSON
+							}
+						}}
+					/>
+				</details>
+			</aside>
+
+			<section
+				style={bottomStyle}
+				aria-hidden={!showPanes}
+			>
+				{editor}
+			</section>
+		</>
+	);
+}
+
+function treeBtnStyle(active: boolean): CSSProperties {
+	return {
+		display: 'block',
+		width: '100%',
+		textAlign: 'left',
+		background: active ? '#1e3a5f' : 'transparent',
+		border: active ? '1px solid #3b82f6' : '1px solid transparent',
+		margin: active ? '-1px' : 0,
+		color: '#e8eef5',
+		padding: '2px 4px',
+		cursor: 'pointer',
+		font: 'inherit',
+	};
+}
