@@ -1,33 +1,6 @@
-const skills = [
-	{
-		title: 'Frontend',
-		summary: 'Next.js, React, TypeScript, Tailwind CSS, MUI, HTML5, CSS3, Chart.js',
-	},
-	{
-		title: 'Backend',
-		summary: 'Node.js, NestJS (Nest.js), REST APIs, Prisma, PHP, Laravel',
-	},
-	{
-		title: 'Data and search',
-		summary:
-			'PostgreSQL (Postgres), MySQL, MongoDB, Elasticsearch, OpenSearch, Unbxd, Redis',
-	},
-	{
-		title: 'Cloud and operations',
-		summary: 'AWS, Ubuntu, Apache, Bash, Git, CI/CD',
-	},
-	{
-		title: 'Mobile',
-		summary:
-			'Swift (iOS) and SQLite on a paid in-house app at GO Green. Dart/Flutter used there as well; TypeScript, Node.js, and React also from that period.',
-	},
-	{
-		title: 'Working style',
-		summary:
-			'Unsupervised ownership, product-owner communication, junior mentorship, and production incident response.',
-	},
-];
+import { CV_SKILL_GROUPS } from '../../data/cv-content';
 
+/** Homepage skills: same groups as `/cv` (`cv-content.ts`) — do not fork a second list. */
 export function SkillsSection() {
 	return (
 		<section
@@ -61,7 +34,7 @@ export function SkillsSection() {
 					md:grid-cols-2
 				"
 			>
-				{skills.map((skill) => (
+				{CV_SKILL_GROUPS.map((skill) => (
 					<article
 						className="
 							rounded-xl
@@ -70,7 +43,7 @@ export function SkillsSection() {
 							bg-slate-50
 							p-inset
 						"
-						key={skill.title}
+						key={skill.label}
 					>
 						<h3
 							className="
@@ -79,7 +52,7 @@ export function SkillsSection() {
 								text-ink
 							"
 						>
-							{skill.title}
+							{skill.label}
 						</h3>
 						<p
 							className="
@@ -88,7 +61,7 @@ export function SkillsSection() {
 								text-slate-700
 							"
 						>
-							{skill.summary}
+							{skill.list}
 						</p>
 					</article>
 				))}

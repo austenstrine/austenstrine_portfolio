@@ -2,6 +2,19 @@
  * Opinionated skill tags for experience trees.
  * Reverse inheritance: detail → highlight → role (bubble up for match).
  * Siblings do not inherit sideways.
+ *
+ * Agents: `SKILL_TAGS` + tags on `experience.ts` highlights are the tailor/match
+ * vocabulary. Keep tags aligned with CV-level truth in experience blurbs.
+ * Prefer editing `experience.ts` (SSOT) over duplicating stacks in `/cv` JSX —
+ * see the file header on `experience.ts`.
+ *
+ * Thin vs rich (same highlight node — both always exist):
+ * - Collapsed UI → `summary` (thin / condensed).
+ * - Expanded UI → `details[].text` (rich / CV-length).
+ * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
+ * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
+ * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
+ *   Do not “replace thin with rich” by deleting the short summary — they run in parallel.
  */
 
 export const SKILL_TAGS = [
@@ -11,6 +24,8 @@ export const SKILL_TAGS = [
 	'typescript',
 	'nodejs',
 	'react',
+	'nextjs',
+	'nestjs',
 	'ecommerce',
 	'aws',
 	'mobile',
@@ -21,16 +36,36 @@ export const SKILL_TAGS = [
 	'php',
 	'laravel',
 	'javascript',
+	'jquery',
 	'search',
 	'elasticsearch',
+	'opensearch',
+	'unbxd',
 	'mysql',
 	'mongodb',
 	'redis',
 	'ios',
 	'swift',
+	'flutter',
+	'dart',
+	'sqlite',
 	'bash',
 	'postgres',
 	'prisma',
+	'swagger',
+	'chartjs',
+	'tailwind',
+	'mui',
+	'html',
+	'css',
+	'ubuntu',
+	'apache',
+	'git',
+	'ci-cd',
+	'python',
+	'java',
+	'cpp',
+	'stripe',
 	'devops',
 	'support',
 	'sales',
@@ -50,9 +85,12 @@ export type ExperienceDetail = {
 
 export type ExperienceHighlight = {
 	id: string;
-	/** Condensed line shown when collapsed. */
+	/** Thin: condensed line when the row is collapsed. */
 	summary: string;
-	/** Expanded leaf detail(s). May include LOREM_IPSUM:<id>. */
+	/**
+	 * Rich: expanded body when the row is open.
+	 * May include `LOREM_IPSUM:<id>` until filled; print prefers non-lorem text.
+	 */
 	details: readonly ExperienceDetail[];
 	tags?: readonly SkillTag[];
 };
@@ -159,6 +197,10 @@ export function matchingHighlightIds(
 		.map((highlight) => highlight.id);
 }
 
+/**
+ * Thin summary + rich detail in parallel.
+ * `summary` stays condensed (collapsed); `detailText` is the expanded/print body.
+ */
 export function richHighlight(
 	id: string,
 	summary: string,
@@ -180,7 +222,10 @@ export function richHighlight(
 	};
 }
 
-/** Thin known fact: summary is truth; expanded body is mapped lorem until filled. */
+/**
+ * Thin known fact only: collapsed summary is truth; expanded body is LOREM until
+ * upgraded via `richHighlight` (same id) with CV-length detail.
+ */
 export function thinHighlight(
 	id: string,
 	summary: string,
@@ -201,7 +246,7 @@ export function thinHighlight(
 }
 
 /**
- * Print/PDF lines: prefer non-lorem detail text; else summary.
+ * Print/PDF lines: rich (non-lorem detail) when present; else thin summary.
  * Keeps print free of LOREM_IPSUM tokens.
  */
 export function highlightPrintLine(highlight: ExperienceHighlight): string {

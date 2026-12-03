@@ -61,13 +61,18 @@ export const FOR_TARGETS: Record<string, ForTargetConfig> = {
 			'delivery',
 		],
 		// Explicit SE pre-expand: GoGreen + Lumber only (not mentorship spill).
-		// Omit thin/lorem highlights (lumber-h2, lumber-h5, gogreen-h14, …).
 		// Runtime also strips any id whose detail is still LOREM_IPSUM.
 		preExpandHighlightIds: [
 			'lumber-h0',
 			'lumber-h1',
+			'lumber-h2',
 			'lumber-h3',
 			'lumber-h4',
+			'lumber-h5',
+			'lumber-h6',
+			'lumber-h7',
+			'lumber-h8',
+			'lumber-h9',
 			'gogreen-h0',
 			'gogreen-h1',
 			'gogreen-h2',
@@ -82,6 +87,7 @@ export const FOR_TARGETS: Record<string, ForTargetConfig> = {
 			'gogreen-h11',
 			'gogreen-h12',
 			'gogreen-h13',
+			'gogreen-h14',
 		],
 	},
 };
