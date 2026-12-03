@@ -27,8 +27,9 @@ import {
 	saveExperienceJson,
 } from '../../lib/experience-admin-api';
 
-const ADMIN_EMAIL = 'admin@austenstrine.dev';
 const DOUBLE_TAP_MS = 450;
+
+type AdminAccess = 'unknown' | 'yes' | 'no';
 
 type RoleDraft = {
 	id: string;
@@ -83,10 +84,6 @@ function cloneSkillTags() {
 			};
 		}),
 	};
-}
-
-function isAdminUser(user: AuthUser | null): boolean {
-	return Boolean(user && user.email.toLowerCase() === ADMIN_EMAIL);
 }
 
 function findRole(roles: RoleDraft[], roleId: string): RoleDraft | null {
@@ -178,9 +175,10 @@ export function ExperienceAdminHud() {
 	const [saveState, setSaveState] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
 	const [saveWritable, setSaveWritable] = useState(false);
+	const [adminAccess, setAdminAccess] = useState<AdminAccess>('unknown');
 
 	const [loginStep, setLoginStep] = useState<LoginStep>('credentials');
-	const [loginEmail, setLoginEmail] = useState(ADMIN_EMAIL);
+	const [loginEmail, setLoginEmail] = useState('');
 	const [loginPassword, setLoginPassword] = useState('');
 	const [otpCode, setOtpCode] = useState('');
 	const [pendingToken, setPendingToken] = useState<string | null>(null);
@@ -209,7 +207,16 @@ export function ExperienceAdminHud() {
 	}, []);
 
 	useEffect(() => {
-		if(!editMode || !isAdminUser(user)) {
+		if(!editMode) {
+			setAdminAccess('unknown');
+			setSaveWritable(false);
+			return;
+		}
+		if(!authChecked) {
+			return;
+		}
+		if(!user) {
+			setAdminAccess('no');
 			setSaveWritable(false);
 			return;
 		}
@@ -220,6 +227,7 @@ export function ExperienceAdminHud() {
 				if(cancelled) {
 					return;
 				}
+				setAdminAccess('yes');
 				setSaveWritable(status.writable);
 				if(!status.writable) {
 					const parts = [
@@ -234,6 +242,18 @@ export function ExperienceAdminHud() {
 					return;
 				}
 				setSaveWritable(false);
+				if(error instanceof AuthApiError && error.status === 403) {
+					setAdminAccess('no');
+					setSaveState(null);
+					return;
+				}
+				if(error instanceof AuthApiError && error.status === 401) {
+					setUser(null);
+					setAdminAccess('no');
+					setSaveState(null);
+					return;
+				}
+				setAdminAccess('no');
 				setSaveState(
 					error instanceof AuthApiError
 						? error.message
@@ -244,7 +264,7 @@ export function ExperienceAdminHud() {
 		return () => {
 			cancelled = true;
 		};
-	}, [editMode, user]);
+	}, [editMode, authChecked, user]);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -303,9 +323,9 @@ export function ExperienceAdminHud() {
 		};
 	}, []);
 
-	const admin = isAdminUser(user);
-	const showLogin = editMode && authChecked && !admin;
-	const showPanes = editMode && admin;
+	const showLogin = editMode && authChecked && !user;
+	const showDenied = editMode && authChecked && Boolean(user) && adminAccess === 'no';
+	const showPanes = editMode && adminAccess === 'yes';
 
 	const onLoginCredentials = async (event: FormEvent) => {
 		event.preventDefault();
@@ -338,13 +358,12 @@ export function ExperienceAdminHud() {
 		try {
 			const session = await verifyLoginOtp(pendingToken, otpCode.trim());
 			setUser(session.user);
+			setAdminAccess('unknown');
 			setLoginStep('credentials');
+			setLoginEmail('');
 			setLoginPassword('');
 			setOtpCode('');
 			setPendingToken(null);
-			if(!isAdminUser(session.user)) {
-				setLoginError('Reserved for admin.');
-			}
 		}
 		catch(error) {
 			setLoginError(
@@ -437,7 +456,7 @@ export function ExperienceAdminHud() {
 
 	const modalStyle: CSSProperties = {
 		...paneShellStyle,
-		display: showLogin ? 'block' : 'none',
+		display: (showLogin || showDenied) ? 'block' : 'none',
 		top: '30%',
 		left: '50%',
 		transform: 'translateX(-50%)',
@@ -609,9 +628,16 @@ export function ExperienceAdminHud() {
 		<>
 			<div
 				style={modalStyle}
-				aria-hidden={!showLogin}
+				aria-hidden={!showLogin && !showDenied}
 			>
-				{loginStep === 'credentials'
+				{showDenied
+					? (
+						<p style={{ margin: 0 }}>
+							Access denied.
+						</p>
+					)
+					: null}
+				{showLogin && loginStep === 'credentials'
 					? (
 						<form
 							onSubmit={onLoginCredentials}
@@ -652,7 +678,9 @@ export function ExperienceAdminHud() {
 							</HudButton>
 						</form>
 					)
-					: (
+					: null}
+				{showLogin && loginStep === 'otp'
+					? (
 						<form
 							onSubmit={onLoginOtp}
 							style={{ display: 'grid', gap: 8 }}
@@ -681,7 +709,8 @@ export function ExperienceAdminHud() {
 								{loginBusy ? '…' : 'Verify'}
 							</HudButton>
 						</form>
-					)}
+					)
+					: null}
 			</div>
 
 			<aside

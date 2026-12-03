@@ -11,7 +11,7 @@ TypeScript loaders: `../experience.ts`, `../experience-skills.ts`. Consumers (ho
 
 ## Save (admin HUD)
 
-Signed-in `admin@austenstrine.dev` only. Nest `PUT /api/experience-admin` writes **only** these JSON files (never `.ts`). Status: `GET /api/experience-admin/status` → `{ dir, writable, reason }`.
+Reserved signed-in admin only (server-enforced). Nest `PUT /api/experience-admin` writes **only** these JSON files (never `.ts`). Status: `GET /api/experience-admin/status` → `{ dir, writable, reason }`. HUD login never prefills or names the admin address.
 
 ### Where writes are allowed
 
