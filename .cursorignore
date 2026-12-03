@@ -44,9 +44,6 @@
 # Generated API client / Prisma emit (also gitignored)
 apps/api/generated/
 
-# --- Graphify (generated; rebuild with graphify extract) ---
-graphify-out/
-
 # --- Playwright / test / screenshot dumps ---
 **/playwright-report/
 **/test-results/

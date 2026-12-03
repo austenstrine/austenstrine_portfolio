@@ -7,11 +7,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 JSON=0
+FORCE=0
 CMD=""
 
 usage() {
   cat <<'EOF'
-Usage: ./bin/agent-cli [<command>] [--json] [--help]
+Usage: ./bin/agent-cli [<command>] [--json] [--force] [--help]
 
 Commands (default: orient):
   orient    High-value map (~one command to start). Alias: default / no args.
@@ -24,10 +25,13 @@ Commands (default: orient):
   helpers   Sibling tool-repo consumption status (detected from this tree).
   watchdog  Softlock + subagent watchdog binaries, metrics paths, start hints.
   graphify  Ensure graphify-out matches git HEAD (ops/tooling/graphify-ensure.sh).
+            Prefer --json and check usable/graphPresent before query.
+            --force forwards to graphify-ensure.sh --force.
   lint      Fail-closed prefs + ESLint prefs + workspace typecheck (same as npm run lint).
 
 Flags:
   --json    Machine-readable object (where implemented).
+  --force   Forwarded by graphify to ops/tooling/graphify-ensure.sh --force.
   -h, --help
 
 Same-VM note: edit via git worktree; do not mutate /agent/repos/* in place.
@@ -44,6 +48,7 @@ args=()
 for a in "$@"; do
   case "$a" in
     --json) JSON=1 ;;
+    --force) FORCE=1 ;;
     -h|--help|help) usage; exit 0 ;;
     -*) die "unknown flag: $a (try --help)" ;;
     *) args+=("$a") ;;
@@ -560,18 +565,48 @@ EOF
 }
 
 cmd_graphify() {
+  local ensure_args=()
+  if [[ "$FORCE" -eq 1 ]]; then
+    ensure_args+=(--force)
+  fi
   if [[ "$JSON" -eq 1 ]]; then
     local out status=0
-    out="$("$ROOT/ops/tooling/graphify-ensure.sh" 2>&1)" || status=$?
+    out="$("$ROOT/ops/tooling/graphify-ensure.sh" "${ensure_args[@]}" 2>&1)" || status=$?
+    local graph_path="$ROOT/graphify-out/graph.json"
+    local graph_present=0
+    [[ -f "$graph_path" ]] && graph_present=1
     node -e '
 const text=process.argv[1];
 const status=Number(process.argv[2]);
-const fresh=/fresh \(HEAD/.test(text);
-process.stdout.write(JSON.stringify({ok:status===0,fresh,status,output:text.trimEnd()},null,2)+"\n");
-' "$out" "$status"
-    return "$status"
+const graphPresentDisk=process.argv[3]==="1";
+const parseBool=(re, fallback)=>{
+  const m=text.match(re);
+  if(!m) return fallback;
+  return m[1]==="true";
+};
+// Prefer ensure result line; fall back to heuristics + disk check.
+const graphPresent=parseBool(/graphify-ensure: result[^\n]*graphPresent=(true|false)/, graphPresentDisk) || graphPresentDisk;
+const usable=parseBool(/graphify-ensure: result[^\n]*usable=(true|false)/, graphPresent) && graphPresent;
+const fresh=parseBool(/graphify-ensure: result[^\n]*fresh=(true|false)/, /fresh \(HEAD/.test(text)) && graphPresent;
+const rebuilt=parseBool(/graphify-ensure: result[^\n]*rebuilt=(true|false)/, /graphify-ensure: ok \(stamped/.test(text));
+const softFailed=parseBool(/graphify-ensure: result[^\n]*softFailed=(true|false)/, /soft-exit 0/.test(text));
+// ok must not look healthy when the graph file is missing (hook soft-exit 0).
+const ok=status===0 && usable && graphPresent;
+process.stdout.write(JSON.stringify({
+  ok,
+  usable,
+  graphPresent,
+  fresh,
+  rebuilt,
+  softFailed,
+  status,
+  output:text.trimEnd()
+},null,2)+"\n");
+' "$out" "$status" "$graph_present"
+    # Exit 0 when ensure soft-exited; agents should read usable/ok, not only $? .
+    return 0
   fi
-  "$ROOT/ops/tooling/graphify-ensure.sh"
+  "$ROOT/ops/tooling/graphify-ensure.sh" "${ensure_args[@]}"
 }
 
 cmd_orient() {
