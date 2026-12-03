@@ -3,10 +3,10 @@
  * Reverse inheritance: detail → highlight → role (bubble up for match).
  * Siblings do not inherit sideways.
  *
- * Agents: `SKILL_TAGS` + tags on `experience.ts` highlights are the tailor/match
- * vocabulary. Keep tags aligned with CV-level truth in experience blurbs.
- * Prefer editing `experience.ts` (SSOT) over duplicating stacks in `/cv` JSX —
- * see the file header on `experience.ts`.
+ * Agents: `SKILL_TAG_DEFS` / `SKILL_TAGS` + tags on `experience.ts` highlights
+ * are the tailor/match vocabulary + Skills-section SSOT (label + category).
+ * Prefer editing tags/defs here and `experience.ts` over hardcoding skill lists
+ * in `cv-content.ts` or section JSX — see `experience.ts` header.
  *
  * Thin vs rich (same highlight node — both always exist):
  * - Collapsed UI → `summary` (thin / condensed).
@@ -17,65 +17,164 @@
  *   Do not “replace thin with rich” by deleting the short summary — they run in parallel.
  */
 
-export const SKILL_TAGS = [
-	'full-stack',
-	'api-integrations',
-	'mentorship',
-	'typescript',
-	'nodejs',
-	'react',
-	'nextjs',
-	'nestjs',
-	'ecommerce',
-	'aws',
-	'mobile',
-	'delivery',
-	'product-collaboration',
-	'cs-foundation',
-	'seniority',
-	'php',
-	'laravel',
-	'javascript',
-	'jquery',
-	'search',
-	'elasticsearch',
-	'opensearch',
-	'unbxd',
-	'mysql',
-	'mongodb',
-	'redis',
-	'ios',
-	'swift',
-	'flutter',
-	'dart',
-	'sqlite',
-	'bash',
-	'postgres',
-	'prisma',
-	'swagger',
-	'chartjs',
-	'tailwind',
-	'mui',
-	'html',
-	'css',
-	'ubuntu',
-	'apache',
-	'git',
-	'ci-cd',
-	'python',
-	'java',
-	'cpp',
-	'stripe',
-	'devops',
-	'support',
-	'sales',
-	'ops',
-	'theater',
-	'education',
-	'leadership',
+export const SKILL_CATEGORIES = [
+	'Frontend',
+	'Backend',
+	'Data & search',
+	'Mobile',
+	'Infrastructure',
+	'How I work',
 ] as const;
 
-export type SkillTag = (typeof SKILL_TAGS)[number];
+export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
+
+/**
+ * Skill-tag SSOT: id (match / reverse-inherit), user-facing label, optional
+ * homepage/CV category. Tags without `category` stay match vocabulary only.
+ * Homepage `#skills` + CV skill grid derive groups from tags present on
+ * software professional experience (union), grouped by `category`.
+ */
+export const SKILL_TAG_DEFS = [
+	// Frontend
+	{ id: 'nextjs', label: 'Next.js', category: 'Frontend' },
+	{ id: 'react', label: 'React', category: 'Frontend' },
+	{ id: 'typescript', label: 'TypeScript', category: 'Frontend' },
+	{ id: 'tailwind', label: 'Tailwind CSS', category: 'Frontend' },
+	{ id: 'mui', label: 'MUI', category: 'Frontend' },
+	{ id: 'html', label: 'HTML5', category: 'Frontend' },
+	{ id: 'css', label: 'CSS3', category: 'Frontend' },
+	{ id: 'chartjs', label: 'Chart.js', category: 'Frontend' },
+	{ id: 'javascript', label: 'JavaScript', category: 'Frontend' },
+	{ id: 'jquery', label: 'jQuery', category: 'Frontend' },
+	// Backend
+	{ id: 'nodejs', label: 'Node.js', category: 'Backend' },
+	{ id: 'nestjs', label: 'NestJS (Nest.js)', category: 'Backend' },
+	{ id: 'php', label: 'PHP', category: 'Backend' },
+	{ id: 'laravel', label: 'Laravel', category: 'Backend' },
+	{ id: 'api-integrations', label: 'REST APIs', category: 'Backend' },
+	{ id: 'prisma', label: 'Prisma', category: 'Backend' },
+	{ id: 'swagger', label: 'Swagger', category: 'Backend' },
+	{ id: 'stripe', label: 'Stripe', category: 'Backend' },
+	// Data & search
+	{ id: 'postgres', label: 'PostgreSQL (Postgres)', category: 'Data & search' },
+	{ id: 'mysql', label: 'MySQL', category: 'Data & search' },
+	{ id: 'mongodb', label: 'MongoDB', category: 'Data & search' },
+	{ id: 'elasticsearch', label: 'Elasticsearch', category: 'Data & search' },
+	{ id: 'opensearch', label: 'OpenSearch', category: 'Data & search' },
+	{ id: 'unbxd', label: 'Unbxd', category: 'Data & search' },
+	{ id: 'redis', label: 'Redis', category: 'Data & search' },
+	{ id: 'search', label: 'Search', category: 'Data & search' },
+	// Mobile
+	{ id: 'swift', label: 'Swift', category: 'Mobile' },
+	{ id: 'ios', label: 'iOS', category: 'Mobile' },
+	{ id: 'sqlite', label: 'SQLite', category: 'Mobile' },
+	{ id: 'dart', label: 'Dart', category: 'Mobile' },
+	{ id: 'flutter', label: 'Flutter', category: 'Mobile' },
+	{ id: 'mobile', label: 'Mobile', category: 'Mobile' },
+	// Infrastructure
+	{ id: 'aws', label: 'AWS', category: 'Infrastructure' },
+	{ id: 'ubuntu', label: 'Ubuntu', category: 'Infrastructure' },
+	{ id: 'apache', label: 'Apache', category: 'Infrastructure' },
+	{ id: 'bash', label: 'Bash', category: 'Infrastructure' },
+	{ id: 'git', label: 'Git', category: 'Infrastructure' },
+	{ id: 'ci-cd', label: 'CI/CD', category: 'Infrastructure' },
+	{ id: 'devops', label: 'DevOps', category: 'Infrastructure' },
+	// How I work (labels migrate CV soft-skill copy)
+	{ id: 'delivery', label: 'Unsupervised ownership', category: 'How I work' },
+	{ id: 'product-collaboration', label: 'Product-owner communication', category: 'How I work' },
+	{ id: 'mentorship', label: 'Junior mentorship', category: 'How I work' },
+	// Match vocabulary only (no Skills-section category)
+	{ id: 'support', label: 'Support' },
+	{ id: 'full-stack', label: 'Full-stack' },
+	{ id: 'ecommerce', label: 'E-commerce' },
+	{ id: 'seniority', label: 'Seniority' },
+	{ id: 'cs-foundation', label: 'CS foundation' },
+	{ id: 'python', label: 'Python' },
+	{ id: 'java', label: 'Java' },
+	{ id: 'cpp', label: 'C++' },
+	{ id: 'ops', label: 'Operations' },
+	{ id: 'sales', label: 'Sales' },
+	{ id: 'theater', label: 'Theater' },
+	{ id: 'education', label: 'Education' },
+	{ id: 'leadership', label: 'Leadership' },
+] as const;
+
+/**
+ * Optional category list copy when joined labels would lose migrated CV prose
+ * (Mobile context, How I work soft skills). Presence still requires ≥1 tagged
+ * skill in that category on experience.
+ */
+export const SKILL_CATEGORY_LIST_OVERRIDES: Partial<
+	Record<SkillCategory, string>
+> = {
+	Mobile:
+		'Swift (iOS) and SQLite on a paid in-house app at GO Green. Dart/Flutter used there as well; TypeScript, Node.js, and React also from that period.',
+	'How I work':
+		'Unsupervised ownership, product-owner communication, junior mentorship, production incident response.',
+};
+
+export type SkillTagDef = (typeof SKILL_TAG_DEFS)[number];
+export type SkillTag = SkillTagDef['id'];
+
+export const SKILL_TAGS: readonly SkillTag[] = SKILL_TAG_DEFS.map(
+	(def) => def.id,
+);
+
+const SKILL_TAG_BY_ID: ReadonlyMap<SkillTag, SkillTagDef> = new Map(
+	SKILL_TAG_DEFS.map((def) => [def.id, def]),
+);
+
+export function skillTagDef(tag: SkillTag): SkillTagDef {
+	const def = SKILL_TAG_BY_ID.get(tag);
+	if(!def) {
+		throw new Error(`Unknown skill tag: ${tag}`);
+	}
+	return def;
+}
+
+export type SkillGroup = {
+	label: SkillCategory;
+	list: string;
+};
+
+/**
+ * Group present tags into Skills/CV rows. Order follows SKILL_CATEGORIES;
+ * within a group, registry order. Omits empty categories.
+ */
+export function skillGroupsFromPresentTags(
+	present: readonly SkillTag[],
+): SkillGroup[] {
+	const have = new Set<SkillTag>(present);
+	const groups: SkillGroup[] = [];
+	for(const category of SKILL_CATEGORIES) {
+		const labels: string[] = [];
+		for(const def of SKILL_TAG_DEFS) {
+			if(!('category' in def) || def.category !== category) {
+				continue;
+			}
+			if(!have.has(def.id)) {
+				continue;
+			}
+			// Skip umbrella "Mobile" label when sibling stack tags already list.
+			if(def.id === 'mobile' && labels.length > 0) {
+				continue;
+			}
+			if(def.id === 'search' && labels.length > 0) {
+				continue;
+			}
+			labels.push(def.label);
+		}
+		if(labels.length === 0) {
+			continue;
+		}
+		groups.push({
+			label: category,
+			list: SKILL_CATEGORY_LIST_OVERRIDES[category] ?? labels.join(', '),
+		});
+	}
+	return groups;
+}
+
 
 export type ExperienceDetail = {
 	id: string;

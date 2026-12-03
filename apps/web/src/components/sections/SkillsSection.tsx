@@ -1,6 +1,6 @@
 import { CV_SKILL_GROUPS } from '../../data/cv-content';
 
-/** Homepage skills: same groups as `/cv` (`cv-content.ts`) — do not fork a second list. */
+/** Homepage `#skills`: groups derived from experience tags (same as `/cv`). */
 export function SkillsSection() {
 	return (
 		<section

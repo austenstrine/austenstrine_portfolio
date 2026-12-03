@@ -17,8 +17,9 @@ import {
  *   Filling a leaf means writing rich detail — do not erase the thin summary.
  * - Source notes / long-form memory: `linkedin-recommendations/additional-details.txt`
  *   (fold into highlights here; do not leave truth only in that file).
- * - `cv-content.ts` keeps summary paragraphs + skill groups; job/education
- *   narratives live in this tree.
+ * - Skill groups for `/cv` + homepage `#skills` derive from tags here +
+ *   `SKILL_TAG_DEFS` in `experience-skills.ts`. `cv-content.ts` keeps summary
+ *   paragraphs only as chrome; job/education narratives live in this tree.
  */
 
 export type ExperienceKind = 'software' | 'non-software';
@@ -231,7 +232,7 @@ export const professionalExperience: ExperienceRole[] = [
 				'gogreen-h0',
 				'Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).',
 				'Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).',
-				['ecommerce', 'php', 'laravel', 'javascript', 'jquery', 'css'],
+				['ecommerce', 'php', 'laravel', 'javascript', 'jquery', 'html', 'css'],
 			),
 			richHighlight(
 				'gogreen-h1',
