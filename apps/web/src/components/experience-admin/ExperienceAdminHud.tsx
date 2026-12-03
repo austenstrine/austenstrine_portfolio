@@ -22,7 +22,10 @@ import {
 	verifyLoginOtp,
 	type AuthUser,
 } from '../../lib/auth-api';
-import { saveExperienceJson } from '../../lib/experience-admin-api';
+import {
+	fetchExperienceAdminStatus,
+	saveExperienceJson,
+} from '../../lib/experience-admin-api';
 
 const ADMIN_EMAIL = 'admin@austenstrine.dev';
 const DOUBLE_TAP_MS = 450;
@@ -174,6 +177,7 @@ export function ExperienceAdminHud() {
 	const [selection, setSelection] = useState<Selection | null>(null);
 	const [saveState, setSaveState] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
+	const [saveWritable, setSaveWritable] = useState(false);
 
 	const [loginStep, setLoginStep] = useState<LoginStep>('credentials');
 	const [loginEmail, setLoginEmail] = useState(ADMIN_EMAIL);
@@ -203,6 +207,36 @@ export function ExperienceAdminHud() {
 			cancelled = true;
 		};
 	}, []);
+
+	useEffect(() => {
+		if(!editMode || !isAdminUser(user)) {
+			setSaveWritable(false);
+			return;
+		}
+		let cancelled = false;
+		void (async () => {
+			try {
+				const status = await fetchExperienceAdminStatus();
+				if(cancelled) {
+					return;
+				}
+				setSaveWritable(status.writable);
+				if(!status.writable) {
+					setSaveState('unavailable');
+				}
+			}
+			catch {
+				if(cancelled) {
+					return;
+				}
+				setSaveWritable(false);
+				setSaveState('unavailable');
+			}
+		})();
+		return () => {
+			cancelled = true;
+		};
+	}, [editMode, user]);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -656,7 +690,7 @@ export function ExperienceAdminHud() {
 				>
 					<strong style={{ flex: 1 }}>experience</strong>
 					<HudButton
-						disabled={saving}
+						disabled={saving || !saveWritable}
 						onClick={() => {
 							void onSave();
 						}}
@@ -800,8 +834,9 @@ function treeBtnStyle(active: boolean): CSSProperties {
 		width: '100%',
 		textAlign: 'left',
 		background: active ? '#1e3a5f' : 'transparent',
+		// Always 1px border + -1px margin — never toggle (zero CLS).
 		border: active ? '1px solid #3b82f6' : '1px solid transparent',
-		margin: active ? '-1px' : 0,
+		margin: '-1px',
 		color: '#e8eef5',
 		padding: '2px 4px',
 		cursor: 'pointer',
