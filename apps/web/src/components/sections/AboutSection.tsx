@@ -114,6 +114,7 @@ function RecommendationPhotoLink({
 				relative
 				mx-auto
 				block
+				w-fit
 				shrink-0
 				md:mx-0
 			"
