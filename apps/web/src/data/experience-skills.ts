@@ -99,20 +99,6 @@ export const SKILL_TAG_DEFS = [
 	{ id: 'leadership', label: 'Leadership' },
 ] as const;
 
-/**
- * Optional category list copy when joined labels would lose migrated CV prose
- * (Mobile context, How I work soft skills). Presence still requires ≥1 tagged
- * skill in that category on experience.
- */
-export const SKILL_CATEGORY_LIST_OVERRIDES: Partial<
-	Record<SkillCategory, string>
-> = {
-	Mobile:
-		'Swift (iOS) and SQLite on a paid in-house app at GO Green. Dart/Flutter used there as well; TypeScript, Node.js, and React also from that period.',
-	'How I work':
-		'Unsupervised ownership, product-owner communication, junior mentorship, production incident response.',
-};
-
 export type SkillTagDef = (typeof SKILL_TAG_DEFS)[number];
 export type SkillTag = SkillTagDef['id'];
 
@@ -169,7 +155,7 @@ export function skillGroupsFromPresentTags(
 		}
 		groups.push({
 			label: category,
-			list: SKILL_CATEGORY_LIST_OVERRIDES[category] ?? labels.join(', '),
+			list: labels.join(', '),
 		});
 	}
 	return groups;
