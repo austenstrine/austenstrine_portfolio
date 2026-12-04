@@ -10,8 +10,8 @@ export const HERO_WASH_BG_CLASS = `
 
 /**
  * Soft asgreen fill for nested homepage cards on white shells.
- * Flat asgreen only — no dark→asgreen curve.
+ * Flat asgreen only — no dark→asgreen curve / no gradient.
  * Use a Tailwind opacity-scale key (/5,/10,/15,/20…): /8 is not in the
  * scale, so bg-asgreen/8 never emits CSS and cards read white.
  */
-export const SOFT_HERO_WASH_BG_CLASS = 'bg-asgreen/20';
+export const SOFT_HERO_WASH_BG_CLASS = 'bg-asgreen/5';
