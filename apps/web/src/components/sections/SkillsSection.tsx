@@ -1,4 +1,5 @@
 import { CV_SKILL_GROUPS } from '../../data/cv-content';
+import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
 /** Homepage `#skills`: groups derived from experience tags (same as `/cv`). */
 export function SkillsSection() {
@@ -36,13 +37,13 @@ export function SkillsSection() {
 			>
 				{CV_SKILL_GROUPS.map((skill) => (
 					<article
-						className="
+						className={`
 							rounded-xl
 							border
-							border-slate-200
-							bg-slate-50
+							border-asgreen/15
+							${SOFT_HERO_WASH_BG_CLASS}
 							p-inset
-						"
+						`}
 						key={skill.label}
 					>
 						<h3
@@ -58,7 +59,7 @@ export function SkillsSection() {
 							className="
 								mt-2
 								text-sm
-								text-slate-700
+								text-asgreen-dark
 							"
 						>
 							{skill.list}
