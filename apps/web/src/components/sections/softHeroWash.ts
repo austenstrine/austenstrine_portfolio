@@ -1,10 +1,11 @@
 /**
- * Full hero asgreen curve (tip a1f8504) for solid chrome sections
- * (contact, footer) — white text on green, cohesive with HeroSection.
+ * Full hero asgreen curve for solid chrome sections (contact, footer).
+ * Always to_right / from-left — never top/stack origin (unlike HeroSection
+ * stack variants). White text on green, cohesive with desktop hero wash.
  */
 export const HERO_WASH_BG_CLASS = `
 	bg-asgreen
-	bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+	bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
 `;
 
 /**
