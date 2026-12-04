@@ -1,13 +1,9 @@
 /**
- * Full hero asgreen curve for solid chrome sections (contact, footer).
- * Field = asgreen-dark; lighter asgreen wash on the RIGHT only.
+ * Full solid asgreen-dark chrome for contact + footer.
+ * Flat asgreen-dark only — no gradient / no curve wash.
  * Never top/stack origin (unlike HeroSection stack variants). White text on green.
- * Curve is the inverse of HeroSection’s light-field wash (that one = dark-left + asgreen field).
  */
-export const HERO_WASH_BG_CLASS = `
-	bg-asgreen-dark
-	bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen)_4%,theme(colors.asgreen-dark))_28%,color-mix(in_srgb,theme(colors.asgreen)_12%,theme(colors.asgreen-dark))_58%,color-mix(in_srgb,theme(colors.asgreen)_32%,theme(colors.asgreen-dark))_82%,theme(colors.asgreen)_100%)]
-`;
+export const HERO_WASH_BG_CLASS = 'bg-asgreen-dark';
 
 /**
  * Soft asgreen fill for nested homepage cards on white shells.
