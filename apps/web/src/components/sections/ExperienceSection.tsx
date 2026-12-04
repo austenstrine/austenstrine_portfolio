@@ -19,6 +19,7 @@ import {
 	ExperiencePrintSheet,
 	printSelectedExperience,
 } from './ExperiencePrintSheet';
+import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
 const SOFTWARE_COUNT = professionalExperience.filter(
 	(role) => role.kind === 'software',
@@ -268,7 +269,7 @@ function ExperienceHighlightRow({
 						flex-1
 						text-sm
 						leading-relaxed
-						text-slate-700
+						text-asgreen-dark
 					"
 				>
 					{highlight.summary}
@@ -285,9 +286,9 @@ function ExperienceHighlightRow({
 						justify-center
 						rounded-full
 						border
-						border-slate-200
+						border-asgreen/25
 						bg-white
-						text-slate-600
+						text-asgreen
 						transition
 						hover:border-sky
 						hover:text-sky
@@ -318,11 +319,11 @@ function ExperienceHighlightRow({
 						className="
 							mt-2
 							border-l-2
-							border-slate-200
+							border-asgreen/25
 							pl-3
 							text-sm
 							leading-relaxed
-							text-slate-600
+							text-asgreen
 							whitespace-pre-wrap
 						"
 						id={panelId}
@@ -333,7 +334,7 @@ function ExperienceHighlightRow({
 									className="
 										font-mono
 										text-xs
-										text-slate-400
+										text-asgreen/50
 									"
 								>
 									{detailText}
@@ -363,8 +364,8 @@ function ExperienceRoleCard({
 			className={`
 				rounded-2xl
 				border
-				border-slate-100
-				bg-frost/60
+				border-asgreen/15
+				${SOFT_HERO_WASH_BG_CLASS}
 				p-inset
 				md:p-6
 				${className}
@@ -395,7 +396,7 @@ function ExperienceRoleCard({
 							className="
 								shrink-0
 								text-sm
-								text-slate-500
+								text-asgreen
 							"
 						>
 							{duration}
@@ -421,7 +422,7 @@ function ExperienceRoleCard({
 							font-medium
 							uppercase
 							tracking-wide
-							text-slate-500
+							text-asgreen
 						"
 					>
 						{role.location}

@@ -3,6 +3,7 @@ import type { Recommendation } from '../../data/recommendations';
 import { CdnImg } from '../CdnImg';
 import { ExternalHoverIcon } from '../ExternalHoverIcon';
 import { ExternalLinkIcon } from '../icons/ExternalLinkIcon';
+import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
 function RecommendationAttribution({
 	recommendation,
@@ -37,12 +38,12 @@ function RecommendationAttribution({
 				target="_blank"
 			>
 				{recommendation.name}
-				<ExternalHoverIcon className="text-slate-400" />
+				<ExternalHoverIcon className="text-asgreen/50" />
 			</a>
 			<p
 				className="
 					text-sm
-					text-slate-600
+					text-asgreen
 				"
 			>
 				{recommendation.headline}
@@ -53,7 +54,7 @@ function RecommendationAttribution({
 					font-medium
 					uppercase
 					tracking-wide
-					text-slate-500
+					text-asgreen
 				"
 			>
 				{recommendation.relationship}
@@ -81,7 +82,7 @@ function RecommendationQuote({
 				pl-4
 				text-base
 				leading-relaxed
-				text-slate-700
+				text-asgreen-dark
 			"
 		>
 			{
@@ -188,15 +189,15 @@ function FeaturedRecommendation({
 }) {
 	return (
 		<article
-			className="
+			className={`
 				rounded-2xl
 				border
-				border-slate-100
-				bg-frost/60
+				border-asgreen/15
+				${SOFT_HERO_WASH_BG_CLASS}
 				p-inset
 				md:col-span-2
 				md:p-6
-			"
+			`}
 		>
 			<div
 				className="
@@ -234,14 +235,14 @@ function SupportingRecommendation({
 }) {
 	return (
 		<article
-			className="
+			className={`
 				rounded-2xl
 				border
-				border-slate-100
-				bg-frost/60
+				border-asgreen/15
+				${SOFT_HERO_WASH_BG_CLASS}
 				p-inset
 				md:p-6
-			"
+			`}
 		>
 			<div
 				className="
