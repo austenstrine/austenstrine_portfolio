@@ -45,7 +45,7 @@ export function HeroSection() {
 						w-52
 						rounded-full
 						border-4
-						border-asgreen/40
+						border-asgreen-light
 						object-cover
 						shadow-2xl
 					"
