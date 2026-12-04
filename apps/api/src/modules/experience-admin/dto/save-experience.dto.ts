@@ -6,6 +6,7 @@ import {
 	IsObject,
 	IsOptional,
 	IsString,
+	Matches,
 	ValidateNested,
 } from 'class-validator';
 
@@ -15,6 +16,9 @@ const EXPERIENCE_CATEGORIES = [
 	'education',
 	'extracurricular',
 ] as const;
+
+/** URL path segment for `/for/[slug]` — letters, digits, `. _ -`. */
+const FOR_SLUG_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 class ExperienceDetailDto {
 	@IsString()
@@ -106,6 +110,50 @@ class SkillTagsFileDto {
 	tags!: SkillTagDto[];
 }
 
+class HomepageTailorDto {
+	@IsString()
+	headline!: string;
+
+	@IsString()
+	blurb!: string;
+
+	@IsArray()
+	@IsString({ each: true })
+	skillSet!: string[];
+
+	@IsArray()
+	@IsString({ each: true })
+	preExpandHighlightIds!: string[];
+}
+
+class ForTargetDto {
+	@IsString()
+	@Matches(FOR_SLUG_PATTERN)
+	slug!: string;
+
+	@IsString()
+	headline!: string;
+
+	@IsString()
+	blurb!: string;
+
+	@IsArray()
+	@IsString({ each: true })
+	skillSet!: string[];
+
+	@IsOptional()
+	@IsArray()
+	@IsString({ each: true })
+	preExpandHighlightIds?: string[];
+}
+
+class ForTargetsFileDto {
+	@IsArray()
+	@ValidateNested({ each: true })
+	@Type(() => ForTargetDto)
+	targets!: ForTargetDto[];
+}
+
 export class SaveExperienceDto {
 	@IsArray()
 	@ArrayMinSize(1)
@@ -117,4 +165,14 @@ export class SaveExperienceDto {
 	@ValidateNested()
 	@Type(() => SkillTagsFileDto)
 	skillTags!: SkillTagsFileDto;
+
+	@IsObject()
+	@ValidateNested()
+	@Type(() => HomepageTailorDto)
+	homepage!: HomepageTailorDto;
+
+	@IsObject()
+	@ValidateNested()
+	@Type(() => ForTargetsFileDto)
+	forTargets!: ForTargetsFileDto;
 }

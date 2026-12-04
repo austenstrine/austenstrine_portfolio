@@ -1,0 +1,47 @@
+{
+	"targets": [
+		{
+			"slug": "REDO-Senior-Staff-Software-Engineer",
+			"headline": "Senior Software Engineer",
+			"blurb": "I'm targeting Senior Software Engineer roles with evidenced strength in full-stack web apps, API integrations, and mentoring. At GO Green Enterprises I was Senior Application Developer on production e-commerce sites (plumbersstock.com, adamsandco.net, swplumbing.com), owned Unbxd/Elasticsearch search integrations, mentored juniors, and helped establish pull-request culture. I was also sole/lead developer for an in-house iOS order-processing app. At Lumber Marketplace I rebuilt core product surfaces end-to-end and shipped Prisma/API tooling. During the GoGreen period I also used TypeScript, Node.js, and React. Open to on-site and hybrid roles in the Salt Lake Valley.",
+			"skillSet": [
+				"full-stack",
+				"api-integrations",
+				"mentorship",
+				"typescript",
+				"nodejs",
+				"react",
+				"ecommerce",
+				"mobile",
+				"delivery"
+			],
+			"preExpandHighlightIds": [
+				"lumber-h0",
+				"lumber-h1",
+				"lumber-h2",
+				"lumber-h3",
+				"lumber-h4",
+				"lumber-h5",
+				"lumber-h6",
+				"lumber-h7",
+				"lumber-h8",
+				"lumber-h9",
+				"gogreen-h0",
+				"gogreen-h1",
+				"gogreen-h2",
+				"gogreen-h3",
+				"gogreen-h4",
+				"gogreen-h5",
+				"gogreen-h6",
+				"gogreen-h7",
+				"gogreen-h8",
+				"gogreen-h9",
+				"gogreen-h10",
+				"gogreen-h11",
+				"gogreen-h12",
+				"gogreen-h13",
+				"gogreen-h14"
+			]
+		}
+	]
+}

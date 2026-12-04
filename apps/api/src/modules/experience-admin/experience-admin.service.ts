@@ -1,4 +1,5 @@
 import {
+	BadRequestException,
 	ForbiddenException,
 	Injectable,
 	ServiceUnavailableException,
@@ -11,6 +12,8 @@ import type { SaveExperienceDto } from './dto/save-experience.dto';
 
 const ROLES_FILE = 'roles.json';
 const SKILL_TAGS_FILE = 'skill-tags.json';
+const HOMEPAGE_FILE = 'homepage.json';
+const FOR_TARGETS_FILE = 'for-targets.json';
 
 /** In-container path when dssh bind-mounts the monorepo at `/app`. */
 export const DOCKER_BIND_EXPERIENCE_DIR =
@@ -18,6 +21,8 @@ export const DOCKER_BIND_EXPERIENCE_DIR =
 
 const WRITE_UNAVAILABLE =
 	'Experience JSON write unavailable. Set EXPERIENCE_JSON_DIR to a writable checkout path (local dssh: /app/apps/web/src/data/experience). Production/image without a bind mount stays refused.';
+
+const FOR_SLUG_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 export type ExperienceAdminStatus = {
 	dir: string;
@@ -94,8 +99,13 @@ export class ExperienceAdminService {
 			);
 		}
 
+		this.assertUniqueForSlugs(dto.forTargets.targets.map((t) => t.slug));
+
 		const rolesPath = join(dir, ROLES_FILE);
 		const skillTagsPath = join(dir, SKILL_TAGS_FILE);
+		const homepagePath = join(dir, HOMEPAGE_FILE);
+		const forTargetsPath = join(dir, FOR_TARGETS_FILE);
+
 		writeFileSync(
 			rolesPath,
 			`${JSON.stringify(dto.roles, null, '\t')}\n`,
@@ -106,7 +116,37 @@ export class ExperienceAdminService {
 			`${JSON.stringify(dto.skillTags, null, '\t')}\n`,
 			'utf8',
 		);
-		return { written: [rolesPath, skillTagsPath] };
+		writeFileSync(
+			homepagePath,
+			`${JSON.stringify(dto.homepage, null, '\t')}\n`,
+			'utf8',
+		);
+		writeFileSync(
+			forTargetsPath,
+			`${JSON.stringify(dto.forTargets, null, '\t')}\n`,
+			'utf8',
+		);
+		return {
+			written: [rolesPath, skillTagsPath, homepagePath, forTargetsPath],
+		};
+	}
+
+	private assertUniqueForSlugs(slugs: string[]): void {
+		const seen = new Set<string>();
+		for(const slug of slugs) {
+			if(!FOR_SLUG_PATTERN.test(slug)) {
+				throw new BadRequestException(
+					`Invalid /for/ slug: ${slug}`,
+				);
+			}
+			const key = slug.toLowerCase();
+			if(seen.has(key)) {
+				throw new BadRequestException(
+					`Duplicate /for/ slug: ${slug}`,
+				);
+			}
+			seen.add(key);
+		}
 	}
 
 	/**

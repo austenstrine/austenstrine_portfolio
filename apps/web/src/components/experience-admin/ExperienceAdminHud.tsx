@@ -16,6 +16,13 @@ import {
 	type SkillTag,
 } from '../../data/experience-skills';
 import {
+	DEFAULT_HOMEPAGE_TAILOR,
+	FOR_TARGETS,
+	listForTargetSlugs,
+	type ForTargetConfig,
+	type HomepageTailorConfig,
+} from '../../data/for-targets';
+import {
 	AuthApiError,
 	loginUser,
 	probeCurrentUser,
@@ -28,6 +35,7 @@ import {
 } from '../../lib/experience-admin-api';
 
 const DOUBLE_TAP_MS = 450;
+const FOR_SLUG_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 type AdminAccess = 'unknown' | 'yes' | 'no';
 
@@ -54,12 +62,18 @@ type HighlightDraft = {
 	}>;
 };
 
+type HomepageDraft = HomepageTailorConfig;
+type ForTargetDraft = ForTargetConfig;
+
 type Selection =
 	| { kind: 'role'; roleId: string }
 	| { kind: 'highlight'; roleId: string; highlightId: string }
 	| { kind: 'tags'; roleId: string; highlightId?: string }
 	| { kind: 'thin'; roleId: string; highlightId: string }
-	| { kind: 'rich'; roleId: string; highlightId: string };
+	| { kind: 'rich'; roleId: string; highlightId: string }
+	| { kind: 'homepage' }
+	| { kind: 'for-target'; slug: string }
+	| { kind: 'for-new' };
 
 type LoginStep = 'credentials' | 'otp';
 
@@ -84,6 +98,32 @@ function cloneSkillTags() {
 			};
 		}),
 	};
+}
+
+function cloneHomepage(): HomepageDraft {
+	return {
+		headline: DEFAULT_HOMEPAGE_TAILOR.headline,
+		blurb: DEFAULT_HOMEPAGE_TAILOR.blurb,
+		skillSet: [...DEFAULT_HOMEPAGE_TAILOR.skillSet],
+		preExpandHighlightIds: [
+			...DEFAULT_HOMEPAGE_TAILOR.preExpandHighlightIds,
+		],
+	};
+}
+
+function cloneForTargets(): ForTargetDraft[] {
+	return listForTargetSlugs().map((slug) => {
+		const target = FOR_TARGETS[slug];
+		return {
+			slug: target.slug,
+			headline: target.headline,
+			blurb: target.blurb,
+			skillSet: [...target.skillSet],
+			preExpandHighlightIds: target.preExpandHighlightIds
+				? [...target.preExpandHighlightIds]
+				: undefined,
+		};
+	});
 }
 
 function findRole(roles: RoleDraft[], roleId: string): RoleDraft | null {
@@ -171,6 +211,11 @@ export function ExperienceAdminHud() {
 	const [authChecked, setAuthChecked] = useState(false);
 	const [roles, setRoles] = useState<RoleDraft[]>(() => cloneRoles());
 	const [skillTags, setSkillTags] = useState(() => cloneSkillTags());
+	const [homepage, setHomepage] = useState<HomepageDraft>(() => cloneHomepage());
+	const [forTargets, setForTargets] = useState<ForTargetDraft[]>(
+		() => cloneForTargets(),
+	);
+	const [newSlugDraft, setNewSlugDraft] = useState('');
 	const [selection, setSelection] = useState<Selection | null>(null);
 	const [saveState, setSaveState] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
@@ -288,6 +333,9 @@ export function ExperienceAdminHud() {
 						if(next) {
 							setRoles(cloneRoles());
 							setSkillTags(cloneSkillTags());
+							setHomepage(cloneHomepage());
+							setForTargets(cloneForTargets());
+							setNewSlugDraft('');
 							setSelection(null);
 							setSaveState(null);
 							setClickthrough(false);
@@ -384,6 +432,23 @@ export function ExperienceAdminHud() {
 			const result = await saveExperienceJson({
 				roles,
 				skillTags,
+				homepage: {
+					headline: homepage.headline,
+					blurb: homepage.blurb,
+					skillSet: [...homepage.skillSet],
+					preExpandHighlightIds: [...homepage.preExpandHighlightIds],
+				},
+				forTargets: {
+					targets: forTargets.map((target) => ({
+						slug: target.slug,
+						headline: target.headline,
+						blurb: target.blurb,
+						skillSet: [...target.skillSet],
+						preExpandHighlightIds: target.preExpandHighlightIds
+							? [...target.preExpandHighlightIds]
+							: undefined,
+					})),
+				},
 			});
 			setSaveState(`Saved ${result.written.length} files`);
 		}
@@ -397,6 +462,41 @@ export function ExperienceAdminHud() {
 		finally {
 			setSaving(false);
 		}
+	};
+
+	const updateForTarget = (
+		slug: string,
+		patch: Partial<ForTargetDraft>,
+	) => {
+		setForTargets((prev) => prev.map((target) => (
+			target.slug === slug
+				? { ...target, ...patch }
+				: target
+		)));
+	};
+
+	const createForSlug = () => {
+		const slug = newSlugDraft.trim();
+		if(!FOR_SLUG_PATTERN.test(slug)) {
+			setSaveState(
+				'Slug must match [A-Za-z0-9][A-Za-z0-9._-]{0,127}',
+			);
+			return;
+		}
+		if(forTargets.some((t) => t.slug.toLowerCase() === slug.toLowerCase())) {
+			setSaveState(`Slug already exists: ${slug}`);
+			return;
+		}
+		const next: ForTargetDraft = {
+			slug,
+			headline: homepage.headline,
+			blurb: '',
+			skillSet: [],
+		};
+		setForTargets((prev) => [...prev, next]);
+		setNewSlugDraft('');
+		setSelection({ kind: 'for-target', slug });
+		setSaveState(`Created /for/${slug}`);
 	};
 
 	const updateRole = (roleId: string, patch: Partial<RoleDraft>) => {
@@ -622,6 +722,168 @@ export function ExperienceAdminHud() {
 				</p>
 			);
 		}
+	}
+	else if(selection?.kind === 'homepage') {
+		editor = (
+			<div style={{ display: 'grid', gap: 8 }}>
+				<label style={labelStyle}>
+					headline
+					<input
+						style={fieldStyle}
+						value={homepage.headline}
+						onChange={(e) => setHomepage((prev) => ({
+							...prev,
+							headline: e.target.value,
+						}))}
+					/>
+				</label>
+				<label style={labelStyle}>
+					blurb
+					<textarea
+						style={{ ...fieldStyle, minHeight: 100, resize: 'vertical' }}
+						value={homepage.blurb}
+						onChange={(e) => setHomepage((prev) => ({
+							...prev,
+							blurb: e.target.value,
+						}))}
+					/>
+				</label>
+				<label style={labelStyle}>
+					skillSet (comma-separated ids)
+					<input
+						style={fieldStyle}
+						value={homepage.skillSet.join(', ')}
+						onChange={(e) => {
+							const next = e.target.value
+								.split(',')
+								.map((part) => part.trim())
+								.filter(Boolean) as SkillTag[];
+							setHomepage((prev) => ({
+								...prev,
+								skillSet: next,
+							}));
+						}}
+					/>
+				</label>
+				<label style={labelStyle}>
+					preExpandHighlightIds (comma-separated)
+					<input
+						style={fieldStyle}
+						value={homepage.preExpandHighlightIds.join(', ')}
+						onChange={(e) => {
+							const next = e.target.value
+								.split(',')
+								.map((part) => part.trim())
+								.filter(Boolean);
+							setHomepage((prev) => ({
+								...prev,
+								preExpandHighlightIds: next,
+							}));
+						}}
+					/>
+				</label>
+			</div>
+		);
+	}
+	else if(selection?.kind === 'for-target') {
+		const target = forTargets.find((t) => t.slug === selection.slug);
+		if(target) {
+			editor = (
+				<div style={{ display: 'grid', gap: 8 }}>
+					<label style={labelStyle}>
+						slug
+						<input
+							style={fieldStyle}
+							value={target.slug}
+							onChange={(e) => {
+								const nextSlug = e.target.value.trim();
+								updateForTarget(selection.slug, { slug: nextSlug });
+								if(nextSlug !== selection.slug) {
+									setSelection({ kind: 'for-target', slug: nextSlug });
+								}
+							}}
+						/>
+					</label>
+					<label style={labelStyle}>
+						headline
+						<input
+							style={fieldStyle}
+							value={target.headline}
+							onChange={(e) => updateForTarget(selection.slug, {
+								headline: e.target.value,
+							})}
+						/>
+					</label>
+					<label style={labelStyle}>
+						blurb
+						<textarea
+							style={{ ...fieldStyle, minHeight: 100, resize: 'vertical' }}
+							value={target.blurb}
+							onChange={(e) => updateForTarget(selection.slug, {
+								blurb: e.target.value,
+							})}
+						/>
+					</label>
+					<label style={labelStyle}>
+						skillSet (comma-separated ids)
+						<input
+							style={fieldStyle}
+							value={target.skillSet.join(', ')}
+							onChange={(e) => {
+								const next = e.target.value
+									.split(',')
+									.map((part) => part.trim())
+									.filter(Boolean) as SkillTag[];
+								updateForTarget(selection.slug, { skillSet: next });
+							}}
+						/>
+					</label>
+					<label style={labelStyle}>
+						preExpandHighlightIds (comma-separated)
+						<input
+							style={fieldStyle}
+							value={(target.preExpandHighlightIds ?? []).join(', ')}
+							onChange={(e) => {
+								const next = e.target.value
+									.split(',')
+									.map((part) => part.trim())
+									.filter(Boolean);
+								updateForTarget(selection.slug, {
+									preExpandHighlightIds: next.length > 0
+										? next
+										: undefined,
+								});
+							}}
+						/>
+					</label>
+				</div>
+			);
+		}
+	}
+	else if(selection?.kind === 'for-new') {
+		editor = (
+			<div style={{ display: 'grid', gap: 8 }}>
+				<label style={labelStyle}>
+					new /for/ slug
+					<input
+						style={fieldStyle}
+						value={newSlugDraft}
+						onChange={(e) => setNewSlugDraft(e.target.value)}
+						onKeyDown={(e) => {
+							if(e.key === 'Enter') {
+								e.preventDefault();
+								createForSlug();
+							}
+						}}
+					/>
+				</label>
+				<div>
+					<HudButton onClick={createForSlug}>
+						Create slug
+					</HudButton>
+				</div>
+			</div>
+		);
 	}
 
 	return (
@@ -865,6 +1127,54 @@ export function ExperienceAdminHud() {
 							}
 						}}
 					/>
+				</details>
+				<details
+					style={{ marginTop: 10 }}
+					open
+				>
+					<summary style={{ cursor: 'pointer' }}>
+						homepage + for/
+					</summary>
+					<ul style={{ listStyle: 'none', margin: '6px 0 0', padding: 0 }}>
+						<li style={{ marginBottom: 4 }}>
+							<button
+								type="button"
+								onClick={() => setSelection({ kind: 'homepage' })}
+								style={treeBtnStyle(selection?.kind === 'homepage')}
+							>
+								homepage
+							</button>
+						</li>
+						{forTargets.map((target) => (
+							<li
+								key={target.slug}
+								style={{ marginBottom: 4 }}
+							>
+								<button
+									type="button"
+									onClick={() => setSelection({
+										kind: 'for-target',
+										slug: target.slug,
+									})}
+									style={treeBtnStyle(
+										selection?.kind === 'for-target'
+										&& selection.slug === target.slug,
+									)}
+								>
+									{`for/${target.slug}`}
+								</button>
+							</li>
+						))}
+						<li>
+							<button
+								type="button"
+								onClick={() => setSelection({ kind: 'for-new' })}
+								style={treeBtnStyle(selection?.kind === 'for-new')}
+							>
+								+ new slug
+							</button>
+						</li>
+					</ul>
 				</details>
 			</aside>
 

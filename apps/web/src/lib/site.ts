@@ -1,3 +1,5 @@
+import homepageJson from '../data/experience/homepage.json';
+
 export const SITE_URL = 'https://www.austenstrine.dev';
 export const SITE_NAME = 'Austen Strine';
 export const SITE_EMAIL = 'austen@austenstrine.dev';
@@ -21,14 +23,13 @@ export const SITE_LOCATION_TAG =
 	'Murray, Utah · Available to work in January 2027';
 
 export const SITE_DESCRIPTION =
-	`Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. ${SITE_LOCATION_TAG}.`;
+	`Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) since 2016, including 6 1/2 years of professional experience developing several production e-commerce sites.`;
 
-export const SITE_HEADLINE =
-	'Senior Product, Catalog, and Search Software Engineer';
+/** Default hero title — SSOT `experience/homepage.json` (admin HUD). */
+export const SITE_HEADLINE = homepageJson.headline;
 
-/** Default hero self-description (untailored `/`). */
-export const SITE_BLURB =
-	`I'm a Senior Product, Catalog, and Search Software Engineer who has been programming (and loving it) for the past 10 years (since 2016), including 6 1/2 years of professional experience developing several production e-commerce sites. ${SITE_LOCATION_TAG}. I'm open to on-site and hybrid roles in the Salt Lake Valley.`;
+/** Default hero self-description (untailored `/`) — same JSON. */
+export const SITE_BLURB = homepageJson.blurb;
 
 export const SITE_OG_IMAGE = '/pp1_sq_sm.jpg';
 

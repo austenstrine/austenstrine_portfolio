@@ -7,7 +7,7 @@ import { EmailIcon } from '../icons/EmailIcon';
 import { GithubIcon } from '../icons/GithubIcon';
 import { LinkedInIcon } from '../icons/LinkedInIcon';
 import { PhoneIcon } from '../icons/PhoneIcon';
-import { SITE_EMAIL, SITE_LOCATION_TAG, SITE_PHONE, SITE_PHONE_HREF } from '../../lib/site';
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '../../lib/site';
 import { ContactMethodRow } from './ContactMethodRow';
 
 type ContactMethod = {
@@ -127,8 +127,6 @@ export function ContactSection() {
 				"
 			>
 				I&apos;m looking for software engineering work in the Salt Lake Valley.
-				{' '}
-				{SITE_LOCATION_TAG}.
 			</p>
 
 			<div

@@ -6,11 +6,30 @@ export type ExperienceAdminStatus = {
 	reason: string | null;
 };
 
+export type HomepageTailorPayload = {
+	headline: string;
+	blurb: string;
+	skillSet: string[];
+	preExpandHighlightIds: string[];
+};
+
+export type ForTargetPayload = {
+	slug: string;
+	headline: string;
+	blurb: string;
+	skillSet: string[];
+	preExpandHighlightIds?: string[];
+};
+
 export type SaveExperiencePayload = {
 	roles: unknown[];
 	skillTags: {
 		categories: string[];
 		tags: Array<{ id: string; label: string; category?: string }>;
+	};
+	homepage: HomepageTailorPayload;
+	forTargets: {
+		targets: ForTargetPayload[];
 	};
 };
 

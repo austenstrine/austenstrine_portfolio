@@ -1,3 +1,5 @@
+import homepageJson from './experience/homepage.json';
+import forTargetsJson from './experience/for-targets.json';
 import {
 	filterPreExpandWithoutLorem,
 	matchingHighlightIds,
@@ -5,7 +7,6 @@ import {
 	type SkillTag,
 } from './experience-skills';
 import { professionalExperience } from './experience';
-import { SITE_BLURB, SITE_HEADLINE, SITE_LOCATION_TAG } from '../lib/site';
 
 function experienceHighlightsById(): Map<string, ExperienceHighlight> {
 	const map = new Map<string, ExperienceHighlight>();
@@ -35,62 +36,33 @@ export type HomepageTailorConfig = {
 	preExpandHighlightIds: readonly string[];
 };
 
-export const DEFAULT_HOMEPAGE_TAILOR: HomepageTailorConfig = {
-	headline: SITE_HEADLINE,
-	blurb: SITE_BLURB,
-	skillSet: [],
-	preExpandHighlightIds: [],
+type HomepageJson = {
+	headline: string;
+	blurb: string;
+	skillSet?: readonly SkillTag[];
+	preExpandHighlightIds?: readonly string[];
 };
 
-/** REDO Senior/Staff SE — see Project internal/redo-senior-staff-jd.md */
-export const FOR_TARGETS: Record<string, ForTargetConfig> = {
-	'REDO-Senior-Staff-Software-Engineer': {
-		slug: 'REDO-Senior-Staff-Software-Engineer',
-		headline: 'Senior Software Engineer',
-		blurb:
-			`I'm targeting Senior Software Engineer roles with evidenced strength in full-stack web apps, API integrations, and mentoring. At GO Green Enterprises I was Senior Application Developer on production e-commerce sites (plumbersstock.com, adamsandco.net, swplumbing.com), owned Unbxd/Elasticsearch search integrations, mentored juniors, and helped establish pull-request culture. I was also sole/lead developer for an in-house iOS order-processing app. At Lumber Marketplace I rebuilt core product surfaces end-to-end and shipped Prisma/API tooling. During the GoGreen period I also used TypeScript, Node.js, and React. ${SITE_LOCATION_TAG}. Open to on-site and hybrid in the Salt Lake Valley.`,
-		skillSet: [
-			'full-stack',
-			'api-integrations',
-			'mentorship',
-			'typescript',
-			'nodejs',
-			'react',
-			'ecommerce',
-			'mobile',
-			'delivery',
-		],
-		// Explicit SE pre-expand: GoGreen + Lumber only (not mentorship spill).
-		// Runtime also strips any id whose detail is still LOREM_IPSUM.
-		preExpandHighlightIds: [
-			'lumber-h0',
-			'lumber-h1',
-			'lumber-h2',
-			'lumber-h3',
-			'lumber-h4',
-			'lumber-h5',
-			'lumber-h6',
-			'lumber-h7',
-			'lumber-h8',
-			'lumber-h9',
-			'gogreen-h0',
-			'gogreen-h1',
-			'gogreen-h2',
-			'gogreen-h3',
-			'gogreen-h4',
-			'gogreen-h5',
-			'gogreen-h6',
-			'gogreen-h7',
-			'gogreen-h8',
-			'gogreen-h9',
-			'gogreen-h10',
-			'gogreen-h11',
-			'gogreen-h12',
-			'gogreen-h13',
-			'gogreen-h14',
-		],
-	},
+type ForTargetsFile = {
+	targets: ForTargetConfig[];
 };
+
+const homepage = homepageJson as HomepageJson;
+const forTargetsFile = forTargetsJson as ForTargetsFile;
+
+export const DEFAULT_HOMEPAGE_TAILOR: HomepageTailorConfig = {
+	headline: homepage.headline,
+	blurb: homepage.blurb,
+	skillSet: homepage.skillSet ?? [],
+	preExpandHighlightIds: homepage.preExpandHighlightIds
+		? [...homepage.preExpandHighlightIds]
+		: [],
+};
+
+/** REDO + other `/for/[slug]` overlays — SSOT in `experience/for-targets.json`. */
+export const FOR_TARGETS: Record<string, ForTargetConfig> = Object.fromEntries(
+	forTargetsFile.targets.map((target) => [target.slug, target]),
+);
 
 export function preExpandIdsForSkillSet(
 	skillSet: readonly SkillTag[],
@@ -147,7 +119,7 @@ export function getForTarget(
 	});
 }
 
-/** Stable list for docs / audits. */
+/** Stable list for docs / audits / generateStaticParams. */
 export function listForTargetSlugs(): string[] {
-	return Object.keys(FOR_TARGETS);
+	return forTargetsFile.targets.map((target) => target.slug);
 }
