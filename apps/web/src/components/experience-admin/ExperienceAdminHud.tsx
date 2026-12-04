@@ -279,6 +279,8 @@ export function ExperienceAdminHud() {
 		editorFirstRef.current = node;
 	};
 	const modalRef = useRef<HTMLDivElement | null>(null);
+	const leftPaneRef = useRef<HTMLElement | null>(null);
+	const bottomPaneRef = useRef<HTMLElement | null>(null);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -476,26 +478,43 @@ export function ExperienceAdminHud() {
 	}, [showPanes, selection]);
 
 	useEffect(() => {
-		if(!(showLogin || showDenied)) {
+		if(!(showLogin || showDenied || showPanes)) {
 			return;
 		}
-		const root = modalRef.current;
-		if(!root) {
-			return;
-		}
+		const FOCUSABLE =
+			'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), summary, [href]';
+		const collect = (): HTMLElement[] => {
+			if(showLogin || showDenied) {
+				const root = modalRef.current;
+				return root
+					? Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE))
+					: [];
+			}
+			const roots = [leftPaneRef.current, bottomPaneRef.current]
+				.filter((node): node is HTMLElement => Boolean(node));
+			return roots.flatMap((root) => (
+				Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE))
+			));
+		};
 		const onTrap = (event: KeyboardEvent) => {
 			if(event.key !== 'Tab') {
 				return;
 			}
-			const focusable = root.querySelectorAll<HTMLElement>(
-				'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href]',
-			);
+			const focusable = collect();
 			if(focusable.length === 0) {
 				return;
 			}
 			const first = focusable[0];
 			const last = focusable[focusable.length - 1];
 			const active = document.activeElement as HTMLElement | null;
+			const inside = Boolean(
+				active && focusable.some((node) => node === active || node.contains(active)),
+			);
+			if(!inside) {
+				event.preventDefault();
+				(event.shiftKey ? last : first).focus();
+				return;
+			}
 			if(event.shiftKey && active === first) {
 				event.preventDefault();
 				last.focus();
@@ -505,9 +524,9 @@ export function ExperienceAdminHud() {
 				first.focus();
 			}
 		};
-		root.addEventListener('keydown', onTrap);
-		return () => root.removeEventListener('keydown', onTrap);
-	}, [showLogin, showDenied, loginStep]);
+		window.addEventListener('keydown', onTrap, true);
+		return () => window.removeEventListener('keydown', onTrap, true);
+	}, [showLogin, showDenied, showPanes, loginStep]);
 
 	const onLoginCredentials = async (event: FormEvent) => {
 		event.preventDefault();
@@ -642,6 +661,14 @@ export function ExperienceAdminHud() {
 		setNewSlugDraft('');
 		setSlugError(null);
 		setSelection({ kind: 'for-target', key });
+		setSaveState('Unsaved');
+	};
+
+	const removeForTarget = (key: string) => {
+		markDirty();
+		setForTargets((prev) => prev.filter((target) => target.key !== key));
+		setSelection({ kind: 'for-new' });
+		setSlugError(null);
 		setSaveState('Unsaved');
 	};
 
@@ -1052,6 +1079,13 @@ export function ExperienceAdminHud() {
 							}}
 						/>
 					</label>
+					<div>
+						<HudButton
+							onClick={() => removeForTarget(target.key)}
+						>
+							Remove
+						</HudButton>
+					</div>
 				</div>
 			);
 		}
@@ -1202,6 +1236,7 @@ export function ExperienceAdminHud() {
 			</div>
 
 			<aside
+				ref={leftPaneRef}
 				style={leftStyle}
 				aria-hidden={!showPanes}
 			>
@@ -1411,6 +1446,7 @@ export function ExperienceAdminHud() {
 			</aside>
 
 			<section
+				ref={bottomPaneRef}
 				style={bottomStyle}
 				aria-hidden={!showPanes}
 			>
