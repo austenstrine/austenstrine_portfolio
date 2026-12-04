@@ -38,11 +38,12 @@ export function SkillsSection() {
 				{CV_SKILL_GROUPS.map((skill) => (
 					<article
 						className={`
-							rounded-xl
+							rounded-2xl
 							border
 							border-asgreen/15
 							${SOFT_HERO_WASH_BG_CLASS}
 							p-inset
+							md:p-6
 						`}
 						key={skill.label}
 					>

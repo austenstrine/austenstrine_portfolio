@@ -29,13 +29,13 @@ export function FeaturedBuildSection() {
 		<section
 			className="
 				rounded-none
-				border
-				border-slate-200
-				bg-white
+				bg-sky
 				px-gutter
 				py-8
-				shadow-sm
+				text-white
+				shadow-none
 				sm:rounded-2xl
+				sm:shadow-xl
 			"
 			id="featured-build"
 		>
@@ -45,7 +45,7 @@ export function FeaturedBuildSection() {
 					font-semibold
 					uppercase
 					tracking-[0.22em]
-					text-sky
+					text-slate-200
 				"
 			>
 				Featured build
@@ -55,7 +55,7 @@ export function FeaturedBuildSection() {
 					mt-2
 					text-3xl
 					font-semibold
-					text-ink
+					text-white
 				"
 			>
 				Place et Marque
@@ -64,7 +64,7 @@ export function FeaturedBuildSection() {
 				className="
 					mt-3
 					max-w-3xl
-					text-slate-700
+					text-slate-200
 				"
 			>
 				{PLACE_ET_MARQUE_BLURB}
@@ -72,7 +72,13 @@ export function FeaturedBuildSection() {
 				Source is public on
 				{' '}
 				<a
-					className="font-semibold text-sky hover:underline"
+					className="
+						font-semibold
+						text-white
+						underline
+						underline-offset-2
+						hover:text-slate-100
+					"
 					href={SITE_REPO}
 					rel="noreferrer"
 					target="_blank"
@@ -98,18 +104,17 @@ export function FeaturedBuildSection() {
 								h-full
 								flex-col
 								rounded-2xl
-								border-2
-								border-slate-300
-								bg-white
+								border
+								border-white/20
+								bg-white/10
 								p-inset
-								shadow-sm
 								transition
-								hover:border-sky
-								hover:shadow-md
+								hover:bg-white/15
 								focus-visible:outline-none
 								focus-visible:ring-2
-								focus-visible:ring-ink
+								focus-visible:ring-white/40
 								focus-visible:ring-offset-2
+								focus-visible:ring-offset-sky
 							"
 							href={entry.href}
 						>
@@ -117,7 +122,7 @@ export function FeaturedBuildSection() {
 								className="
 									text-xl
 									font-semibold
-									text-ink
+									text-white
 								"
 							>
 								{entry.title}
@@ -128,7 +133,7 @@ export function FeaturedBuildSection() {
 									flex-1
 									text-base
 									leading-relaxed
-									text-slate-600
+									text-slate-200
 								"
 							>
 								{entry.summary}
@@ -142,14 +147,14 @@ export function FeaturedBuildSection() {
 									gap-1.5
 									self-stretch
 									rounded-full
-									bg-sky
+									bg-white
 									px-5
 									py-2.5
 									text-sm
 									font-semibold
-									text-white
+									text-ink
 									transition
-									group-hover:bg-sky/90
+									group-hover:bg-frost
 									max-[399px]:px-3
 								"
 							>

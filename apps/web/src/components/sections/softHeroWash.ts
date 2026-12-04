@@ -1,8 +1,14 @@
 /**
- * Soft hero wash for nested homepage cards on white shells.
- * Same asgreen-dark→asgreen front-loaded curve as HeroSection (tip a1f8504),
- * each stop mixed ~8% into white so the wash reads without light-grey-on-white.
+ * Full hero asgreen curve (tip a1f8504) for solid chrome sections
+ * (contact, footer) — white text on green, cohesive with HeroSection.
  */
-export const SOFT_HERO_WASH_BG_CLASS = `
-	bg-[linear-gradient(to_bottom,color-mix(in_srgb,theme(colors.asgreen-dark)_8%,white)_0%,color-mix(in_srgb,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_8%,white)_18%,color-mix(in_srgb,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_8%,white)_42%,color-mix(in_srgb,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_8%,white)_72%,color-mix(in_srgb,theme(colors.asgreen)_8%,white)_100%)]
+export const HERO_WASH_BG_CLASS = `
+	bg-asgreen
+	bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
 `;
+
+/**
+ * Soft asgreen fill for nested homepage cards on white shells.
+ * Flat asgreen at low opacity only — no dark→asgreen curve.
+ */
+export const SOFT_HERO_WASH_BG_CLASS = 'bg-asgreen/8';

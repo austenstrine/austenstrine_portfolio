@@ -9,6 +9,7 @@ import { LinkedInIcon } from '../icons/LinkedInIcon';
 import { PhoneIcon } from '../icons/PhoneIcon';
 import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '../../lib/site';
 import { ContactMethodRow } from './ContactMethodRow';
+import { HERO_WASH_BG_CLASS } from './softHeroWash';
 
 type ContactMethod = {
 	rowId?: string;
@@ -103,9 +104,9 @@ export function ContactSection() {
 
 	return (
 		<section
-			className="
+			className={`
 				rounded-none
-				bg-sky
+				${HERO_WASH_BG_CLASS}
 				px-gutter
 				py-8
 				text-white
@@ -113,7 +114,7 @@ export function ContactSection() {
 				sm:rounded-2xl
 				sm:p-8
 				sm:shadow-xl
-			"
+			`}
 			id="contact"
 		>
 			<h2 className="text-3xl font-semibold">
@@ -166,7 +167,7 @@ export function ContactSection() {
 							-translate-x-1/2
 							whitespace-nowrap
 							rounded-md
-							bg-sky/90
+							bg-asgreen-dark/90
 							px-3
 							py-1.5
 							text-xs
