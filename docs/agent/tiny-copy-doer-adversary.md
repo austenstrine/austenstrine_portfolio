@@ -19,7 +19,9 @@ Otherwise use a normal doer agent.
 - Paste-only: `--new` is user text verbatim (JSX-escape if the file uses `&apos;`). Doer and adversary must not rewrite.
 - Fail-closed verify required (lint evidence + exact diff + EOL). Re-read/`rg`-only is not verify.
 - Preserve EOL (CRLF stays CRLF). LF rewrite of a CRLF file → adversary REJECT.
-- Portfolio git: auto-ensure `development`; commit only on `feature/<user>/development/<slug>`; ff-merge to `development`; never commit on `development`/`master`.
+- Portfolio git (**single path — scripts own it**): `bash ops/tooling/tiny-copy/tiny-copy-apply.sh` → `cv-summary-patch.sh` under flock: ensure `origin/development`, delete leftover same-slug feature branch, `GRAPHIFY_HOOK_SKIP=1` during checkout/merge, commit on `feature/<user>/development/<slug>`, ff-merge + push `development`. Never hand-roll `git commit`/`push` for exact drop-ins. Never commit on `development`/`master`.
+- Pass a **stable `--slug`** when retrying the same edit so leftover-branch cleanup works (default UTC slug is unique each run).
+- Verify accepts **NEW⊃OLD** (e.g. `asgreen` → `asgreen-light`): exact `base.old→new == tip` is the gate.
 - Budget: ≤ **30s** wall user message → pushed SHA + adversary ACCEPT (+ usable local tip when relevant).
 
 ## Do not
@@ -28,3 +30,5 @@ Otherwise use a normal doer agent.
 - Spawn more agents (including “just sync the host”) to “finish” after the wall is blown — record why instead.
 - Depend on Cloud→Raider store sync for new script files — use `ops/tooling/tiny-copy/` from git.
 - Depend on executable bits on Project store scripts.
+- Bypass the tip lock / ensure / leftover-branch cleanup by calling raw `git push origin development` beside the scripts.
+- Let host-checkout “use a worktree” override local-first preview tip for tiny-copy — apply on `~/Development/austenstrine_portfolio` (or `--sync-checkout` after).

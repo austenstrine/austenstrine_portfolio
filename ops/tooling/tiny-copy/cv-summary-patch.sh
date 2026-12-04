@@ -20,7 +20,21 @@ INTEGRATION="development"
 USER_SEG="${TINY_COPY_USER:-als}"
 FEATURE_SLUG=""
 FEATURE_BRANCH=""
+ENSURE_DEVELOPMENT=1
 LINT_CMD=(npm run lint -w apps/web)
+# Shared lock so concurrent tiny-copy / peer lands serialize tip push (avoid non-ff race).
+TIP_LOCK_FILE="${TINY_COPY_TIP_LOCK:-${XDG_RUNTIME_DIR:-/tmp}/portfolio-development-tip.lock}"
+TIP_LOCK_FD=9
+TIP_LOCK_HELD=0
+LOCK_WAIT_SEC="0.000"
+ENSURE_SEC=""
+
+release_tip_lock() {
+	if [[ "${TIP_LOCK_HELD:-0}" -eq 1 ]]; then
+		flock -u "${TIP_LOCK_FD:-9}" 2>/dev/null || true
+		TIP_LOCK_HELD=0
+	fi
+}
 
 usage() {
 	sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
@@ -39,10 +53,15 @@ Optional:
   --user SEG     Feature-branch user segment (default: als or $TINY_COPY_USER)
   --slug NAME    Feature name segment (default: tiny-copy-<utc>)
                  Branch: feature/<user>/development/<slug>
+  --no-ensure-development
+                 Skip fetch + ff of origin/development before cutting the feature branch
+                 (default: ensure tip under flock so peers rarely race)
 
 Git (portfolio):
-  Starts on clean local development. Commits on a local feature branch only,
-  then merges that tip into development (ff-only) and pushes origin/development.
+  Starts on clean local development. Under flock: ensure tip, drop leftover
+  same-name feature branch, commit on feature only, ff-merge development, push.
+  Sets GRAPHIFY_HOOK_SKIP=1 during checkouts/merge so post-checkout/post-merge
+  do not rebuild graphify (tiny-copy text edits do not need a fresh graph).
   Refuses to commit directly on development or master.
 
 EOL:
@@ -136,6 +155,10 @@ while [[ $# -gt 0 ]]; do
 			FEATURE_SLUG=$2
 			shift 2
 			;;
+		--no-ensure-development)
+			ENSURE_DEVELOPMENT=0
+			shift
+			;;
 		--branch)
 			die "refused: --branch removed — portfolio commits go on feature/<user>/development/<slug>, then merge to development"
 			;;
@@ -178,7 +201,7 @@ META=$(mktemp)
 restore_file() {
 	cp "$BACKUP" "$FILE"
 }
-trap 'rm -f "$BACKUP" "$PATCHED" "$META"' EXIT
+trap 'rm -f "$BACKUP" "$PATCHED" "$META"; release_tip_lock 2>/dev/null || true' EXIT
 
 cp "$FILE" "$BACKUP"
 
@@ -266,6 +289,61 @@ if [[ "$DRY_RUN" -eq 0 ]]; then
 		base=${base##* }
 		[[ "$base" == "$FILE_REL" ]] || die3 "dirty tree has unrelated path: $p"
 	done
+
+	if [[ -z "$FEATURE_SLUG" ]]; then
+		FEATURE_SLUG="tiny-copy-$(date -u +%Y%m%d%H%M%S)"
+	fi
+	FEATURE_SLUG=$(printf '%s' "$FEATURE_SLUG" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g; s/--*/-/g; s/^-//; s/-$//' )
+	[[ -n "$FEATURE_SLUG" ]] || die3 "empty feature slug"
+	FEATURE_BRANCH="feature/${USER_SEG}/${INTEGRATION}/${FEATURE_SLUG}"
+	[[ "$FEATURE_BRANCH" != "$INTEGRATION" && "$FEATURE_BRANCH" != master ]] || die3 "refused feature branch name: $FEATURE_BRANCH"
+
+	# Tip lock + ensure BEFORE applying the patch so ff cannot collide with a dirty FILE.
+	mkdir -p "$(dirname "$TIP_LOCK_FILE")" 2>/dev/null || true
+	exec 9>"$TIP_LOCK_FILE"
+	TIP_LOCK_FD=9
+	LOCK_START=$(date +%s.%N)
+	if ! flock -w "${TINY_COPY_TIP_LOCK_WAIT:-90}" 9; then
+		die3 "could not acquire development tip lock within ${TINY_COPY_TIP_LOCK_WAIT:-90}s ($TIP_LOCK_FILE) — another land in progress?"
+	fi
+	TIP_LOCK_HELD=1
+	LOCK_END=$(date +%s.%N)
+	LOCK_WAIT_SEC=$(python3 -c "print(f'{float(\"$LOCK_END\")-float(\"$LOCK_START\"):.3f}')")
+	echo "tip_lock=acquired wait_sec=${LOCK_WAIT_SEC} path=${TIP_LOCK_FILE}" >&2
+
+	export GRAPHIFY_HOOK_SKIP=1
+	export TINY_COPY_SKIP_GRAPHIFY=1
+	echo "graphify_hook_skip=1" >&2
+
+	if [[ "$ENSURE_DEVELOPMENT" -eq 1 ]]; then
+		echo "ensure: fetch + ff origin/${INTEGRATION}" >&2
+		ENSURE_START=$(date +%s.%N)
+		git fetch origin "$INTEGRATION" || {
+			release_tip_lock
+			die3 "git fetch origin ${INTEGRATION} failed"
+		}
+		if ! git merge-base --is-ancestor "origin/${INTEGRATION}" HEAD; then
+			if ! git merge-base --is-ancestor HEAD "origin/${INTEGRATION}"; then
+				release_tip_lock
+				die3 "local ${INTEGRATION} diverged from origin/${INTEGRATION}; clean tip then re-run"
+			fi
+			git merge --ff-only "origin/${INTEGRATION}" || {
+				release_tip_lock
+				die3 "ff-only merge origin/${INTEGRATION} failed"
+			}
+		fi
+		ENSURE_END=$(date +%s.%N)
+		ENSURE_SEC=$(python3 -c "print(f'{float(\"$ENSURE_END\")-float(\"$ENSURE_START\"):.3f}')")
+		echo "ensure_development_sec=${ENSURE_SEC}" >&2
+	else
+		echo "ensure: skipped (--no-ensure-development)" >&2
+	fi
+
+	if git show-ref --verify --quiet "refs/heads/${FEATURE_BRANCH}"; then
+		echo "cv-summary-patch: deleting leftover local feature branch ${FEATURE_BRANCH}" >&2
+		git branch -D "$FEATURE_BRANCH" >/dev/null
+		echo "leftover_feature_branch=deleted" >&2
+	fi
 fi
 
 cp "$PATCHED" "$FILE"
@@ -283,6 +361,7 @@ echo "verify: lint_wall_sec=${LINT_SEC} exit=${LINT_EC}" >&2
 
 if [[ "$LINT_EC" -ne 0 ]]; then
 	restore_file
+	release_tip_lock
 	die4 "lint failed (restored $FILE_REL); refuse commit/push"
 fi
 
@@ -297,25 +376,17 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
 	exit 0
 fi
 
-if [[ -z "$FEATURE_SLUG" ]]; then
-	FEATURE_SLUG="tiny-copy-$(date -u +%Y%m%d%H%M%S)"
-fi
-# slug: lowercase kebab
-FEATURE_SLUG=$(printf '%s' "$FEATURE_SLUG" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g; s/--*/-/g; s/^-//; s/-$//' )
-[[ -n "$FEATURE_SLUG" ]] || die3 "empty feature slug"
-FEATURE_BRANCH="feature/${USER_SEG}/${INTEGRATION}/${FEATURE_SLUG}"
-[[ "$FEATURE_BRANCH" != "$INTEGRATION" && "$FEATURE_BRANCH" != master ]] || die3 "refused feature branch name: $FEATURE_BRANCH"
+cleanup_feature_on_fail() {
+	restore_file || true
+	git reset -q HEAD -- "$FILE_REL" 2>/dev/null || true
+	export GRAPHIFY_HOOK_SKIP=1 TINY_COPY_SKIP_GRAPHIFY=1
+	git checkout -q "$INTEGRATION" 2>/dev/null || true
+	git branch -D "$FEATURE_BRANCH" 2>/dev/null || true
+	release_tip_lock
+}
 
 # Commit on feature branch only (never on development/master).
 git checkout -b "$FEATURE_BRANCH"
-
-cleanup_feature_on_fail() {
-	# Best-effort: restore file, return to development, drop orphan feature branch.
-	restore_file || true
-	git reset -q HEAD -- "$FILE_REL" 2>/dev/null || true
-	git checkout -q "$INTEGRATION" 2>/dev/null || true
-	git branch -D "$FEATURE_BRANCH" 2>/dev/null || true
-}
 
 git add -- "$FILE_REL"
 if git diff --cached --quiet; then
@@ -339,9 +410,40 @@ SHA=$(git rev-parse HEAD)
 # Land on development without committing on it directly.
 git checkout "$INTEGRATION"
 git merge --ff-only "$FEATURE_BRANCH"
-git push origin "$INTEGRATION"
+# One non-ff retry under the same lock (peer may have pushed between ensure and push).
+set +e
+PUSH_OUT=$(git push origin "$INTEGRATION" 2>&1)
+PUSH_EC=$?
+set -e
+if [[ "$PUSH_EC" -ne 0 ]]; then
+	echo "$PUSH_OUT" >&2
+	if printf '%s' "$PUSH_OUT" | grep -qiE 'non-fast-forward|fetch first|\[rejected\]'; then
+		echo "cv-summary-patch: push rejected — re-fetch + rebase feature under tip lock" >&2
+		git fetch origin "$INTEGRATION" || {
+			cleanup_feature_on_fail
+			die3 "re-fetch after rejected push failed"
+		}
+		git checkout "$FEATURE_BRANCH"
+		git rebase "origin/${INTEGRATION}" || {
+			git rebase --abort 2>/dev/null || true
+			cleanup_feature_on_fail
+			die3 "rebase onto origin/${INTEGRATION} failed"
+		}
+		SHA=$(git rev-parse HEAD)
+		git checkout "$INTEGRATION"
+		git merge --ff-only "$FEATURE_BRANCH"
+		git push origin "$INTEGRATION" || {
+			cleanup_feature_on_fail
+			die3 "push origin/${INTEGRATION} failed after rebase"
+		}
+	else
+		cleanup_feature_on_fail
+		die3 "push origin/${INTEGRATION} failed"
+	fi
+fi
 # Keep GitKraken history tidy: drop the short-lived local feature tip (commit remains on development).
 git branch -d "$FEATURE_BRANCH" >/dev/null
+release_tip_lock
 
 echo "sha=$SHA"
 echo "file=$FILE_REL"
@@ -349,4 +451,7 @@ echo "feature_branch=$FEATURE_BRANCH"
 echo "branch=$INTEGRATION"
 echo "eol=${EOL}"
 echo "lint_wall_sec=${LINT_SEC}"
+echo "tip_lock_wait_sec=${LOCK_WAIT_SEC}"
+[[ -n "$ENSURE_SEC" ]] && echo "ensure_development_sec=${ENSURE_SEC}"
+echo "graphify_hook_skip=1"
 print_wall

@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 # After merge/ff: refresh graphify-out when HEAD moved.
+# Tiny-copy sets GRAPHIFY_HOOK_SKIP=1 (or TINY_COPY_SKIP_GRAPHIFY=1) to avoid rebuild tax.
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+if [[ "${GRAPHIFY_HOOK_SKIP:-0}" == "1" || "${TINY_COPY_SKIP_GRAPHIFY:-0}" == "1" ]]; then
+	mkdir -p "$ROOT/graphify-out" 2>/dev/null || true
+	printf 'post-merge SKIP %s %s\n' "$(date -Iseconds 2>/dev/null || date)" "$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo '?')" \
+		>"$ROOT/graphify-out/.agent_graphify_last_hook" 2>/dev/null || true
+	exit 0
+fi
 mkdir -p "$ROOT/graphify-out" 2>/dev/null || true
 printf 'post-merge %s %s\n' "$(date -Iseconds 2>/dev/null || date)" "$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo '?')" \
 	>"$ROOT/graphify-out/.agent_graphify_last_hook" 2>/dev/null || true

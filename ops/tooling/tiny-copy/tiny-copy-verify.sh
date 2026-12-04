@@ -109,13 +109,15 @@ after = after_b.decode("utf-8", errors="surrogateescape")
 if before.count(old) != 1:
 	print("base missing unique old", file=sys.stderr)
 	sys.exit(3)
-if after.count(old) != 0:
-	print("tip still has old", file=sys.stderr)
-	sys.exit(3)
 # Exactly one replace: base with one old→new equals tip (byte-identical including EOL).
+# Authoritative. When NEW⊃OLD (new contains old), after.count(old) stays >0 — that is OK.
 expect = before.replace(old, new, 1)
 if expect != after:
 	print("tip != base.old→new (exact)", file=sys.stderr)
+	sys.exit(3)
+# Only require old gone when it is not a substring of new (else false REJECT on asgreen→asgreen-light).
+if old not in new and after.count(old) != 0:
+	print("tip still has old", file=sys.stderr)
 	sys.exit(3)
 if new and after.count(new) < 1:
 	print("tip missing new", file=sys.stderr)

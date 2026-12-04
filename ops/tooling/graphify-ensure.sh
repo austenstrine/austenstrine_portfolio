@@ -55,6 +55,13 @@ for a in "$@"; do
 	esac
 done
 
+# Tiny-copy / explicit opt-out: skip rebuild (hooks already short-circuit; this covers direct calls).
+if [[ "${GRAPHIFY_HOOK_SKIP:-0}" == "1" || "${TINY_COPY_SKIP_GRAPHIFY:-0}" == "1" ]]; then
+	echo "graphify-ensure: skip (GRAPHIFY_HOOK_SKIP/TINY_COPY_SKIP_GRAPHIFY)"
+	emit_result
+	exit 0
+fi
+
 if ! command -v graphify >/dev/null 2>&1; then
 	echo "graphify-ensure: skip (graphify not on PATH)"
 	emit_result

@@ -23,7 +23,7 @@ Prefer incremental ensure — **not** a full rebuild every time:
 | `./bin/agent-cli graphify` | `ops/tooling/graphify-ensure.sh` — skip when `graphify-out/.agent_graphify_head` == `git HEAD`; else `graphify update .` (or `extract . --code-only` if missing) |
 | `./bin/agent-cli orient` | Agent-start: auto-runs `install-graphify-hooks.sh --quiet` then ensure (fail-open if CLI missing) |
 | `npm prepare` | Same install on `npm install` / land |
-| `ops/tooling/git-hooks/post-merge` + `post-checkout` | After merge/checkout. Install links `.git/hooks` **and**, when Cursor `core.hooksPath` → agent-hooks, adds `post-*` → `.dispatcher` (stock overlay only has commit-msg/prepare-commit-msg; without those entries post-* never runs). Proof marker: `graphify-out/.agent_graphify_last_hook` |
+| `ops/tooling/git-hooks/post-merge` + `post-checkout` | After merge/checkout. Install links `.git/hooks` **and**, when Cursor `core.hooksPath` → agent-hooks, adds `post-*` → `.dispatcher` (stock overlay only has commit-msg/prepare-commit-msg; without those entries post-* never runs). Proof marker: `graphify-out/.agent_graphify_last_hook`. **Skip:** `GRAPHIFY_HOOK_SKIP=1` or `TINY_COPY_SKIP_GRAPHIFY=1` (tiny-copy lands set both — text edits must not pay graph rebuild) |
 
 Stamp is vs **git HEAD** (SHA), not file mtime — `graphify update` does not always bump `graph.json` mtime. AST-only; no API key. `graphify-out/` stays **gitignored**, but must **not** be in `.cursorignore` — Cursor sandbox needs read/write there for ensure/query (see `docs/agent/graphify-agent-usability.md` if friction returns).
 
