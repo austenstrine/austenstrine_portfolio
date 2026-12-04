@@ -16,12 +16,12 @@ export function HeroSection() {
 				rounded-none
 				sm:rounded-3xl
 				bg-asgreen
-				bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
-				md:bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
-				has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_top,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
-				md:has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
-				md:has-[[data-hero-portrait].md\:order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
-				md:has-[[data-hero-portrait].md\:col-start-2]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_33%)]
+				bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
+				md:bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
+				has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_top,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
+				md:has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
+				md:has-[[data-hero-portrait].md\:order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
+				md:has-[[data-hero-portrait].md\:col-start-2]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_50%)]
 				flex
 				min-h-dvh
 				items-center
