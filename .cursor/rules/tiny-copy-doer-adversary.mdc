@@ -1,8 +1,8 @@
 ---
-description: Exact tiny-copy drop-ins — same_vm-local patch+verify; no CreateAgent
+description: Exact tiny-copy drop-ins — bash tiny-copy-apply.sh same_vm-local; no CreateAgent/sync agent
 alwaysApply: false
 ---
 
 # Tiny copy / doer + adversary
 
-≤~2 sentences, known file, exact old string, no layout judgment → same_vm-local paste-only + fail-closed verify. Full: `docs/agent/tiny-copy-doer-adversary.md`.
+≤~2 sentences or exact class/token swap; known file; exact old string; no layout judgment → `bash` Project `scripts/tiny-copy-apply.sh` on preview checkout (local-first). No CreateAgent doer/adversary/**sync**. Full: `docs/agent/tiny-copy-doer-adversary.md`.
