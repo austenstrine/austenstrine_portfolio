@@ -12,6 +12,8 @@ const config: Config = {
 				ink: '#0d1b2a',
 				sky: '#1b263b',
 				asgreen: '#257257',
+				'asgreen-light': '#319974',
+				'asgreen-dark': '#194b3a',
 				signal: '#e76f51',
 				frost: '#fafaf8',
 				// Product image void / placeholder plane (catalog cards + detail)
