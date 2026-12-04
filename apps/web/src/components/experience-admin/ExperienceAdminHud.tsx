@@ -63,7 +63,7 @@ type HighlightDraft = {
 };
 
 type HomepageDraft = HomepageTailorConfig;
-type ForTargetDraft = ForTargetConfig;
+type ForTargetDraft = ForTargetConfig & { key: string };
 
 type Selection =
 	| { kind: 'role'; roleId: string }
@@ -72,10 +72,39 @@ type Selection =
 	| { kind: 'thin'; roleId: string; highlightId: string }
 	| { kind: 'rich'; roleId: string; highlightId: string }
 	| { kind: 'homepage' }
-	| { kind: 'for-target'; slug: string }
+	| { kind: 'for-target'; key: string }
 	| { kind: 'for-new' };
 
 type LoginStep = 'credentials' | 'otp';
+
+function slugFieldError(
+	slug: string,
+	others: readonly { slug: string; key?: string }[],
+	selfKey?: string,
+): string | null {
+	const trimmed = slug.trim();
+	if(trimmed.length === 0) {
+		return 'Enter a URL name';
+	}
+	if(!FOR_SLUG_PATTERN.test(trimmed)) {
+		return 'Letters, numbers, dots, underscores, hyphens only';
+	}
+	const clash = others.some((other) => (
+		other.slug.toLowerCase() === trimmed.toLowerCase()
+		&& other.key !== selfKey
+	));
+	if(clash) {
+		return 'That URL name is already used';
+	}
+	return null;
+}
+
+function parseIdList(raw: string): string[] {
+	return raw
+		.split(',')
+		.map((part) => part.trim())
+		.filter(Boolean);
+}
 
 function cloneRoles(): RoleDraft[] {
 	return JSON.parse(JSON.stringify(professionalExperience)) as RoleDraft[];
@@ -115,6 +144,7 @@ function cloneForTargets(): ForTargetDraft[] {
 	return listForTargetSlugs().map((slug) => {
 		const target = FOR_TARGETS[slug];
 		return {
+			key: `for-${target.slug}`,
 			slug: target.slug,
 			headline: target.headline,
 			blurb: target.blurb,
@@ -124,6 +154,10 @@ function cloneForTargets(): ForTargetDraft[] {
 				: undefined,
 		};
 	});
+}
+
+function allHighlightIds(roles: RoleDraft[]): string[] {
+	return roles.flatMap((role) => role.highlights.map((h) => h.id));
 }
 
 function findRole(roles: RoleDraft[], roleId: string): RoleDraft | null {
@@ -216,6 +250,9 @@ export function ExperienceAdminHud() {
 		() => cloneForTargets(),
 	);
 	const [newSlugDraft, setNewSlugDraft] = useState('');
+	const [slugError, setSlugError] = useState<string | null>(null);
+	const [dirty, setDirty] = useState(false);
+	const [narrow, setNarrow] = useState(false);
 	const [selection, setSelection] = useState<Selection | null>(null);
 	const [saveState, setSaveState] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
@@ -232,7 +269,16 @@ export function ExperienceAdminHud() {
 
 	const ctrlHeld = useRef(false);
 	const backtickTaps = useRef<number[]>([]);
+	const eTaps = useRef<number[]>([]);
 	const altTaps = useRef<number[]>([]);
+	const dirtyRef = useRef(false);
+	const loginEmailRef = useRef<HTMLInputElement | null>(null);
+	const otpRef = useRef<HTMLInputElement | null>(null);
+	const editorFirstRef = useRef<HTMLInputElement | null>(null);
+	const setEditorFirstRef = (node: HTMLInputElement | null) => {
+		editorFirstRef.current = node;
+	};
+	const modalRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -312,7 +358,45 @@ export function ExperienceAdminHud() {
 	}, [editMode, authChecked, user]);
 
 	useEffect(() => {
+		const syncNarrow = () => setNarrow(window.innerWidth < 480);
+		syncNarrow();
+		window.addEventListener('resize', syncNarrow);
+		return () => window.removeEventListener('resize', syncNarrow);
+	}, []);
+
+	const markDirty = () => {
+		dirtyRef.current = true;
+		setDirty(true);
+	};
+
+	const openOrToggleEdit = () => {
+		setEditMode((prev) => {
+			const next = !prev;
+			if(next) {
+				if(!dirtyRef.current) {
+					setRoles(cloneRoles());
+					setSkillTags(cloneSkillTags());
+					setHomepage(cloneHomepage());
+					setForTargets(cloneForTargets());
+					setNewSlugDraft('');
+					setSlugError(null);
+					setSelection(null);
+					setSaveState(null);
+				}
+				setClickthrough(false);
+			}
+			return next;
+		});
+	};
+
+	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
+			if(event.key === 'Escape' && editMode) {
+				event.preventDefault();
+				setEditMode(false);
+				setClickthrough(false);
+				return;
+			}
 			if(event.key === 'Control') {
 				ctrlHeld.current = true;
 				return;
@@ -321,27 +405,19 @@ export function ExperienceAdminHud() {
 				return;
 			}
 			const now = Date.now();
-			if(event.code === 'Backquote' || event.key === '`') {
+			const openChord =
+				event.code === 'Backquote'
+				|| event.key === '`'
+				|| event.code === 'KeyE';
+			if(openChord) {
 				event.preventDefault();
-				backtickTaps.current = backtickTaps.current
+				const bucket = event.code === 'KeyE' ? eTaps : backtickTaps;
+				bucket.current = bucket.current
 					.filter((t) => now - t < DOUBLE_TAP_MS)
 					.concat(now);
-				if(backtickTaps.current.length >= 2) {
-					backtickTaps.current = [];
-					setEditMode((prev) => {
-						const next = !prev;
-						if(next) {
-							setRoles(cloneRoles());
-							setSkillTags(cloneSkillTags());
-							setHomepage(cloneHomepage());
-							setForTargets(cloneForTargets());
-							setNewSlugDraft('');
-							setSelection(null);
-							setSaveState(null);
-							setClickthrough(false);
-						}
-						return next;
-					});
+				if(bucket.current.length >= 2) {
+					bucket.current = [];
+					openOrToggleEdit();
 				}
 				return;
 			}
@@ -360,6 +436,7 @@ export function ExperienceAdminHud() {
 			if(event.key === 'Control') {
 				ctrlHeld.current = false;
 				backtickTaps.current = [];
+				eTaps.current = [];
 				altTaps.current = [];
 			}
 		};
@@ -369,11 +446,68 @@ export function ExperienceAdminHud() {
 			window.removeEventListener('keydown', onKeyDown, true);
 			window.removeEventListener('keyup', onKeyUp, true);
 		};
-	}, []);
+	}, [editMode]);
 
 	const showLogin = editMode && authChecked && !user;
 	const showDenied = editMode && authChecked && Boolean(user) && adminAccess === 'no';
 	const showPanes = editMode && adminAccess === 'yes';
+
+	useEffect(() => {
+		if(!editMode) {
+			return;
+		}
+		if(showLogin && loginStep === 'credentials') {
+			loginEmailRef.current?.focus();
+			return;
+		}
+		if(showLogin && loginStep === 'otp') {
+			otpRef.current?.focus();
+		}
+	}, [editMode, showLogin, loginStep]);
+
+	useEffect(() => {
+		if(!showPanes || !selection) {
+			return;
+		}
+		const id = window.setTimeout(() => {
+			editorFirstRef.current?.focus();
+		}, 0);
+		return () => window.clearTimeout(id);
+	}, [showPanes, selection]);
+
+	useEffect(() => {
+		if(!(showLogin || showDenied)) {
+			return;
+		}
+		const root = modalRef.current;
+		if(!root) {
+			return;
+		}
+		const onTrap = (event: KeyboardEvent) => {
+			if(event.key !== 'Tab') {
+				return;
+			}
+			const focusable = root.querySelectorAll<HTMLElement>(
+				'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href]',
+			);
+			if(focusable.length === 0) {
+				return;
+			}
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			const active = document.activeElement as HTMLElement | null;
+			if(event.shiftKey && active === first) {
+				event.preventDefault();
+				last.focus();
+			}
+			else if(!event.shiftKey && active === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+		root.addEventListener('keydown', onTrap);
+		return () => root.removeEventListener('keydown', onTrap);
+	}, [showLogin, showDenied, loginStep]);
 
 	const onLoginCredentials = async (event: FormEvent) => {
 		event.preventDefault();
@@ -425,7 +559,16 @@ export function ExperienceAdminHud() {
 		}
 	};
 
+	const forSlugBlockingError = forTargets
+		.map((target) => slugFieldError(target.slug, forTargets, target.key))
+		.find(Boolean) ?? null;
+
 	const onSave = async () => {
+		if(forSlugBlockingError) {
+			setSlugError(forSlugBlockingError);
+			setSaveState(forSlugBlockingError);
+			return;
+		}
 		setSaving(true);
 		setSaveState(null);
 		try {
@@ -450,6 +593,9 @@ export function ExperienceAdminHud() {
 					})),
 				},
 			});
+			dirtyRef.current = false;
+			setDirty(false);
+			setSlugError(null);
 			setSaveState(`Saved ${result.written.length} files`);
 		}
 		catch(error) {
@@ -465,11 +611,12 @@ export function ExperienceAdminHud() {
 	};
 
 	const updateForTarget = (
-		slug: string,
+		key: string,
 		patch: Partial<ForTargetDraft>,
 	) => {
+		markDirty();
 		setForTargets((prev) => prev.map((target) => (
-			target.slug === slug
+			target.key === key
 				? { ...target, ...patch }
 				: target
 		)));
@@ -477,29 +624,29 @@ export function ExperienceAdminHud() {
 
 	const createForSlug = () => {
 		const slug = newSlugDraft.trim();
-		if(!FOR_SLUG_PATTERN.test(slug)) {
-			setSaveState(
-				'Slug must match [A-Za-z0-9][A-Za-z0-9._-]{0,127}',
-			);
+		const error = slugFieldError(slug, forTargets);
+		if(error) {
+			setSlugError(error);
 			return;
 		}
-		if(forTargets.some((t) => t.slug.toLowerCase() === slug.toLowerCase())) {
-			setSaveState(`Slug already exists: ${slug}`);
-			return;
-		}
+		const key = `for-new-${Date.now()}`;
 		const next: ForTargetDraft = {
+			key,
 			slug,
-			headline: homepage.headline,
+			headline: '',
 			blurb: '',
 			skillSet: [],
 		};
+		markDirty();
 		setForTargets((prev) => [...prev, next]);
 		setNewSlugDraft('');
-		setSelection({ kind: 'for-target', slug });
-		setSaveState(`Created /for/${slug}`);
+		setSlugError(null);
+		setSelection({ kind: 'for-target', key });
+		setSaveState('Unsaved');
 	};
 
 	const updateRole = (roleId: string, patch: Partial<RoleDraft>) => {
+		markDirty();
 		setRoles((prev) => prev.map((role) => (
 			role.id === roleId
 				? { ...role, ...patch }
@@ -512,6 +659,7 @@ export function ExperienceAdminHud() {
 		highlightId: string,
 		patch: Partial<HighlightDraft>,
 	) => {
+		markDirty();
 		setRoles((prev) => prev.map((role) => {
 			if(role.id !== roleId) {
 				return role;
@@ -527,32 +675,60 @@ export function ExperienceAdminHud() {
 		}));
 	};
 
+	const skillIdOptions = skillTags.tags.map((tag) => tag.id);
+	const highlightIdOptions = allHighlightIds(roles);
+
 	const panePointer: CSSProperties = clickthrough
 		? { pointerEvents: 'none', opacity: 0.1 }
 		: { pointerEvents: 'auto', opacity: 1 };
 
-	const leftStyle: CSSProperties = {
-		...paneShellStyle,
-		...panePointer,
-		display: showPanes ? 'block' : 'none',
-		top: 8,
-		left: 8,
-		bottom: 220,
-		width: 280,
-		maxWidth: '36vw',
-		padding: 8,
-	};
+	const leftStyle: CSSProperties = narrow
+		? {
+			...paneShellStyle,
+			...panePointer,
+			display: showPanes ? 'block' : 'none',
+			top: 8,
+			left: 8,
+			right: 8,
+			height: '34vh',
+			width: 'auto',
+			maxWidth: 'none',
+			padding: 8,
+		}
+		: {
+			...paneShellStyle,
+			...panePointer,
+			display: showPanes ? 'block' : 'none',
+			top: 8,
+			left: 8,
+			bottom: 'min(42vh, 360px)',
+			width: 280,
+			maxWidth: '36vw',
+			padding: 8,
+		};
 
-	const bottomStyle: CSSProperties = {
-		...paneShellStyle,
-		...panePointer,
-		display: showPanes ? 'block' : 'none',
-		left: 8,
-		right: 8,
-		bottom: 8,
-		height: 200,
-		padding: 8,
-	};
+	const bottomStyle: CSSProperties = narrow
+		? {
+			...paneShellStyle,
+			...panePointer,
+			display: showPanes ? 'block' : 'none',
+			left: 8,
+			right: 8,
+			bottom: 8,
+			top: 'calc(34vh + 16px)',
+			height: 'auto',
+			padding: 8,
+		}
+		: {
+			...paneShellStyle,
+			...panePointer,
+			display: showPanes ? 'block' : 'none',
+			left: 8,
+			right: 8,
+			bottom: 8,
+			height: 'min(42vh, 360px)',
+			padding: 8,
+		};
 
 	const modalStyle: CSSProperties = {
 		...paneShellStyle,
@@ -564,6 +740,11 @@ export function ExperienceAdminHud() {
 		padding: 12,
 		pointerEvents: 'auto',
 		opacity: 1,
+	};
+
+	const fieldErrorStyle: CSSProperties = {
+		margin: '4px 0 0',
+		color: '#fca5a5',
 	};
 
 	let editor: ReactNode = (
@@ -727,57 +908,60 @@ export function ExperienceAdminHud() {
 		editor = (
 			<div style={{ display: 'grid', gap: 8 }}>
 				<label style={labelStyle}>
-					headline
+					Title
 					<input
+						ref={setEditorFirstRef}
 						style={fieldStyle}
 						value={homepage.headline}
-						onChange={(e) => setHomepage((prev) => ({
-							...prev,
-							headline: e.target.value,
-						}))}
-					/>
-				</label>
-				<label style={labelStyle}>
-					blurb
-					<textarea
-						style={{ ...fieldStyle, minHeight: 100, resize: 'vertical' }}
-						value={homepage.blurb}
-						onChange={(e) => setHomepage((prev) => ({
-							...prev,
-							blurb: e.target.value,
-						}))}
-					/>
-				</label>
-				<label style={labelStyle}>
-					skillSet (comma-separated ids)
-					<input
-						style={fieldStyle}
-						value={homepage.skillSet.join(', ')}
 						onChange={(e) => {
-							const next = e.target.value
-								.split(',')
-								.map((part) => part.trim())
-								.filter(Boolean) as SkillTag[];
+							markDirty();
 							setHomepage((prev) => ({
 								...prev,
-								skillSet: next,
+								headline: e.target.value,
 							}));
 						}}
 					/>
 				</label>
 				<label style={labelStyle}>
-					preExpandHighlightIds (comma-separated)
-					<input
-						style={fieldStyle}
-						value={homepage.preExpandHighlightIds.join(', ')}
+					About
+					<textarea
+						style={{ ...fieldStyle, minHeight: 100, resize: 'vertical' }}
+						value={homepage.blurb}
 						onChange={(e) => {
-							const next = e.target.value
-								.split(',')
-								.map((part) => part.trim())
-								.filter(Boolean);
+							markDirty();
 							setHomepage((prev) => ({
 								...prev,
-								preExpandHighlightIds: next,
+								blurb: e.target.value,
+							}));
+						}}
+					/>
+				</label>
+				<label style={labelStyle}>
+					Skills
+					<input
+						style={fieldStyle}
+						list="hud-skill-ids"
+						value={homepage.skillSet.join(', ')}
+						onChange={(e) => {
+							markDirty();
+							setHomepage((prev) => ({
+								...prev,
+								skillSet: parseIdList(e.target.value) as SkillTag[],
+							}));
+						}}
+					/>
+				</label>
+				<label style={labelStyle}>
+					Open highlights
+					<input
+						style={fieldStyle}
+						list="hud-highlight-ids"
+						value={homepage.preExpandHighlightIds.join(', ')}
+						onChange={(e) => {
+							markDirty();
+							setHomepage((prev) => ({
+								...prev,
+								preExpandHighlightIds: parseIdList(e.target.value),
 							}));
 						}}
 					/>
@@ -786,69 +970,81 @@ export function ExperienceAdminHud() {
 		);
 	}
 	else if(selection?.kind === 'for-target') {
-		const target = forTargets.find((t) => t.slug === selection.slug);
+		const target = forTargets.find((t) => t.key === selection.key);
 		if(target) {
+			const targetSlugError = slugFieldError(
+				target.slug,
+				forTargets,
+				target.key,
+			);
 			editor = (
 				<div style={{ display: 'grid', gap: 8 }}>
 					<label style={labelStyle}>
-						slug
+						URL name
 						<input
+							ref={setEditorFirstRef}
 							style={fieldStyle}
 							value={target.slug}
 							onChange={(e) => {
-								const nextSlug = e.target.value.trim();
-								updateForTarget(selection.slug, { slug: nextSlug });
-								if(nextSlug !== selection.slug) {
-									setSelection({ kind: 'for-target', slug: nextSlug });
-								}
+								const nextSlug = e.target.value;
+								setSlugError(slugFieldError(
+									nextSlug,
+									forTargets,
+									target.key,
+								));
+								updateForTarget(target.key, { slug: nextSlug.trim() });
 							}}
 						/>
 					</label>
+					{(slugError ?? targetSlugError)
+						? (
+							<p style={fieldErrorStyle}>
+								{slugError ?? targetSlugError}
+							</p>
+						)
+						: null}
 					<label style={labelStyle}>
-						headline
+						Title
 						<input
 							style={fieldStyle}
 							value={target.headline}
-							onChange={(e) => updateForTarget(selection.slug, {
+							onChange={(e) => updateForTarget(target.key, {
 								headline: e.target.value,
 							})}
 						/>
 					</label>
 					<label style={labelStyle}>
-						blurb
+						About
 						<textarea
 							style={{ ...fieldStyle, minHeight: 100, resize: 'vertical' }}
 							value={target.blurb}
-							onChange={(e) => updateForTarget(selection.slug, {
+							onChange={(e) => updateForTarget(target.key, {
 								blurb: e.target.value,
 							})}
 						/>
 					</label>
 					<label style={labelStyle}>
-						skillSet (comma-separated ids)
+						Skills
 						<input
 							style={fieldStyle}
+							list="hud-skill-ids"
 							value={target.skillSet.join(', ')}
 							onChange={(e) => {
-								const next = e.target.value
-									.split(',')
-									.map((part) => part.trim())
-									.filter(Boolean) as SkillTag[];
-								updateForTarget(selection.slug, { skillSet: next });
+								updateForTarget(target.key, {
+									skillSet: parseIdList(e.target.value) as SkillTag[],
+								});
 							}}
 						/>
 					</label>
 					<label style={labelStyle}>
-						preExpandHighlightIds (comma-separated)
+						Open highlights
 						<input
 							style={fieldStyle}
+							list="hud-highlight-ids"
 							value={(target.preExpandHighlightIds ?? []).join(', ')}
 							onChange={(e) => {
-								const next = e.target.value
-									.split(',')
-									.map((part) => part.trim())
-									.filter(Boolean);
-								updateForTarget(selection.slug, {
+								const next = parseIdList(e.target.value);
+								updateForTarget(target.key, {
 									preExpandHighlightIds: next.length > 0
 										? next
 										: undefined,
@@ -864,11 +1060,15 @@ export function ExperienceAdminHud() {
 		editor = (
 			<div style={{ display: 'grid', gap: 8 }}>
 				<label style={labelStyle}>
-					new /for/ slug
+					URL name
 					<input
+						ref={setEditorFirstRef}
 						style={fieldStyle}
 						value={newSlugDraft}
-						onChange={(e) => setNewSlugDraft(e.target.value)}
+						onChange={(e) => {
+							setNewSlugDraft(e.target.value);
+							setSlugError(slugFieldError(e.target.value, forTargets));
+						}}
 						onKeyDown={(e) => {
 							if(e.key === 'Enter') {
 								e.preventDefault();
@@ -877,9 +1077,19 @@ export function ExperienceAdminHud() {
 						}}
 					/>
 				</label>
+				{slugError
+					? (
+						<p style={fieldErrorStyle}>
+							{slugError}
+						</p>
+					)
+					: null}
 				<div>
-					<HudButton onClick={createForSlug}>
-						Create slug
+					<HudButton
+						disabled={Boolean(slugFieldError(newSlugDraft, forTargets))}
+						onClick={createForSlug}
+					>
+						Add
 					</HudButton>
 				</div>
 			</div>
@@ -889,14 +1099,28 @@ export function ExperienceAdminHud() {
 	return (
 		<>
 			<div
+				ref={modalRef}
+				role="dialog"
+				aria-modal="true"
 				style={modalStyle}
 				aria-hidden={!showLogin && !showDenied}
 			>
 				{showDenied
 					? (
-						<p style={{ margin: 0 }}>
-							Access denied.
-						</p>
+						<div style={{ display: 'grid', gap: 8 }}>
+							<p style={{ margin: 0 }}>
+								Access denied.
+							</p>
+							<HudButton
+								onClick={() => {
+									setUser(null);
+									setAdminAccess('no');
+									setLoginStep('credentials');
+								}}
+							>
+								Sign out
+							</HudButton>
+						</div>
 					)
 					: null}
 				{showLogin && loginStep === 'credentials'
@@ -908,6 +1132,7 @@ export function ExperienceAdminHud() {
 							<label style={labelStyle}>
 								email
 								<input
+									ref={loginEmailRef}
 									style={fieldStyle}
 									type="email"
 									autoComplete="username"
@@ -927,7 +1152,7 @@ export function ExperienceAdminHud() {
 							</label>
 							{loginError
 								? (
-									<p style={{ margin: 0, color: '#fca5a5' }}>
+									<p style={fieldErrorStyle}>
 										{loginError}
 									</p>
 								)
@@ -950,6 +1175,7 @@ export function ExperienceAdminHud() {
 							<label style={labelStyle}>
 								code
 								<input
+									ref={otpRef}
 									style={fieldStyle}
 									inputMode="numeric"
 									autoComplete="one-time-code"
@@ -959,7 +1185,7 @@ export function ExperienceAdminHud() {
 							</label>
 							{loginError
 								? (
-									<p style={{ margin: 0, color: '#fca5a5' }}>
+									<p style={fieldErrorStyle}>
 										{loginError}
 									</p>
 								)
@@ -987,14 +1213,16 @@ export function ExperienceAdminHud() {
 						marginBottom: 8,
 					}}
 				>
-					<strong style={{ flex: 1 }}>experience</strong>
+					<strong style={{ flex: 1 }}>
+						{dirty ? 'experience · unsaved' : 'experience'}
+					</strong>
 					<HudButton
-						disabled={saving || !saveWritable}
+						disabled={saving || !saveWritable || Boolean(forSlugBlockingError)}
 						onClick={() => {
 							void onSave();
 						}}
 					>
-						{saving ? '…' : 'Save'}
+						{saving ? '…' : dirty ? 'Save*' : 'Save'}
 					</HudButton>
 				</div>
 				{saveState
@@ -1119,6 +1347,7 @@ export function ExperienceAdminHud() {
 									Array.isArray(parsed.categories)
 									&& Array.isArray(parsed.tags)
 								) {
+									markDirty();
 									setSkillTags(parsed);
 								}
 							}
@@ -1147,31 +1376,34 @@ export function ExperienceAdminHud() {
 						</li>
 						{forTargets.map((target) => (
 							<li
-								key={target.slug}
+								key={target.key}
 								style={{ marginBottom: 4 }}
 							>
 								<button
 									type="button"
 									onClick={() => setSelection({
 										kind: 'for-target',
-										slug: target.slug,
+										key: target.key,
 									})}
 									style={treeBtnStyle(
 										selection?.kind === 'for-target'
-										&& selection.slug === target.slug,
+										&& selection.key === target.key,
 									)}
 								>
-									{`for/${target.slug}`}
+									{target.slug ? `for/${target.slug}` : 'for/…'}
 								</button>
 							</li>
 						))}
 						<li>
 							<button
 								type="button"
-								onClick={() => setSelection({ kind: 'for-new' })}
+								onClick={() => {
+									setSlugError(null);
+									setSelection({ kind: 'for-new' });
+								}}
 								style={treeBtnStyle(selection?.kind === 'for-new')}
 							>
-								+ new slug
+								+ URL name
 							</button>
 						</li>
 					</ul>
@@ -1184,6 +1416,23 @@ export function ExperienceAdminHud() {
 			>
 				{editor}
 			</section>
+
+			<datalist id="hud-skill-ids">
+				{skillIdOptions.map((id) => (
+					<option
+						key={id}
+						value={id}
+					/>
+				))}
+			</datalist>
+			<datalist id="hud-highlight-ids">
+				{highlightIdOptions.map((id) => (
+					<option
+						key={id}
+						value={id}
+					/>
+				))}
+			</datalist>
 		</>
 	);
 }
