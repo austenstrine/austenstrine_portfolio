@@ -5,4 +5,4 @@ alwaysApply: false
 
 # Tiny copy / doer + adversary
 
-≤~2 sentences or exact class/token swap; known file; exact old string; no layout judgment → `bash` Project `scripts/tiny-copy-apply.sh` on preview checkout (local-first). No CreateAgent doer/adversary/**sync**. Full: `docs/agent/tiny-copy-doer-adversary.md`.
+≤~2 sentences or exact class/token swap; known file; exact old string; no layout judgment → `bash ops/tooling/tiny-copy/tiny-copy-apply.sh` on preview checkout (local-first; store `files/scripts/` secondary; never `/cursor/stores/self`). No CreateAgent doer/adversary/**sync**. Full: `docs/agent/tiny-copy-doer-adversary.md`.
