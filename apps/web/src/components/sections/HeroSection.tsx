@@ -16,12 +16,12 @@ export function HeroSection() {
 				rounded-none
 				sm:rounded-3xl
 				bg-asgreen
-				bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
-				md:bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
-				has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_top,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
-				md:has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
-				md:has-[[data-hero-portrait].md\:order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
-				md:has-[[data-hero-portrait].md\:col-start-2]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,theme(colors.asgreen)_80%)]
+				bg-[linear-gradient(to_bottom,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+				md:bg-[linear-gradient(to_right,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+				has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_top,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+				md:has-[[data-hero-portrait].order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+				md:has-[[data-hero-portrait].md\:order-last]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
+				md:has-[[data-hero-portrait].md\:col-start-2]:bg-[linear-gradient(to_left,theme(colors.asgreen-dark)_0%,color-mix(in_srgb,theme(colors.asgreen-dark)_32%,theme(colors.asgreen))_18%,color-mix(in_srgb,theme(colors.asgreen-dark)_12%,theme(colors.asgreen))_42%,color-mix(in_srgb,theme(colors.asgreen-dark)_4%,theme(colors.asgreen))_72%,theme(colors.asgreen)_100%)]
 				flex
 				min-h-dvh
 				items-center
