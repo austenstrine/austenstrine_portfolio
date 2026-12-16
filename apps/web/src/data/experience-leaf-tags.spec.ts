@@ -1,4 +1,5 @@
 import rolesJson from './experience/roles.json';
+import skillTagsJson from './experience/skill-tags.json';
 import { professionalExperience } from './experience';
 import {
 	branchTagPaths,
@@ -10,10 +11,41 @@ import {
 	type ExperienceRoleTree,
 } from './experience-skills';
 
+function rolesTagIds(roles: ExperienceRoleTree[]): string[] {
+	const ids: string[] = [];
+	const seen = new Set<string>();
+	const add = (tags: readonly string[] | undefined) => {
+		for(const tag of tags ?? []) {
+			if(seen.has(tag)) {
+				continue;
+			}
+			seen.add(tag);
+			ids.push(tag);
+		}
+	};
+	for(const role of roles) {
+		add(role.tags);
+		for(const highlight of role.highlights) {
+			add(highlight.tags);
+			for(const detail of highlight.details) {
+				add(detail.tags);
+			}
+		}
+	}
+	return ids;
+}
+
 describe('experience leaf tags', () => {
 	it('keeps committed roles.json tags on leaves only', () => {
 		expect(branchTagPaths(rolesJson as ExperienceRoleTree[])).toEqual([]);
 		expect(branchTagPaths(professionalExperience)).toEqual([]);
+	});
+
+	it('registers every roles.json tag in skill-tags.json', () => {
+		const registered = new Set(skillTagsJson.tags.map((tag) => tag.id));
+		const missing = rolesTagIds(rolesJson as ExperienceRoleTree[])
+			.filter((id) => !registered.has(id));
+		expect(missing).toEqual([]);
 	});
 
 	it('collects match tags from detail leaves, not highlight or role branches', () => {

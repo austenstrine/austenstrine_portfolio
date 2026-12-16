@@ -269,6 +269,366 @@
 		{
 			"id": "leadership",
 			"label": "Leadership"
+		},
+		{
+			"id": "factory production",
+			"label": "Factory production"
+		},
+		{
+			"id": "quality assurance",
+			"label": "Quality assurance"
+		},
+		{
+			"id": "woodworking",
+			"label": "Woodworking"
+		},
+		{
+			"id": "cnc operation",
+			"label": "CNC operation"
+		},
+		{
+			"id": "banding operation",
+			"label": "Banding operation"
+		},
+		{
+			"id": "factory assembly",
+			"label": "Factory assembly"
+		},
+		{
+			"id": "palletizing",
+			"label": "Palletizing"
+		},
+		{
+			"id": "detail cleaning",
+			"label": "Detail cleaning"
+		},
+		{
+			"id": "pneumatic clamps",
+			"label": "Pneumatic clamps"
+		},
+		{
+			"id": "color matching",
+			"label": "Color matching"
+		},
+		{
+			"id": "detail orientation",
+			"label": "Detail orientation"
+		},
+		{
+			"id": "problem solving",
+			"label": "Problem solving"
+		},
+		{
+			"id": "innovation",
+			"label": "Innovation"
+		},
+		{
+			"id": "customer service",
+			"label": "Customer service"
+		},
+		{
+			"id": "cash handling",
+			"label": "Cash handling"
+		},
+		{
+			"id": "expediting",
+			"label": "Expediting"
+		},
+		{
+			"id": "front counter",
+			"label": "Front counter"
+		},
+		{
+			"id": "front window",
+			"label": "Front window"
+		},
+		{
+			"id": "fryers",
+			"label": "Fryers"
+		},
+		{
+			"id": "production",
+			"label": "Production"
+		},
+		{
+			"id": "quality control",
+			"label": "Quality control"
+		},
+		{
+			"id": "safety",
+			"label": "Safety"
+		},
+		{
+			"id": "hygeine",
+			"label": "Hygeine"
+		},
+		{
+			"id": "flexibility",
+			"label": "Flexibility"
+		},
+		{
+			"id": "speed",
+			"label": "Speed"
+		},
+		{
+			"id": "communication",
+			"label": "Communication"
+		},
+		{
+			"id": "positive attitude",
+			"label": "Positive attitude"
+		},
+		{
+			"id": "agility",
+			"label": "Agility"
+		},
+		{
+			"id": "gold-standard customer service",
+			"label": "Gold-standard customer service"
+		},
+		{
+			"id": "management",
+			"label": "Management"
+		},
+		{
+			"id": "bank runs",
+			"label": "Bank runs"
+		},
+		{
+			"id": "audits",
+			"label": "Audits"
+		},
+		{
+			"id": "inventory management",
+			"label": "Inventory management"
+		},
+		{
+			"id": "financial management",
+			"label": "Financial management"
+		},
+		{
+			"id": "task assignment",
+			"label": "Task assignment"
+		},
+		{
+			"id": "goal achievement",
+			"label": "Goal achievement"
+		},
+		{
+			"id": "store closing",
+			"label": "Store closing"
+		},
+		{
+			"id": "trustworthiness",
+			"label": "Trustworthiness"
+		},
+		{
+			"id": "dependability",
+			"label": "Dependability"
+		},
+		{
+			"id": "regex",
+			"label": "Regex"
+		},
+		{
+			"id": "api",
+			"label": "API"
+		},
+		{
+			"id": "api integration",
+			"label": "API integration"
+		},
+		{
+			"id": "data processing",
+			"label": "Data processing"
+		},
+		{
+			"id": "automated data processing",
+			"label": "Automated data processing"
+		},
+		{
+			"id": "data cleaning",
+			"label": "Data cleaning"
+		},
+		{
+			"id": "raw data cleaning",
+			"label": "Raw data cleaning"
+		},
+		{
+			"id": "inventory",
+			"label": "Inventory"
+		},
+		{
+			"id": "keyword",
+			"label": "Keyword"
+		},
+		{
+			"id": "keyword harvesting",
+			"label": "Keyword harvesting"
+		},
+		{
+			"id": "search keyword harvesting",
+			"label": "Search keyword harvesting"
+		},
+		{
+			"id": "search keyword extraction",
+			"label": "Search keyword extraction"
+		},
+		{
+			"id": "search filter",
+			"label": "Search filter"
+		},
+		{
+			"id": "filter harvesting",
+			"label": "Filter harvesting"
+		},
+		{
+			"id": "search filter harvesting",
+			"label": "Search filter harvesting"
+		},
+		{
+			"id": "dynamic filter harvesting",
+			"label": "Dynamic filter harvesting"
+		},
+		{
+			"id": "dynamic search filter harvesting",
+			"label": "Dynamic search filter harvesting"
+		},
+		{
+			"id": "prisma generator",
+			"label": "Prisma generator"
+		},
+		{
+			"id": "prisma generator suite",
+			"label": "Prisma generator suite"
+		},
+		{
+			"id": "mapped types",
+			"label": "Mapped types"
+		},
+		{
+			"id": "decorators",
+			"label": "Decorators"
+		},
+		{
+			"id": "class generation",
+			"label": "Class generation"
+		},
+		{
+			"id": "dto",
+			"label": "DTO"
+		},
+		{
+			"id": "entity",
+			"label": "Entity"
+		},
+		{
+			"id": "validator",
+			"label": "Validator"
+		},
+		{
+			"id": "class-validator",
+			"label": "Class-validator"
+		},
+		{
+			"id": "helper",
+			"label": "Helper"
+		},
+		{
+			"id": "sql",
+			"label": "SQL"
+		},
+		{
+			"id": "database",
+			"label": "Database"
+		},
+		{
+			"id": "migration",
+			"label": "Migration"
+		},
+		{
+			"id": "database migration",
+			"label": "Database migration"
+		},
+		{
+			"id": "product",
+			"label": "Product"
+		},
+		{
+			"id": "product management",
+			"label": "Product management"
+		},
+		{
+			"id": "admin pages",
+			"label": "Admin pages"
+		},
+		{
+			"id": "uom",
+			"label": "UOM"
+		},
+		{
+			"id": "unit of measure",
+			"label": "Unit of measure"
+		},
+		{
+			"id": "feature ownership",
+			"label": "Feature ownership"
+		},
+		{
+			"id": "feature design",
+			"label": "Feature design"
+		},
+		{
+			"id": "ux",
+			"label": "UX"
+		},
+		{
+			"id": "ui",
+			"label": "UI"
+		},
+		{
+			"id": "frontend",
+			"label": "Frontend"
+		},
+		{
+			"id": "backend",
+			"label": "Backend"
+		},
+		{
+			"id": "product collaboration",
+			"label": "Product collaboration"
+		},
+		{
+			"id": "ownership",
+			"label": "Ownership"
+		},
+		{
+			"id": "initiative",
+			"label": "Initiative"
+		},
+		{
+			"id": "hotfix",
+			"label": "Hotfix"
+		},
+		{
+			"id": "unblock",
+			"label": "Unblock"
+		},
+		{
+			"id": "project direction change",
+			"label": "Project direction change"
+		},
+		{
+			"id": "framework transition",
+			"label": "Framework transition"
+		},
+		{
+			"id": "shipping",
+			"label": "Shipping"
+		},
+		{
+			"id": "deployment",
+			"label": "Deployment"
 		}
 	]
 }
