@@ -4,7 +4,7 @@ Committed source of truth for portfolio experience, skill tags, homepage tailor,
 
 | File | Contents |
 |------|----------|
-| `roles.json` | Experience roles, highlights (thin `summary` + rich `details`) |
+| `roles.json` | Experience roles, highlights (thin `summary` + rich `details`). Tags live only on leaves |
 | `skill-tags.json` | Skill tag registry (`categories` + `tags`) |
 | `homepage.json` | Default `/` hero `headline` + `blurb` (+ optional `skillSet` / `preExpandHighlightIds`) |
 | `for-targets.json` | `{ "targets": [ { slug, headline, blurb, skillSet, preExpandHighlightIds? } ] }` |

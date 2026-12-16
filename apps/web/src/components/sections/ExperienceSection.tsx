@@ -263,17 +263,51 @@ function ExperienceHighlightRow({
 					gap-3
 				"
 			>
-				<p
-					className="
-						min-w-0
-						flex-1
-						text-sm
-						leading-relaxed
-						text-asgreen-dark
-					"
-				>
-					{highlight.summary}
-				</p>
+				{open
+					? (
+						<div
+							className="
+								min-w-0
+								flex-1
+								border-l-2
+								border-asgreen/25
+								pl-3
+								text-sm
+								leading-relaxed
+								text-asgreen
+								whitespace-pre-wrap
+							"
+							id={panelId}
+						>
+							{isLoremIpsum(detailText)
+								? (
+									<span
+										className="
+											font-mono
+											text-xs
+											text-asgreen/50
+										"
+									>
+										{detailText}
+									</span>
+								)
+								: detailText}
+						</div>
+					)
+					: (
+						<p
+							className="
+								min-w-0
+								flex-1
+								text-sm
+								leading-relaxed
+								text-asgreen-dark
+							"
+							id={panelId}
+						>
+							{highlight.summary}
+						</p>
+					)}
 				<button
 					aria-controls={panelId}
 					aria-expanded={open}
@@ -313,37 +347,6 @@ function ExperienceHighlightRow({
 					/>
 				</button>
 			</div>
-			{open
-				? (
-					<div
-						className="
-							mt-2
-							border-l-2
-							border-asgreen/25
-							pl-3
-							text-sm
-							leading-relaxed
-							text-asgreen
-							whitespace-pre-wrap
-						"
-						id={panelId}
-					>
-						{isLoremIpsum(detailText)
-							? (
-								<span
-									className="
-										font-mono
-										text-xs
-										text-asgreen/50
-									"
-								>
-									{detailText}
-								</span>
-							)
-							: detailText}
-					</div>
-				)
-				: null}
 		</li>
 	);
 }

@@ -1,5 +1,8 @@
 import rolesJson from './experience/roles.json';
-import type { ExperienceHighlight, SkillTag } from './experience-skills';
+import {
+	normalizeRolesLeafTags,
+	type ExperienceHighlight,
+} from './experience-skills';
 
 /**
  * SSOT for resume/experience copy (agents — prefer this pattern):
@@ -9,9 +12,11 @@ import type { ExperienceHighlight, SkillTag } from './experience-skills';
  *   `professionalExperience` — do not hardcode duplicate job bullets in the CV.
  * - Verbosity target = full CV: expanding+selecting every node then printing
  *   should match `/cv`. Prefer CV-length **detail** text; keep **summary** thin.
- * - Thin ‖ rich on every highlight: collapsed UI uses `summary`; expanded UI and
- *   print use rich `details` (`thinHighlight` / `richHighlight` in experience-skills).
+ * - Thin ‖ rich on every highlight: collapsed UI shows `summary`; expanded UI
+ *   replaces that summary with rich `details`. Print uses rich details.
  *   Filling a leaf means writing rich detail — do not erase the thin summary.
+ * - Tags belong only on leaves (detail nodes; or a role/highlight with no
+ *   children). `normalizeRolesLeafTags` pushes any leftover branch tags down.
  * - Source notes / long-form memory: `linkedin-recommendations/additional-details.txt`
  *   (fold into highlights JSON; do not leave truth only in that file).
  * - Skill groups for `/cv` + homepage `#skills` derive from tags here +
@@ -36,12 +41,13 @@ export type ExperienceRole = {
 	/** Omit when unknown (do not invent a year). */
 	dates?: string;
 	location?: string;
-	tags?: readonly SkillTag[];
+	/** Allowed only when `highlights` is empty (this role is a leaf). */
+	tags?: readonly string[];
 	highlights: readonly ExperienceHighlight[];
 };
 
 export const professionalExperience: ExperienceRole[] =
-	rolesJson as ExperienceRole[];
+	normalizeRolesLeafTags(rolesJson as ExperienceRole[]);
 
 export const softwareExperience = professionalExperience.filter(
 	(role) => role.kind === 'software',

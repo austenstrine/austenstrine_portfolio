@@ -117,26 +117,6 @@
 		"organization": "Lumber Marketplace",
 		"dates": "Jan 2024 - Jun 2025 · 1 yr 6 mos",
 		"location": "Remote · Columbia, TN",
-		"tags": [
-			"full-stack",
-			"delivery",
-			"postgres",
-			"prisma",
-			"bash",
-			"api integration",
-			"nextjs",
-			"nestjs",
-			"typescript",
-			"react",
-			"javascript",
-			"aws",
-			"opensearch",
-			"tailwind",
-			"mui",
-			"stripe",
-			"search",
-			"ci-cd"
-		],
 		"highlights": [
 			{
 				"id": "lumber-h0",
@@ -167,7 +147,20 @@
 							"filter harvesting",
 							"search filter harvesting",
 							"dynamic filter harvesting",
-							"dynamic search filter harvesting"
+							"dynamic search filter harvesting",
+							"full-stack",
+							"delivery",
+							"postgres",
+							"prisma",
+							"bash",
+							"nextjs",
+							"react",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"ci-cd"
 						],
 						"text": "One of the first needs at LumberMarketplace was  a tool that could automate the conversion of raw stock sheets from dozens of different lumber mills with disparate formats and structures, into a clean, normalized, accurate set of product data to enter as inventory into the LumberMarketplace database on behalf of the mill, without requiring them to learn and use a new system or interface. My solution was to build a custom library of synonyms that used regex to condense different representations of the same attribute into the normalized attributes we had chosen for the site - each row of data was subjected to multiple, hierarchically ordered passes through the processor powered by this library that captured keywords that were confirmed to have a complete and consistent meaning, and then passed the remaining data to the next pass, with the goal of all of the required elements for a complete line item being gathered. Without the use of AI, this required constant trial and error, and a hierarchical system that was capable of capturing \"white oak\" before \"oak\", or \"black walnut\" before \"walnut\", with increasing levels of complexity and nuance as additional formats and mill-specific quirks were introduced. This tool was used to process tens of thousands of rows of data from dozens of different mills, and the results were used to populate the LumberMarketplace inventory database, which was used to power the LumberMarketplace search and discovery engine. This regex suite also proved to be a valuable tool for extracting and pre-applying attribute filters in a query to significantly speed up search results. For example, a query of \"#1 R&Q Walnut\" would be checked against the regex engine, which would detect the attributes \"Grade:#1C\", \"Saw:Rift & Quartered\", and \"Species:Walnut\", and then automatically pre-apply filters for those attributes to the search before it was performed. This made the vast majority of search results nearly instantaneous once the search indexes were properly keyed. This engine was initially built using javascript and then migrated to TypeScript when the app stack became TypeScript-only."
 					}
@@ -200,7 +193,20 @@
 							"api",
 							"api integration",
 							"migration",
-							"database migration"
+							"database migration",
+							"full-stack",
+							"delivery",
+							"bash",
+							"nextjs",
+							"react",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search",
+							"ci-cd"
 						],
 						"text": "One of the more common struggles I encountered as a full-stack developer working with TypeScript on a non-monorepo with separate frontend and backend apps, was the need to maintain two separate sets of the exact same data model; one on the frontend, one on the backend. Assembling DTO models was also a largely manual process, and if any of the model column types changed, the DTO types would have to be manually changed as well. This was a bottleneck in code throughput for a 3 person team that was under high pressure and needed to be able to make huge, sweeping changes quickly to meet deadlines and match product owner expectations. Perhaps more importantly, I found that these bottlenecks encouraged bad maintenance habits in myself and my coworkers that frequently led to unexpected data and type errors that were very unintuitive to debug, and showed up in demos viewed by product owners. My solution was to utilize the unique capabilities of both Prisma generators and Nestjs annotations to generate an array of class-validator powered classes and types based on the Prisma schema, that we could splice into DTOs (using Swagger-passed Mapped Types decorators such as @Omit, @Pick, or @Intersection), and then make one command that copy/pasted the types directly from the backend repo into the frontend repo. This made the Prisma schema itself the one source of truth for models, DTOs, and related data structures on both the frontend and backend, and classes updated automatically and seamlessly with every single migration. I also built a suite of helpers that made converting DTO data into Prisma clauses elementary, to make API functions very clean and intuitive to read and debug. The entire setup had automated swagger documentation, plus a layer that permitted inheritable customization when the automatically generated classes or documentation were insufficient for the needs of a particular column or model. This all but completely eliminated manual maintenance of the DTO models and related data structures on both the frontend and backend."
 					}
@@ -230,7 +236,20 @@
 							"ui",
 							"frontend",
 							"backend",
-							"api"
+							"api",
+							"delivery",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search",
+							"ci-cd"
 						],
 						"text": "Near the end of my time at LumberMarketplace, the owners transitioned the team to working primarily on ProPortals - they still wanted to fulfil the vision of LumberMarketplace, and so they kept me working on certain features for that project, but they had the rest of the team working on ProPartals with a few contracted developers. One of these contracted developers spent a few months redesigning the product feature, and it appeared they had used AI exclusively to do it - there's a good chance they weren't even fluent in any programming languages. Progress was untenably slow, and they hadn't gotten a working feature yet. So they brought me into the ProPortals codebase to clean up the situation, and did not renew the contract with the temp worker. What I found was mostly unusable code - nested loops with indexes named i, I in, ix, index and so on, and values named v, V, val, vl, value and so on. The code was unreadable to human eyes, and plainly, just didn't work. It also completely glossed over the overall vision of the owners, missing a few key features that were explicitly asked for by the owners. I redesigned the entire frontend and backend, using AI to speed up the process, but tailoring each line of code to a consistent and human readable pattern, and included the features that the owners had asked for, in a far shorter period of time than the original developer. This was my first real attempt at agentic engineering, and I was impressed at how much boilerplate code I didn't have to do by hand any more."
 					}
@@ -245,7 +264,23 @@
 						"tags": [
 							"bash",
 							"devops",
-							"postgres"
+							"postgres",
+							"full-stack",
+							"delivery",
+							"prisma",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search",
+							"ci-cd"
 						],
 						"text": "LumberMarketplace never had the resources for a dedicated DevOps engineer, and much of the server maintainence and debugging was a shared task. The team was also scattered across a few timezones in the US, so there wasn't much room for waiting for one of us to be available to take care of an issue. My contribution to this shared difficulty was writing some bash scripts that allowed us to do a full backup of the PostgreSQL database so that if critical live data was lost, or live data was needed to replicate an issue locally, we had safety nets that triggered automatically within the deployment script that made versioned backups available. I also wrote some basic bash scripts that gave us a unified feed of debug data when we had a bug on the live site, and an API that allowed authenticated admin users to perform maintainence operations on the live site from the CRM/admin portal (including triggering a cookie/session clear on all client devices, initiating a full Redis wipe, and performing an atomic reindex of the search indexes). These scripts were used by the team to perform maintainence operations on the live site, and were also used by the owners to perform maintainence operations on the live site from the CRM/admin portal."
 					}
@@ -261,7 +296,24 @@
 							"delivery",
 							"product collaboration",
 							"ownership",
-							"initiative"
+							"initiative",
+							"full-stack",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search",
+							"ci-cd"
 						],
 						"text": "About a month into my employment, the CTO was somewhat ungracefully booted from LumberMarketplace, and it was just me and the other two developers left who had any technical knowledge or skills. Each of us were mature, self-motivated, skilled, and had positive attitudes, though not without flaws and need for leadership. In absence of a formal CTO, I took initiative in meetings and technical discussions to keep the team on task, aligned with the owner's goals, and excited about the future of the company. I used whatever moments I could to build consensus and ensure that each of our strengths were brought to the fore, and guided the team away from the typical pitfalls of disunity, technical drift, bloat, and fragmented focus that usually occur without formal technical leadership. I also took the time to unify the codestyles, linting rules, and other development conventions across the team, to make the codebase more readable and maintainable, in a way that was maximally consistent and minimally disruptive to the team's workflow and habits. All of this was done under the invaluable guidance and investment of the COO Anthony Gallegos, who provided the necessary authority to support my efforts."
 					}
@@ -277,7 +329,24 @@
 							"delivery",
 							"hotfix",
 							"unblock",
-							"project direction change"
+							"project direction change",
+							"full-stack",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search",
+							"ci-cd"
 						],
 						"text": "A common pain among agile and fast paced startups is the relatively relentless issues that pop up from fast delivery. Whether it's bugs or simply less-than-ideal implementation of vision, it's critical to be as quick to locate the source of an issue and push a hotfix as you are to build a feature and put it on the live site. We had a breakneck \"test on live\" approach to development (encouraged by the owners) that gave good results fast, and also put me in the position to show my chops when it comes to debugging issues fast, and being hyper-responsive to urgent issues. I became the go-to person for live bugfixes, regardless of whether it was code I wrote or not. Near the end of my time at the company, there was a build error that completely prevented deployment to the live server, as well as local builds. All three of us were blocked, even on local, and this was on a branch with 3 weeks worth of feature development on it. The team decided to revert back to a version of the codebase from 3 weeks ago, and try rebuilding all of those features from there, but I had a strong intuition that whatever was going wrong was not because of the code itself, and I wasn't willing to throw away 3 weeks worth of progress. So I stopped working on my assigned features and put all of my efforts into debugging the build error, which mostly meant figuring out how to get decent debug logs from the build when debug was turned off. After two days of relentless (painful) work, I found the source of the issue - it turned out to be a webpack bug, completely unrelated to the code we had written, and one that was not guaranteed to be resolved by reverting the code. I was able to find a workaround for the issue (on github) that resolved the build error, unblocked the entire team, and enabled us to move forward with the development branch that contained the 3 weeks worth of work on it without trying to implement cherry picks on a rebased development branch."
 					}
@@ -300,7 +369,17 @@
 							"tailwind",
 							"full-stack",
 							"frontend",
-							"framework transition"
+							"framework transition",
+							"delivery",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"aws",
+							"opensearch",
+							"stripe",
+							"search",
+							"ci-cd"
 						]
 					}
 				]
@@ -316,7 +395,22 @@
 							"opensearch",
 							"search",
 							"elasticsearch",
-							"api-integrations"
+							"api-integrations",
+							"full-stack",
+							"delivery",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"tailwind",
+							"mui",
+							"stripe",
+							"ci-cd"
 						],
 						"text": "One of the more valuable ways I was able to contribute to LumberMarketplace was by redesigning their search index to match their needs. The way the owners needed search to work on Lumber Marketplace was essentially a product search that returned results scored and grouped by vendor. The prior development team had accomplished this through a standard product index grouped/scored through aggregations - technically a solution, but one that was not even slightly scalable. Every search had to iterate through the entire product index to get a usable scored result, and then filter and group the results, which was a bottleneck that made the search painfully slow. I was finally able to get the owners to allow me to redesign the search index itself as a vendor index with nested products, so that product matches were performed on a per-vendor basis rather than a per-product basis. This allowed accurate relevance scoring and pagination, and sped up search by a few orders of magnitude even in the absence of caching. The search system got fast enough that it was used throughout the app for a variety of purposes, from products, attributes, and pricing, to vendors and shipping options."
 					}
@@ -331,7 +425,24 @@
 						"tags": [
 							"stripe",
 							"api-integrations",
-							"ecommerce"
+							"ecommerce",
+							"full-stack",
+							"delivery",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"aws",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"search",
+							"ci-cd"
 						],
 						"text": "While a coworker of mine was temporarily displaced due to the hurricane that hit georgia in 2025, I had to take on a good share of her responsibilities including stripe integration and transactions. The feature was implemented already, but there were some bugs that needed urgent attention, and I took the opportunity to clean up and organize the files, and rename some of the variables and functions to make the flow and intent of the code clearer (mostly to make it easier for everyone to understand and debug), and then document everything so that I wouldn't be lost the next time I had to work on the feature. This gave me a basic understanding of how the stripe API works, the kinds of things it's picky about, and general strategies for error handling in checkout scenarios (i.e. telling the customer that everything worked via the ux, but forwarding errors to the CRM team to follow up on as needed)."
 					}
@@ -349,7 +460,22 @@
 							"devops",
 							"delivery",
 							"shipping",
-							"deployment"
+							"deployment",
+							"full-stack",
+							"postgres",
+							"prisma",
+							"bash",
+							"api integration",
+							"nextjs",
+							"nestjs",
+							"typescript",
+							"react",
+							"javascript",
+							"opensearch",
+							"tailwind",
+							"mui",
+							"stripe",
+							"search"
 						],
 						"text": "As part of daily feature deployment on the Lumber Marketplace stack, we had a github actions script set up with linting, build checks, and deployment to the live server. As the stack changed, I participated in maintaining the script and ensuring that it was working as expected, and troubleshooting/fixing any issues that arose. Mostly, this meant making the linter a bit more forgiving to increase our throughput, but there were occasional \"it works on my local machine\" issues that required some digging into the logs and refinement of the script to make deployment more robust."
 					}
@@ -365,23 +491,17 @@
 		"organization": "White Christmas · IMPAC",
 		"dates": "December 2023",
 		"location": "Cedar City",
-		"tags": [
-			"mentorship",
-			"theater"
-		],
 		"highlights": [
 			{
 				"id": "impac-white-christmas-h0",
 				"summary": "Paid mentor and cast member in a dual-performance production (mentors-only and mentees-only cast).",
-				"tags": [
-					"mentorship"
-				],
 				"details": [
 					{
 						"id": "impac-white-christmas-h0-d0",
 						"text": "Paid mentor and cast member in a dual-performance production (mentors-only and mentees-only cast). Event: https://events.humanitix.com/white-christmas-at-impac-student-cast",
 						"tags": [
-							"mentorship"
+							"mentorship",
+							"theater"
 						]
 					}
 				]
@@ -392,22 +512,24 @@
 				"details": [
 					{
 						"id": "impac-white-christmas-h1-d0",
-						"text": "LOREM_IPSUM:impac-white-christmas-h1-d0"
+						"text": "LOREM_IPSUM:impac-white-christmas-h1-d0",
+						"tags": [
+							"mentorship",
+							"theater"
+						]
 					}
 				]
 			},
 			{
 				"id": "impac-white-christmas-h2",
 				"summary": "Guided the acting technique, character development, and performance skills of my mentee; it was an…",
-				"tags": [
-					"mentorship"
-				],
 				"details": [
 					{
 						"id": "impac-white-christmas-h2-d0",
 						"text": "Guided the acting technique, character development, and performance skills of my mentee; it was an outstanding production and a successful educational experience.",
 						"tags": [
-							"mentorship"
+							"mentorship",
+							"theater"
 						]
 					}
 				]
@@ -422,16 +544,6 @@
 		"organization": "GO Green Enterprises",
 		"dates": "Nov 2018 - Nov 2023 · 5 yrs 1 mo",
 		"location": "Southwest Utah · On-site",
-		"tags": [
-			"full-stack",
-			"ecommerce",
-			"php",
-			"laravel",
-			"javascript",
-			"mentorship",
-			"delivery",
-			"seniority"
-		],
 		"highlights": [
 			{
 				"id": "gogreen-h0",
@@ -446,7 +558,11 @@
 							"javascript",
 							"jquery",
 							"html",
-							"css"
+							"css",
+							"full-stack",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery)."
 					}
@@ -463,7 +579,14 @@
 							"ios",
 							"swift",
 							"sqlite",
-							"ecommerce"
+							"ecommerce",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite)."
 					}
@@ -480,7 +603,14 @@
 							"search",
 							"elasticsearch",
 							"unbxd",
-							"ecommerce"
+							"ecommerce",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation."
 					}
@@ -497,7 +627,14 @@
 							"search",
 							"elasticsearch",
 							"unbxd",
-							"ecommerce"
+							"ecommerce",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast."
 					}
@@ -513,7 +650,15 @@
 							"api-integrations",
 							"search",
 							"elasticsearch",
-							"chartjs"
+							"chartjs",
+							"full-stack",
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js."
 					}
@@ -533,7 +678,14 @@
 							"devops",
 							"apache",
 							"ubuntu",
-							"git"
+							"git",
+							"full-stack",
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"delivery",
+							"seniority"
 						],
 						"text": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB). Mentored junior developers; helped establish pull-request culture."
 					}
@@ -550,7 +702,12 @@
 							"mongodb",
 							"php",
 							"laravel",
-							"mysql"
+							"mysql",
+							"full-stack",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to leroy-merlin-br/mongolid by wrapping the new ODM in a light zizaco-like layer so the Laravel app could upgrade PHP without rewriting every mongolid-style call (jenssegers/mongodb was not an option). Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about 9× the original zizaco performance, though it still didn’t really compete with MySQL for speed; MySQL was a messy Epicor Eclipse dump/CSV copy of a copy of the source of truth."
 					}
@@ -564,7 +721,13 @@
 						"id": "gogreen-h8-d0",
 						"tags": [
 							"php",
-							"laravel"
+							"laravel",
+							"full-stack",
+							"ecommerce",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "During our big optimization month, I fixed a bottleneck I discovered in the Laravel app() helper pattern that we used heavily throughout the codebase. The way the app() helper worked (at least in our highly customized codebase), it generates an instance of a class that you can then use to call both instance methods and static methods of that class. So the habit in the office was, if you needed a method, call the class with app() so you always had access and didn't have to worry about static vs non-static. The performance problem occurred on classes with heavy default constructors - we'd end up with hundreds of heavy operations in situations where static lookup would have completely eliminated the issues, but we also had a deep, complicated namespace system that made using the fully qualified names of classes prohibitive. So I fixed the lookup by adding a static singleton (with ->fresh() for a new instance using the clone language construct), and modified the constructors of the heavy classes so that they could optionally be constructed without the heavy operations. This way nobody had to worry about changing how they wrote code, or about updating existing code to use a new pattern. The net change was about 18% improvement in speed on heavy tasks in the backend, (measured/proven by benchmarks.)"
 					}
@@ -577,7 +740,15 @@
 					{
 						"id": "gogreen-h9-d0",
 						"tags": [
-							"redis"
+							"redis",
+							"full-stack",
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "At GoGreen, the tech stack used included Redis, but nobody had installed a cache ORM utilizing Redis, or any kind of caching strategy into the code itself. So during a drive as a department to get pageloads site-wide below 1 second, I built a cache ORM utilizing Redis with remember/set/get/delete functions, and implemented it throughout the codebase. It sped up specific pages with heavy database operations on non-live data by about 5-7x after the first visit. I also added an internal admin api and some cronjobs that called the api to refresh the cache when it was due to expire so that it was the server, and never the users, that experienced that \"first visit\" delay. (GoGreen had their own server hardware and the resources were readily available for that strategy to be acceptable/cheap at scale for that specific data to be cached.)"
 					}
@@ -591,7 +762,14 @@
 						"id": "gogreen-h10-d0",
 						"tags": [
 							"ecommerce",
-							"product-collaboration"
+							"product-collaboration",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "I was the lead developer for adamsandco.net pretty much from the start of my tenure at GoGreen. That didn't necessarily mean that site was a priority on a daily basis, but it did mean when it was a priority, I was the one assigned to it. I had a good relationship with the Adams & Co. team, and they occasionally requested features to help them better manage both their site and their customers. One such feature was a per-session click recorder and viewer that recorded and displayed the exact path a client in a particular session took. This helped them diagnose issues customers could not accurately describe or remember, even if the customer encountered the issue days before calling in, because they could go back and look at the session to see exactly what the customer did to trigger the issue."
 					}
@@ -605,7 +783,14 @@
 						"id": "gogreen-h11-d0",
 						"tags": [
 							"ecommerce",
-							"product-collaboration"
+							"product-collaboration",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "The first feature that the Adams & Co. team requested was a way for their product development team to change the layout and content of the homepage whenever a new season or promotion was available. So I redesigned the homepage to have the content and layout determined by entries in the database, and gave them an admin page that allowed them to modify the content and layout as needed. For them, it was a big deal because prior to having this tool, they would have to contact the programming department for literally every change to the homepage, and there was no guarantee the response would be fast. With this tool, they were able to make changes instantly as-needed. Relatively elementary from a coding standpoint, but high valdue for the Adams & Co. team."
 					}
@@ -619,7 +804,14 @@
 						"id": "gogreen-h12-d0",
 						"tags": [
 							"ecommerce",
-							"devops"
+							"devops",
+							"full-stack",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "Once we had caching and other similar systems in place, both on the backend with Redis, and on the frontend with heavier use of cookies, and though a mixure of both wherever sessions were used, we started to encounter exactly the kinds of issues caching causes: stale data causing bugs or unexpected/unintended results. Much of the backend issues were worked out quickly, but the frontend was a separate difficulty on it's own, because it's traditionally up to the user to clear cache/cookies/sessions to fix problems caused by stale data. I didn't really see this as an acceptable situation, so I built a script into the frontend that we could trigger on our end to clear the cache/cookies/sessions for specific users or for ALL users when they next visited any page on the site. Essentially it was just a matter of updating a value in the database that made it's way on to every page, which the script inspected and compared with the last known value, and if they differed, it would clear the cache/cookies/sessions for the user. The value was on a part of the frontend that was by necessity never cached and always generated on every page request, so it would always work. This also resolved a lot of headache for the CRM team, who no longer had to tell a user to clear their cache/cookies/sessions to fix problems caused by stale data - they now had a button to clear the cache/cookies/sessions for that customer, and that customer only, no matter their level of tech proficiency."
 					}
@@ -637,7 +829,15 @@
 							"react",
 							"flutter",
 							"dart",
-							"mobile"
+							"mobile",
+							"full-stack",
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship",
+							"delivery",
+							"seniority"
 						],
 						"text": "vAlso used Dart/Flutter, TypeScript, Node.js, and React during this period."
 					}
@@ -651,7 +851,13 @@
 						"id": "gogreen-h14-d0",
 						"tags": [
 							"delivery",
-							"seniority"
+							"seniority",
+							"full-stack",
+							"ecommerce",
+							"php",
+							"laravel",
+							"javascript",
+							"mentorship"
 						],
 						"text": "Maintained decades-old production systems that the company still depended on."
 					}
@@ -667,9 +873,6 @@
 		"organization": "Iron County Care and Share",
 		"dates": "2018",
 		"location": "Cedar City / Enoch",
-		"tags": [
-			"ops"
-		],
 		"highlights": [
 			{
 				"id": "care-and-share-h0",
@@ -677,7 +880,10 @@
 				"details": [
 					{
 						"id": "care-and-share-h0-d0",
-						"text": "LOREM_IPSUM:care-and-share-h0-d0"
+						"text": "LOREM_IPSUM:care-and-share-h0-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			}
@@ -690,10 +896,6 @@
 		"title": "Territory Sales Lead",
 		"organization": "Anderson Merchandisers",
 		"dates": "Jul-Nov 2018",
-		"tags": [
-			"leadership",
-			"sales"
-		],
 		"highlights": [
 			{
 				"id": "anderson-h0",
@@ -701,7 +903,11 @@
 				"details": [
 					{
 						"id": "anderson-h0-d0",
-						"text": "LOREM_IPSUM:anderson-h0-d0"
+						"text": "LOREM_IPSUM:anderson-h0-d0",
+						"tags": [
+							"leadership",
+							"sales"
+						]
 					}
 				]
 			}
@@ -715,23 +921,10 @@
 		"organization": "Southwest Applied Technology College (now Southwest Technical College)",
 		"dates": "2016-2018",
 		"location": "Cedar City, UT",
-		"tags": [
-			"cs-foundation",
-			"education"
-		],
 		"highlights": [
 			{
 				"id": "edu-swatc-h0",
 				"summary": "Certified proficiency in C++, Python, Java, and Swift.",
-				"tags": [
-					"mobile",
-					"ios",
-					"swift",
-					"cpp",
-					"python",
-					"java",
-					"cs-foundation"
-				],
 				"details": [
 					{
 						"id": "edu-swatc-h0-d0",
@@ -743,7 +936,8 @@
 							"cpp",
 							"python",
 							"java",
-							"cs-foundation"
+							"cs-foundation",
+							"education"
 						]
 					}
 				]
@@ -757,10 +951,6 @@
 		"title": "Introductory Web Development — Refcode (pilot student)",
 		"organization": "Refcode",
 		"dates": "August-November 2016",
-		"tags": [
-			"education",
-			"javascript"
-		],
 		"highlights": [
 			{
 				"id": "edu-refcode-h0",
@@ -768,24 +958,25 @@
 				"details": [
 					{
 						"id": "edu-refcode-h0-d0",
-						"text": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties)."
+						"text": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties).",
+						"tags": [
+							"education",
+							"javascript"
+						]
 					}
 				]
 			},
 			{
 				"id": "edu-refcode-h1",
 				"summary": "Core project: rock-paper-scissors web game (posted to GitHub November 2016).",
-				"tags": [
-					"javascript",
-					"git"
-				],
 				"details": [
 					{
 						"id": "edu-refcode-h1-d0",
 						"text": "Core project: rock-paper-scissors web game (posted to GitHub November 2016).",
 						"tags": [
 							"javascript",
-							"git"
+							"git",
+							"education"
 						]
 					}
 				]
@@ -793,12 +984,6 @@
 			{
 				"id": "edu-refcode-h2",
 				"summary": "Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.",
-				"tags": [
-					"html",
-					"css",
-					"javascript",
-					"git"
-				],
 				"details": [
 					{
 						"id": "edu-refcode-h2-d0",
@@ -807,7 +992,8 @@
 							"html",
 							"css",
 							"javascript",
-							"git"
+							"git",
+							"education"
 						]
 					}
 				]
@@ -815,17 +1001,15 @@
 			{
 				"id": "edu-refcode-h3",
 				"summary": "By early 2017 had progressed to formal C++ coursework and fluent technical discussion.",
-				"tags": [
-					"cpp",
-					"cs-foundation"
-				],
 				"details": [
 					{
 						"id": "edu-refcode-h3-d0",
 						"text": "By early 2017 had progressed to formal C++ coursework and fluent technical discussion.",
 						"tags": [
 							"cpp",
-							"cs-foundation"
+							"cs-foundation",
+							"education",
+							"javascript"
 						]
 					}
 				]
@@ -839,9 +1023,6 @@
 		"title": "Smart Secure Specialist",
 		"organization": "Vivint Smart Home",
 		"dates": "Oct-Dec 2017",
-		"tags": [
-			"support"
-		],
 		"highlights": [
 			{
 				"id": "vivint-h0",
@@ -849,7 +1030,10 @@
 				"details": [
 					{
 						"id": "vivint-h0-d0",
-						"text": "LOREM_IPSUM:vivint-h0-d0"
+						"text": "LOREM_IPSUM:vivint-h0-d0",
+						"tags": [
+							"support"
+						]
 					}
 				]
 			}
@@ -883,18 +1067,10 @@
 		"organization": "Infowest Inc.",
 		"dates": "Mar 2016 - Oct 2017 · 1 yr 7 mos",
 		"location": "Cedar City, UT",
-		"tags": [
-			"support",
-			"devops"
-		],
 		"highlights": [
 			{
 				"id": "infowest-h0",
 				"summary": "Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.",
-				"tags": [
-					"support",
-					"devops"
-				],
 				"details": [
 					{
 						"id": "infowest-h0-d0",
@@ -909,10 +1085,6 @@
 			{
 				"id": "infowest-h1",
 				"summary": "Built an internal troubleshooting flow app (WISP-T) that reached beta.",
-				"tags": [
-					"support",
-					"devops"
-				],
 				"details": [
 					{
 						"id": "infowest-h1-d0",
@@ -954,10 +1126,6 @@
 		"organization": "Southern Utah University (SUU)",
 		"dates": "2015-2016",
 		"location": "Cedar City, UT",
-		"tags": [
-			"education",
-			"theater"
-		],
 		"highlights": [
 			{
 				"id": "edu-suu-h0",
@@ -965,7 +1133,11 @@
 				"details": [
 					{
 						"id": "edu-suu-h0-d0",
-						"text": "LOREM_IPSUM:edu-suu-h0-d0"
+						"text": "LOREM_IPSUM:edu-suu-h0-d0",
+						"tags": [
+							"education",
+							"theater"
+						]
 					}
 				]
 			}
@@ -979,10 +1151,6 @@
 		"organization": "Utah Shakespeare Festival",
 		"dates": "Jun-Nov 2015",
 		"location": "Cedar City, UT",
-		"tags": [
-			"ops",
-			"leadership"
-		],
 		"highlights": [
 			{
 				"id": "shakespeare-h0",
@@ -990,7 +1158,11 @@
 				"details": [
 					{
 						"id": "shakespeare-h0-d0",
-						"text": "LOREM_IPSUM:shakespeare-h0-d0"
+						"text": "LOREM_IPSUM:shakespeare-h0-d0",
+						"tags": [
+							"ops",
+							"leadership"
+						]
 					}
 				]
 			}
@@ -1004,9 +1176,6 @@
 		"organization": "Centro's Woodfired Pizza",
 		"dates": "May-August 2015",
 		"location": "Cedar City, UT area",
-		"tags": [
-			"ops"
-		],
 		"highlights": [
 			{
 				"id": "centros-h0",
@@ -1014,7 +1183,10 @@
 				"details": [
 					{
 						"id": "centros-h0-d0",
-						"text": "LOREM_IPSUM:centros-h0-d0"
+						"text": "LOREM_IPSUM:centros-h0-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			},
@@ -1024,7 +1196,10 @@
 				"details": [
 					{
 						"id": "centros-h1-d0",
-						"text": "LOREM_IPSUM:centros-h1-d0"
+						"text": "LOREM_IPSUM:centros-h1-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			},
@@ -1034,7 +1209,10 @@
 				"details": [
 					{
 						"id": "centros-h2-d0",
-						"text": "LOREM_IPSUM:centros-h2-d0"
+						"text": "LOREM_IPSUM:centros-h2-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			},
@@ -1044,7 +1222,10 @@
 				"details": [
 					{
 						"id": "centros-h3-d0",
-						"text": "LOREM_IPSUM:centros-h3-d0"
+						"text": "LOREM_IPSUM:centros-h3-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			}
@@ -1058,9 +1239,6 @@
 		"organization": "Convergys",
 		"dates": "2014",
 		"location": "Cedar City / St. George, UT area",
-		"tags": [
-			"support"
-		],
 		"highlights": [
 			{
 				"id": "convergys-h0",
@@ -1068,7 +1246,10 @@
 				"details": [
 					{
 						"id": "convergys-h0-d0",
-						"text": "LOREM_IPSUM:convergys-h0-d0"
+						"text": "LOREM_IPSUM:convergys-h0-d0",
+						"tags": [
+							"support"
+						]
 					}
 				]
 			}
@@ -1081,9 +1262,6 @@
 		"title": "Sales Associate",
 		"organization": "Local Verifications",
 		"dates": "2014",
-		"tags": [
-			"sales"
-		],
 		"highlights": [
 			{
 				"id": "local-verifications-h0",
@@ -1091,7 +1269,10 @@
 				"details": [
 					{
 						"id": "local-verifications-h0-d0",
-						"text": "LOREM_IPSUM:local-verifications-h0-d0"
+						"text": "LOREM_IPSUM:local-verifications-h0-d0",
+						"tags": [
+							"sales"
+						]
 					}
 				]
 			}
@@ -1104,24 +1285,18 @@
 		"title": "Sales Representative",
 		"organization": "Gateway Management Group",
 		"dates": "Oct 2013-Jun 2014",
-		"tags": [
-			"sales",
-			"mentorship",
-			"leadership"
-		],
 		"highlights": [
 			{
 				"id": "gateway-h0",
 				"summary": "Ranked #1 nationally for installs; trained junior reps.",
-				"tags": [
-					"mentorship"
-				],
 				"details": [
 					{
 						"id": "gateway-h0-d0",
 						"text": "LOREM_IPSUM:gateway-h0-d0",
 						"tags": [
-							"mentorship"
+							"mentorship",
+							"sales",
+							"leadership"
 						]
 					}
 				]
@@ -1216,9 +1391,6 @@
 		"organization": "Simpson University",
 		"dates": "2010-2013",
 		"location": "Redding, CA",
-		"tags": [
-			"education"
-		],
 		"highlights": [
 			{
 				"id": "edu-simpson-h0",
@@ -1226,7 +1398,10 @@
 				"details": [
 					{
 						"id": "edu-simpson-h0-d0",
-						"text": "LOREM_IPSUM:edu-simpson-h0-d0"
+						"text": "LOREM_IPSUM:edu-simpson-h0-d0",
+						"tags": [
+							"education"
+						]
 					}
 				]
 			},
@@ -1236,7 +1411,10 @@
 				"details": [
 					{
 						"id": "edu-simpson-h1-d0",
-						"text": "LOREM_IPSUM:edu-simpson-h1-d0"
+						"text": "LOREM_IPSUM:edu-simpson-h1-d0",
+						"tags": [
+							"education"
+						]
 					}
 				]
 			}
@@ -1250,9 +1428,6 @@
 		"organization": "Gap Inc. / Old Navy",
 		"dates": "Oct 2012-Jan 2013",
 		"location": "Chico, CA",
-		"tags": [
-			"sales"
-		],
 		"highlights": [
 			{
 				"id": "old-navy-h0",
@@ -1260,7 +1435,10 @@
 				"details": [
 					{
 						"id": "old-navy-h0-d0",
-						"text": "LOREM_IPSUM:old-navy-h0-d0"
+						"text": "LOREM_IPSUM:old-navy-h0-d0",
+						"tags": [
+							"sales"
+						]
 					}
 				]
 			}
@@ -1273,9 +1451,6 @@
 		"title": "Dishwasher / Floor man",
 		"organization": "Chartwells",
 		"dates": "2012",
-		"tags": [
-			"ops"
-		],
 		"highlights": [
 			{
 				"id": "chartwells-h0",
@@ -1283,7 +1458,10 @@
 				"details": [
 					{
 						"id": "chartwells-h0-d0",
-						"text": "LOREM_IPSUM:chartwells-h0-d0"
+						"text": "LOREM_IPSUM:chartwells-h0-d0",
+						"tags": [
+							"ops"
+						]
 					}
 				]
 			}

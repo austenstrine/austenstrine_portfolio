@@ -100,6 +100,7 @@ export class ExperienceAdminService {
 		}
 
 		this.assertUniqueForSlugs(dto.forTargets.targets.map((t) => t.slug));
+		this.assertLeafOnlyTags(dto.roles);
 
 		const rolesPath = join(dir, ROLES_FILE);
 		const skillTagsPath = join(dir, SKILL_TAGS_FILE);
@@ -129,6 +130,39 @@ export class ExperienceAdminService {
 		return {
 			written: [rolesPath, skillTagsPath, homepagePath, forTargetsPath],
 		};
+	}
+
+	/** Tags belong only on leaves: a role with highlights, or a highlight with details, must not carry `tags`. */
+	assertLeafOnlyTags(
+		roles: Array<{
+			id: string;
+			tags?: string[];
+			highlights: Array<{
+				id: string;
+				tags?: string[];
+				details: Array<{ tags?: string[] }>;
+			}>;
+		}>,
+	): void {
+		const paths: string[] = [];
+		for(const role of roles) {
+			if(role.highlights.length > 0 && role.tags !== undefined) {
+				paths.push(`role:${role.id}`);
+			}
+			for(const highlight of role.highlights) {
+				if(
+					highlight.details.length > 0
+					&& highlight.tags !== undefined
+				) {
+					paths.push(`highlight:${highlight.id}`);
+				}
+			}
+		}
+		if(paths.length > 0) {
+			throw new BadRequestException(
+				`Tags belong only on leaves: ${paths.join(', ')}`,
+			);
+		}
 	}
 
 	private assertUniqueForSlugs(slugs: string[]): void {

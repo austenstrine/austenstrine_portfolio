@@ -12,7 +12,7 @@ import { professionalExperience } from '../../data/experience';
 import {
 	SKILL_CATEGORIES,
 	SKILL_TAG_DEFS,
-	type ExperienceHighlight,
+	normalizeRolesLeafTags,
 	type SkillTag,
 } from '../../data/experience-skills';
 import {
@@ -47,18 +47,18 @@ type RoleDraft = {
 	organization: string;
 	dates?: string;
 	location?: string;
-	tags?: SkillTag[];
+	tags?: string[];
 	highlights: HighlightDraft[];
 };
 
 type HighlightDraft = {
 	id: string;
 	summary: string;
-	tags?: SkillTag[];
+	tags?: string[];
 	details: Array<{
 		id: string;
 		text: string;
-		tags?: SkillTag[];
+		tags?: string[];
 	}>;
 };
 
@@ -68,7 +68,7 @@ type ForTargetDraft = ForTargetConfig & { key: string };
 type Selection =
 	| { kind: 'role'; roleId: string }
 	| { kind: 'highlight'; roleId: string; highlightId: string }
-	| { kind: 'tags'; roleId: string; highlightId?: string }
+	| { kind: 'tags'; roleId: string; highlightId?: string; detailId?: string }
 	| { kind: 'thin'; roleId: string; highlightId: string }
 	| { kind: 'rich'; roleId: string; highlightId: string }
 	| { kind: 'homepage' }
@@ -107,7 +107,9 @@ function parseIdList(raw: string): string[] {
 }
 
 function cloneRoles(): RoleDraft[] {
-	return JSON.parse(JSON.stringify(professionalExperience)) as RoleDraft[];
+	return normalizeRolesLeafTags(
+		JSON.parse(JSON.stringify(professionalExperience)) as RoleDraft[],
+	) as RoleDraft[];
 }
 
 function cloneSkillTags() {
@@ -168,7 +170,7 @@ function findHighlight(
 	roles: RoleDraft[],
 	roleId: string,
 	highlightId: string,
-): ExperienceHighlight | null {
+): HighlightDraft | null {
 	const role = findRole(roles, roleId);
 	if(!role) {
 		return null;
@@ -592,7 +594,7 @@ export function ExperienceAdminHud() {
 		setSaveState(null);
 		try {
 			const result = await saveExperienceJson({
-				roles,
+				roles: normalizeRolesLeafTags(roles) as RoleDraft[],
 				skillTags,
 				homepage: {
 					headline: homepage.headline,
@@ -830,9 +832,14 @@ export function ExperienceAdminHud() {
 		const highlight = selection.highlightId
 			? findHighlight(roles, selection.roleId, selection.highlightId)
 			: null;
-		const current = selection.highlightId
-			? (highlight?.tags ?? [])
-			: (role?.tags ?? []);
+		const detail = highlight && selection.detailId
+			? highlight.details.find((row) => row.id === selection.detailId)
+			: highlight?.details[0];
+		const current = detail
+			? (detail.tags ?? [])
+			: highlight
+				? (highlight.tags ?? [])
+				: (role?.tags ?? []);
 		const joined = current.join(', ');
 		editor = (
 			<label style={labelStyle}>
@@ -844,16 +851,31 @@ export function ExperienceAdminHud() {
 						const next = e.target.value
 							.split(',')
 							.map((part) => part.trim())
-							.filter(Boolean) as SkillTag[];
-						if(selection.highlightId) {
+							.filter(Boolean);
+						const tags = next.length > 0 ? next : undefined;
+						if(selection.highlightId && highlight) {
+							if(highlight.details.length === 0) {
+								updateHighlight(
+									selection.roleId,
+									selection.highlightId,
+									{ tags },
+								);
+								return;
+							}
+							const detailId = selection.detailId
+								?? highlight.details[0]?.id;
 							updateHighlight(selection.roleId, selection.highlightId, {
-								tags: next.length > 0 ? next : undefined,
+								tags: undefined,
+								details: highlight.details.map((row) => (
+									row.id === detailId
+										? { ...row, tags }
+										: row
+								)),
 							});
+							return;
 						}
-						else {
-							updateRole(selection.roleId, {
-								tags: next.length > 0 ? next : undefined,
-							});
+						if(role && role.highlights.length === 0) {
+							updateRole(selection.roleId, { tags });
 						}
 					}}
 				/>
@@ -1326,11 +1348,20 @@ export function ExperienceAdminHud() {
 														<li key={kind}>
 															<button
 																type="button"
-																onClick={() => setSelection({
-																	kind,
-																	roleId: role.id,
-																	highlightId: highlight.id,
-																})}
+																onClick={() => setSelection(
+																	kind === 'tags'
+																		? {
+																			kind: 'tags',
+																			roleId: role.id,
+																			highlightId: highlight.id,
+																			detailId: highlight.details[0]?.id,
+																		}
+																		: {
+																			kind,
+																			roleId: role.id,
+																			highlightId: highlight.id,
+																		},
+																)}
 																style={treeBtnStyle(
 																	selection?.kind === kind
 																	&& 'highlightId' in selection
@@ -1345,22 +1376,26 @@ export function ExperienceAdminHud() {
 											</details>
 										</li>
 									))}
-									<li>
-										<button
-											type="button"
-											onClick={() => setSelection({
-												kind: 'tags',
-												roleId: role.id,
-											})}
-											style={treeBtnStyle(
-												selection?.kind === 'tags'
-												&& selection.roleId === role.id
-												&& !selection.highlightId,
-											)}
-										>
-											tags
-										</button>
-									</li>
+									{role.highlights.length === 0
+										? (
+											<li>
+												<button
+													type="button"
+													onClick={() => setSelection({
+														kind: 'tags',
+														roleId: role.id,
+													})}
+													style={treeBtnStyle(
+														selection?.kind === 'tags'
+														&& selection.roleId === role.id
+														&& !selection.highlightId,
+													)}
+												>
+													tags
+												</button>
+											</li>
+										)
+										: null}
 								</ul>
 							</details>
 						</li>

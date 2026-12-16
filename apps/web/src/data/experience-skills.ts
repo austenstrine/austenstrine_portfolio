@@ -1,19 +1,20 @@
 /**
  * Opinionated skill tags for experience trees.
- * Reverse inheritance: detail → highlight → role (bubble up for match).
+ * Tags live only on leaves. Branches (a role with highlights, a highlight
+ * with details) must not carry `tags`. Match still bubbles leaf tags up.
  * Siblings do not inherit sideways.
  *
  * Agents: tag SSOT is `experience/skill-tags.json` (+ roles in
  * `experience/roles.json`). Prefer editing JSON (or the admin HUD Save)
  * over hardcoding skill lists in `cv-content.ts` or section JSX.
  *
- * Thin vs rich (same highlight node — both always exist):
- * - Collapsed UI → `summary` (thin / condensed).
- * - Expanded UI → `details[].text` (rich / CV-length).
+ * Thin vs rich (same highlight node — both presentations always exist):
+ * - Collapsed UI → `summary` (thin / condensed); details are hidden.
+ * - Expanded UI → `details[].text` replaces the summary.
  * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
  * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
  * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
- *   Do not “replace thin with rich” by deleting the short summary — they run in parallel.
+ *   Do not delete the short summary — collapsed UI still needs it.
  */
 
 import skillTagsJson from './experience/skill-tags.json';
@@ -122,7 +123,8 @@ export function skillGroupsFromPresentTags(
 export type ExperienceDetail = {
 	id: string;
 	text: string;
-	tags?: readonly SkillTag[];
+	/** Leaf tags. Free-form ids; registry `SkillTag` is a subset. */
+	tags?: readonly string[];
 };
 
 export type ExperienceHighlight = {
@@ -134,8 +136,126 @@ export type ExperienceHighlight = {
 	 * May include `LOREM_IPSUM:<id>` until filled; print prefers non-lorem text.
 	 */
 	details: readonly ExperienceDetail[];
-	tags?: readonly SkillTag[];
+	/** Allowed only when `details` is empty (this highlight is a leaf). */
+	tags?: readonly string[];
 };
+
+export type ExperienceRoleTree = {
+	id?: string;
+	tags?: readonly string[];
+	highlights: readonly ExperienceHighlight[];
+};
+
+function uniqueTags(tags: readonly string[]): string[] {
+	const seen = new Set<string>();
+	const out: string[] = [];
+	for(const tag of tags) {
+		if(seen.has(tag)) {
+			continue;
+		}
+		seen.add(tag);
+		out.push(tag);
+	}
+	return out;
+}
+
+function mergeTags(
+	existing: readonly string[] | undefined,
+	extra: readonly string[],
+): string[] | undefined {
+	const merged = uniqueTags([...(existing ?? []), ...extra]);
+	return merged.length > 0 ? merged : undefined;
+}
+
+/**
+ * Push branch tags onto descendant leaves and drop them from branches.
+ * Leaf roles (no highlights) and leaf highlights (no details) keep their tags.
+ */
+export function normalizeRolesLeafTags<T extends ExperienceRoleTree>(
+	roles: readonly T[],
+): T[] {
+	return roles.map((role) => {
+		const highlights: ExperienceHighlight[] = role.highlights.map((highlight) => {
+			const details = highlight.details.map((detail) => ({ ...detail }));
+			if(details.length === 0) {
+				return {
+					...highlight,
+					details,
+				};
+			}
+			const inherited = highlight.tags ?? [];
+			const nextDetails = details.map((detail) => {
+				const tags = mergeTags(detail.tags, inherited);
+				if(tags) {
+					return { ...detail, tags };
+				}
+				const { tags: _drop, ...rest } = detail;
+				return rest;
+			});
+			const { tags: _highlightTags, ...highlightRest } = highlight;
+			return {
+				...highlightRest,
+				details: nextDetails,
+			};
+		});
+
+		if(highlights.length === 0) {
+			return {
+				...role,
+				highlights,
+			};
+		}
+
+		const inherited = role.tags ?? [];
+		const nextHighlights: ExperienceHighlight[] = highlights.map((highlight) => {
+			if(highlight.details.length === 0) {
+				const tags = mergeTags(highlight.tags, inherited);
+				if(tags) {
+					return { ...highlight, tags };
+				}
+				const { tags: _drop, ...rest } = highlight;
+				return rest;
+			}
+			return {
+				...highlight,
+				details: highlight.details.map((detail) => {
+					const tags = mergeTags(detail.tags, inherited);
+					if(tags) {
+						return { ...detail, tags };
+					}
+					return detail;
+				}),
+			};
+		});
+		const { tags: _roleTags, ...roleRest } = role;
+		return {
+			...roleRest,
+			highlights: nextHighlights,
+		};
+	}) as T[];
+}
+
+/** Paths where a branch still carries `tags`. */
+export function branchTagPaths(
+	roles: readonly ExperienceRoleTree[],
+): string[] {
+	const paths: string[] = [];
+	for(const role of roles) {
+		const roleId = role.id ?? '?';
+		if(role.highlights.length > 0 && role.tags !== undefined) {
+			paths.push(`role:${roleId}`);
+		}
+		for(const highlight of role.highlights) {
+			if(
+				highlight.details.length > 0
+				&& highlight.tags !== undefined
+			) {
+				paths.push(`highlight:${highlight.id}`);
+			}
+		}
+	}
+	return paths;
+}
 
 export function isLoremIpsum(text: string): boolean {
 	return text.startsWith('LOREM_IPSUM:');
@@ -172,11 +292,14 @@ export function filterPreExpandWithoutLorem(
 	});
 }
 
-/** Tags declared on this highlight plus tags on its detail leaves. */
+/** Leaf tags for this highlight. Branch `tags` are ignored. */
 export function highlightEffectiveTags(
 	highlight: ExperienceHighlight,
-): readonly SkillTag[] {
-	const set = new Set<SkillTag>(highlight.tags ?? []);
+): readonly string[] {
+	if(highlight.details.length === 0) {
+		return uniqueTags(highlight.tags ?? []);
+	}
+	const set = new Set<string>();
 	for(const detail of highlight.details) {
 		for(const tag of detail.tags ?? []) {
 			set.add(tag);
@@ -185,12 +308,15 @@ export function highlightEffectiveTags(
 	return [...set];
 }
 
-/** Role tags plus every descendant highlight/detail tag (reverse inheritance). */
+/** Leaf tags under this role. Branch `tags` are ignored when highlights exist. */
 export function roleEffectiveTags(role: {
-	tags?: readonly SkillTag[];
+	tags?: readonly string[];
 	highlights: readonly ExperienceHighlight[];
-}): readonly SkillTag[] {
-	const set = new Set<SkillTag>(role.tags ?? []);
+}): readonly string[] {
+	if(role.highlights.length === 0) {
+		return uniqueTags(role.tags ?? []);
+	}
+	const set = new Set<string>();
 	for(const highlight of role.highlights) {
 		for(const tag of highlightEffectiveTags(highlight)) {
 			set.add(tag);
@@ -200,8 +326,8 @@ export function roleEffectiveTags(role: {
 }
 
 export function tagsMatchSkillSet(
-	tags: readonly SkillTag[],
-	skillSet: readonly SkillTag[],
+	tags: readonly string[],
+	skillSet: readonly string[],
 ): boolean {
 	if(skillSet.length === 0) {
 		return false;
@@ -219,10 +345,10 @@ export function highlightMatchesSkillSet(
 
 export function roleMatchesSkillSet(
 	role: {
-		tags?: readonly SkillTag[];
+		tags?: readonly string[];
 		highlights: readonly ExperienceHighlight[];
 	},
-	skillSet: readonly SkillTag[],
+	skillSet: readonly string[],
 ): boolean {
 	return tagsMatchSkillSet(roleEffectiveTags(role), skillSet);
 }
@@ -240,25 +366,28 @@ export function matchingHighlightIds(
 }
 
 /**
- * Thin summary + rich detail in parallel.
- * `summary` stays condensed (collapsed); `detailText` is the expanded/print body.
+ * Thin summary + rich detail on one highlight.
+ * Tags go on the detail leaf. `summary` stays condensed (collapsed);
+ * `detailText` is the expanded/print body.
  */
 export function richHighlight(
 	id: string,
 	summary: string,
 	detailText: string,
-	tags?: readonly SkillTag[],
-	detailTags?: readonly SkillTag[],
+	tags?: readonly string[],
+	detailTags?: readonly string[],
 ): ExperienceHighlight {
+	const leafTags = detailTags ?? tags;
 	return {
 		id,
 		summary,
-		tags,
 		details: [
 			{
 				id: `${id}-d0`,
 				text: detailText,
-				tags: detailTags ?? tags,
+				...(leafTags && leafTags.length > 0
+					? { tags: uniqueTags(leafTags) }
+					: {}),
 			},
 		],
 	};
@@ -267,21 +396,23 @@ export function richHighlight(
 /**
  * Thin known fact only: collapsed summary is truth; expanded body is LOREM until
  * upgraded via `richHighlight` (same id) with CV-length detail.
+ * Tags go on the detail leaf.
  */
 export function thinHighlight(
 	id: string,
 	summary: string,
-	tags?: readonly SkillTag[],
+	tags?: readonly string[],
 ): ExperienceHighlight {
 	return {
 		id,
 		summary,
-		tags,
 		details: [
 			{
 				id: `${id}-d0`,
 				text: `LOREM_IPSUM:${id}-d0`,
-				tags,
+				...(tags && tags.length > 0
+					? { tags: uniqueTags(tags) }
+					: {}),
 			},
 		],
 	};

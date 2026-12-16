@@ -16,6 +16,7 @@
 
 import { cvPrimaryExperienceRoles } from './experience';
 import {
+	SKILL_TAGS,
 	roleEffectiveTags,
 	skillGroupsFromPresentTags,
 	type SkillGroup,
@@ -29,12 +30,16 @@ export const CV_SUMMARY_PARAGRAPHS = [
 
 export type CvSkillGroup = SkillGroup;
 
-/** Union of reverse-inherited tags on software professional roles. */
+const REGISTERED_SKILL_TAGS = new Set<string>(SKILL_TAGS);
+
+/** Union of leaf tags on software professional roles, registry ids only. */
 export function skillTagsFromSoftwareExperience(): SkillTag[] {
 	const set = new Set<SkillTag>();
 	for(const role of cvPrimaryExperienceRoles) {
 		for(const tag of roleEffectiveTags(role)) {
-			set.add(tag);
+			if(REGISTERED_SKILL_TAGS.has(tag)) {
+				set.add(tag as SkillTag);
+			}
 		}
 	}
 	return [...set];
