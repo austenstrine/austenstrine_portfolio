@@ -5,7 +5,8 @@
 		"Data & search",
 		"Mobile",
 		"Infrastructure",
-		"How I work"
+		"How I work",
+		"Operations"
 	],
 	"tags": [
 		{
@@ -272,363 +273,453 @@
 		},
 		{
 			"id": "factory production",
-			"label": "Factory production"
+			"label": "Factory production",
+			"category": "Operations"
 		},
 		{
 			"id": "quality assurance",
-			"label": "Quality assurance"
+			"label": "Quality assurance",
+			"category": "How I work"
 		},
 		{
 			"id": "woodworking",
-			"label": "Woodworking"
+			"label": "Woodworking",
+			"category": "Operations"
 		},
 		{
 			"id": "cnc operation",
-			"label": "CNC operation"
+			"label": "CNC operation",
+			"category": "Operations"
 		},
 		{
 			"id": "banding operation",
-			"label": "Banding operation"
+			"label": "Banding operation",
+			"category": "Operations"
 		},
 		{
 			"id": "factory assembly",
-			"label": "Factory assembly"
+			"label": "Factory assembly",
+			"category": "Operations"
 		},
 		{
 			"id": "palletizing",
-			"label": "Palletizing"
+			"label": "Palletizing",
+			"category": "Operations"
 		},
 		{
 			"id": "detail cleaning",
-			"label": "Detail cleaning"
+			"label": "Detail cleaning",
+			"category": "Operations"
 		},
 		{
 			"id": "pneumatic clamps",
-			"label": "Pneumatic clamps"
+			"label": "Pneumatic clamps",
+			"category": "Operations"
 		},
 		{
 			"id": "color matching",
-			"label": "Color matching"
+			"label": "Color matching",
+			"category": "Operations"
 		},
 		{
 			"id": "detail orientation",
-			"label": "Detail orientation"
+			"label": "Detail orientation",
+			"category": "How I work"
 		},
 		{
 			"id": "problem solving",
-			"label": "Problem solving"
+			"label": "Problem solving",
+			"category": "How I work"
 		},
 		{
 			"id": "innovation",
-			"label": "Innovation"
+			"label": "Innovation",
+			"category": "How I work"
 		},
 		{
 			"id": "customer service",
-			"label": "Customer service"
+			"label": "Customer service",
+			"category": "How I work"
 		},
 		{
 			"id": "cash handling",
-			"label": "Cash handling"
+			"label": "Cash handling",
+			"category": "Operations"
 		},
 		{
 			"id": "expediting",
-			"label": "Expediting"
+			"label": "Expediting",
+			"category": "Operations"
 		},
 		{
 			"id": "front counter",
-			"label": "Front counter"
+			"label": "Front counter",
+			"category": "Operations"
 		},
 		{
 			"id": "front window",
-			"label": "Front window"
+			"label": "Front window",
+			"category": "Operations"
 		},
 		{
 			"id": "fryers",
-			"label": "Fryers"
+			"label": "Fryers",
+			"category": "Operations"
 		},
 		{
 			"id": "production",
-			"label": "Production"
+			"label": "Production",
+			"category": "Operations"
 		},
 		{
 			"id": "quality control",
-			"label": "Quality control"
+			"label": "Quality control",
+			"category": "How I work"
 		},
 		{
 			"id": "safety",
-			"label": "Safety"
+			"label": "Safety",
+			"category": "Operations"
 		},
 		{
 			"id": "hygeine",
-			"label": "Hygeine"
+			"label": "Hygeine",
+			"category": "Operations"
 		},
 		{
 			"id": "flexibility",
-			"label": "Flexibility"
+			"label": "Flexibility",
+			"category": "How I work"
 		},
 		{
 			"id": "speed",
-			"label": "Speed"
+			"label": "Speed",
+			"category": "How I work"
 		},
 		{
 			"id": "communication",
-			"label": "Communication"
+			"label": "Communication",
+			"category": "How I work"
 		},
 		{
 			"id": "positive attitude",
-			"label": "Positive attitude"
+			"label": "Positive attitude",
+			"category": "How I work"
 		},
 		{
 			"id": "agility",
-			"label": "Agility"
+			"label": "Agility",
+			"category": "How I work"
 		},
 		{
 			"id": "gold-standard customer service",
-			"label": "Gold-standard customer service"
+			"label": "Gold-standard customer service",
+			"category": "How I work"
 		},
 		{
 			"id": "management",
-			"label": "Management"
+			"label": "Management",
+			"category": "How I work"
 		},
 		{
 			"id": "bank runs",
-			"label": "Bank runs"
+			"label": "Bank runs",
+			"category": "Operations"
 		},
 		{
 			"id": "audits",
-			"label": "Audits"
+			"label": "Audits",
+			"category": "How I work"
 		},
 		{
 			"id": "inventory management",
-			"label": "Inventory management"
+			"label": "Inventory management",
+			"category": "Data & search"
 		},
 		{
 			"id": "financial management",
-			"label": "Financial management"
+			"label": "Financial management",
+			"category": "Operations"
 		},
 		{
 			"id": "task assignment",
-			"label": "Task assignment"
+			"label": "Task assignment",
+			"category": "How I work"
 		},
 		{
 			"id": "goal achievement",
-			"label": "Goal achievement"
+			"label": "Goal achievement",
+			"category": "How I work"
 		},
 		{
 			"id": "store closing",
-			"label": "Store closing"
+			"label": "Store closing",
+			"category": "Operations"
 		},
 		{
 			"id": "trustworthiness",
-			"label": "Trustworthiness"
+			"label": "Trustworthiness",
+			"category": "How I work"
 		},
 		{
 			"id": "dependability",
-			"label": "Dependability"
+			"label": "Dependability",
+			"category": "How I work"
 		},
 		{
 			"id": "regex",
-			"label": "Regex"
+			"label": "Regex",
+			"category": "Data & search"
 		},
 		{
 			"id": "api",
-			"label": "API"
+			"label": "API",
+			"category": "Backend"
 		},
 		{
 			"id": "api integration",
-			"label": "API integration"
+			"label": "API integration",
+			"category": "Backend"
 		},
 		{
 			"id": "data processing",
-			"label": "Data processing"
+			"label": "Data processing",
+			"category": "Data & search"
 		},
 		{
 			"id": "automated data processing",
-			"label": "Automated data processing"
+			"label": "Automated data processing",
+			"category": "Data & search"
 		},
 		{
 			"id": "data cleaning",
-			"label": "Data cleaning"
+			"label": "Data cleaning",
+			"category": "Data & search"
 		},
 		{
 			"id": "raw data cleaning",
-			"label": "Raw data cleaning"
+			"label": "Raw data cleaning",
+			"category": "Data & search"
 		},
 		{
 			"id": "inventory",
-			"label": "Inventory"
+			"label": "Inventory",
+			"category": "Data & search"
 		},
 		{
 			"id": "keyword",
-			"label": "Keyword"
+			"label": "Keyword",
+			"category": "Data & search"
 		},
 		{
 			"id": "keyword harvesting",
-			"label": "Keyword harvesting"
+			"label": "Keyword harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "search keyword harvesting",
-			"label": "Search keyword harvesting"
+			"label": "Search keyword harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "search keyword extraction",
-			"label": "Search keyword extraction"
+			"label": "Search keyword extraction",
+			"category": "Data & search"
 		},
 		{
 			"id": "search filter",
-			"label": "Search filter"
+			"label": "Search filter",
+			"category": "Data & search"
 		},
 		{
 			"id": "filter harvesting",
-			"label": "Filter harvesting"
+			"label": "Filter harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "search filter harvesting",
-			"label": "Search filter harvesting"
+			"label": "Search filter harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "dynamic filter harvesting",
-			"label": "Dynamic filter harvesting"
+			"label": "Dynamic filter harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "dynamic search filter harvesting",
-			"label": "Dynamic search filter harvesting"
+			"label": "Dynamic search filter harvesting",
+			"category": "Data & search"
 		},
 		{
 			"id": "prisma generator",
-			"label": "Prisma generator"
+			"label": "Prisma generator",
+			"category": "Backend"
 		},
 		{
 			"id": "prisma generator suite",
-			"label": "Prisma generator suite"
+			"label": "Prisma generator suite",
+			"category": "Backend"
 		},
 		{
 			"id": "mapped types",
-			"label": "Mapped types"
+			"label": "Mapped types",
+			"category": "Backend"
 		},
 		{
 			"id": "decorators",
-			"label": "Decorators"
+			"label": "Decorators",
+			"category": "Backend"
 		},
 		{
 			"id": "class generation",
-			"label": "Class generation"
+			"label": "Class generation",
+			"category": "Backend"
 		},
 		{
 			"id": "dto",
-			"label": "DTO"
+			"label": "DTO",
+			"category": "Backend"
 		},
 		{
 			"id": "entity",
-			"label": "Entity"
+			"label": "Entity",
+			"category": "Backend"
 		},
 		{
 			"id": "validator",
-			"label": "Validator"
+			"label": "Validator",
+			"category": "Backend"
 		},
 		{
 			"id": "class-validator",
-			"label": "Class-validator"
+			"label": "Class-validator",
+			"category": "Backend"
 		},
 		{
 			"id": "helper",
-			"label": "Helper"
+			"label": "Helper",
+			"category": "Backend"
 		},
 		{
 			"id": "sql",
-			"label": "SQL"
+			"label": "SQL",
+			"category": "Data & search"
 		},
 		{
 			"id": "database",
-			"label": "Database"
+			"label": "Database",
+			"category": "Data & search"
 		},
 		{
 			"id": "migration",
-			"label": "Migration"
+			"label": "Migration",
+			"category": "Data & search"
 		},
 		{
 			"id": "database migration",
-			"label": "Database migration"
+			"label": "Database migration",
+			"category": "Data & search"
 		},
 		{
 			"id": "product",
-			"label": "Product"
+			"label": "Product",
+			"category": "How I work"
 		},
 		{
 			"id": "product management",
-			"label": "Product management"
+			"label": "Product management",
+			"category": "How I work"
 		},
 		{
 			"id": "admin pages",
-			"label": "Admin pages"
+			"label": "Admin pages",
+			"category": "Frontend"
 		},
 		{
 			"id": "uom",
-			"label": "UOM"
+			"label": "UOM",
+			"category": "Data & search"
 		},
 		{
 			"id": "unit of measure",
-			"label": "Unit of measure"
+			"label": "Unit of measure",
+			"category": "Data & search"
 		},
 		{
 			"id": "feature ownership",
-			"label": "Feature ownership"
+			"label": "Feature ownership",
+			"category": "How I work"
 		},
 		{
 			"id": "feature design",
-			"label": "Feature design"
+			"label": "Feature design",
+			"category": "How I work"
 		},
 		{
 			"id": "ux",
-			"label": "UX"
+			"label": "UX",
+			"category": "Frontend"
 		},
 		{
 			"id": "ui",
-			"label": "UI"
+			"label": "UI",
+			"category": "Frontend"
 		},
 		{
 			"id": "frontend",
-			"label": "Frontend"
+			"label": "Frontend",
+			"category": "Frontend"
 		},
 		{
 			"id": "backend",
-			"label": "Backend"
+			"label": "Backend",
+			"category": "Backend"
 		},
 		{
 			"id": "product collaboration",
-			"label": "Product collaboration"
+			"label": "Product collaboration",
+			"category": "How I work"
 		},
 		{
 			"id": "ownership",
-			"label": "Ownership"
+			"label": "Ownership",
+			"category": "How I work"
 		},
 		{
 			"id": "initiative",
-			"label": "Initiative"
+			"label": "Initiative",
+			"category": "How I work"
 		},
 		{
 			"id": "hotfix",
-			"label": "Hotfix"
+			"label": "Hotfix",
+			"category": "How I work"
 		},
 		{
 			"id": "unblock",
-			"label": "Unblock"
+			"label": "Unblock",
+			"category": "How I work"
 		},
 		{
 			"id": "project direction change",
-			"label": "Project direction change"
+			"label": "Project direction change",
+			"category": "How I work"
 		},
 		{
 			"id": "framework transition",
-			"label": "Framework transition"
+			"label": "Framework transition",
+			"category": "Frontend"
 		},
 		{
 			"id": "shipping",
-			"label": "Shipping"
+			"label": "Shipping",
+			"category": "Infrastructure"
 		},
 		{
 			"id": "deployment",
-			"label": "Deployment"
+			"label": "Deployment",
+			"category": "Infrastructure"
 		}
 	]
 }

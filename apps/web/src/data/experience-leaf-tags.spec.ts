@@ -1,5 +1,6 @@
 import rolesJson from './experience/roles.json';
 import skillTagsJson from './experience/skill-tags.json';
+import { CV_SKILL_GROUPS } from './cv-content';
 import { professionalExperience } from './experience';
 import {
 	branchTagPaths,
@@ -46,6 +47,62 @@ describe('experience leaf tags', () => {
 		const missing = rolesTagIds(rolesJson as ExperienceRoleTree[])
 			.filter((id) => !registered.has(id));
 		expect(missing).toEqual([]);
+	});
+
+	it('shows software leaf tags in grouped skills and CV lists', () => {
+		const grouped = CV_SKILL_GROUPS.map((group) => group.list).join(', ');
+		const softwareTags = new Set<string>();
+		for(const role of professionalExperience) {
+			if(role.kind !== 'software' || role.category !== 'professional') {
+				continue;
+			}
+			for(const tag of roleEffectiveTags(role)) {
+				softwareTags.add(tag);
+			}
+		}
+		const defs = new Map(skillTagsJson.tags.map((tag) => [tag.id, tag]));
+		const missingFromGroups: string[] = [];
+		for(const id of softwareTags) {
+			const def = defs.get(id);
+			if(!def?.category) {
+				continue;
+			}
+			// Grouping omits umbrella Mobile/Search when sibling stack tags list.
+			if(id === 'mobile' || id === 'search') {
+				continue;
+			}
+			if(!grouped.includes(def.label)) {
+				missingFromGroups.push(id);
+			}
+		}
+		expect(missingFromGroups).toEqual([]);
+		expect(grouped).toContain('API');
+		expect(grouped).toContain('SQL');
+		expect(grouped).toContain('Regex');
+	});
+
+	it('gives every newly registered roles tag a category', () => {
+		const originalUncategorized = new Set([
+			'support',
+			'full-stack',
+			'ecommerce',
+			'seniority',
+			'cs-foundation',
+			'python',
+			'java',
+			'cpp',
+			'ops',
+			'sales',
+			'theater',
+			'education',
+			'leadership',
+		]);
+		const roleIds = new Set(rolesTagIds(rolesJson as ExperienceRoleTree[]));
+		const uncategorizedNew = skillTagsJson.tags
+			.filter((tag) => roleIds.has(tag.id) && !tag.category)
+			.map((tag) => tag.id)
+			.filter((id) => !originalUncategorized.has(id));
+		expect(uncategorizedNew).toEqual([]);
 	});
 
 	it('collects match tags from detail leaves, not highlight or role branches', () => {

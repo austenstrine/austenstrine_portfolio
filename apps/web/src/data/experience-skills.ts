@@ -26,6 +26,7 @@ export const SKILL_CATEGORIES = skillTagsJson.categories as unknown as readonly 
 	'Mobile',
 	'Infrastructure',
 	'How I work',
+	'Operations',
 ];
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
