@@ -40,8 +40,9 @@ export type SkillTagDef = {
 /**
  * Skill-tag SSOT (JSON): id (match / reverse-inherit), user-facing label,
  * optional homepage/CV category. Tags without `category` stay match vocabulary
- * only. Homepage `#skills` + CV skill grid derive groups from tags present on
- * software professional experience (union), grouped by `category`.
+ * only. Grouped `#skills` and `/cv` still omit uncategorized tags. Homepage `/`
+ * shows every categorized tag on any experience leaf. `/for/[slug]` shows that
+ * target's `skillSet`. `/cv` still unions software professional leaves only.
  */
 export const SKILL_TAG_DEFS: readonly SkillTagDef[] = skillTagsJson.tags.map(
 	(tag) => {

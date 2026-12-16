@@ -19,9 +19,11 @@ import {
  *   children). `normalizeRolesLeafTags` pushes any leftover branch tags down.
  * - Source notes / long-form memory: `linkedin-recommendations/additional-details.txt`
  *   (fold into highlights JSON; do not leave truth only in that file).
- * - Skill groups for `/cv` + homepage `#skills` derive from tags here +
- *   `SKILL_TAG_DEFS` in `experience-skills.ts`. `cv-content.ts` keeps summary
- *   paragraphs only as chrome; job/education narratives live in the JSON tree.
+ * - Skill groups for `/cv` derive from software professional tags here +
+ *   `SKILL_TAG_DEFS` in `experience-skills.ts`. Homepage `#skills` on `/` uses
+ *   every experience leaf tag; `/for/[slug]` uses that target's `skillSet`.
+ *   `cv-content.ts` keeps summary paragraphs only as chrome; job/education
+ *   narratives live in the JSON tree.
  */
 
 export type ExperienceKind = 'software' | 'non-software';

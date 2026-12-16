@@ -45,7 +45,7 @@ export function skillTagsFromSoftwareExperience(): SkillTag[] {
 	return [...set];
 }
 
-/** Skills/CV groups — SSOT = experience tags + `SKILL_TAG_DEFS` categories. */
+/** `/cv` skill groups — software professional leaf tags + category. */
 export const CV_SKILL_GROUPS: CvSkillGroup[] = skillGroupsFromPresentTags(
 	skillTagsFromSoftwareExperience(),
 );

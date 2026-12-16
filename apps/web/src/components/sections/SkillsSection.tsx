@@ -1,8 +1,14 @@
-import { CV_SKILL_GROUPS } from '../../data/cv-content';
+import { skillGroupsForHomepage } from '../../data/for-targets';
+import type { SkillTag } from '../../data/experience-skills';
 import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
-/** Homepage `#skills`: groups derived from experience tags (same as `/cv`). */
-export function SkillsSection() {
+/** Homepage `#skills`: all experience tags on `/`; `/for` uses that target's skillSet. */
+export function SkillsSection({
+	skillSet,
+}: {
+	skillSet: readonly SkillTag[];
+}) {
+	const groups = skillGroupsForHomepage(skillSet);
 	return (
 		<section
 			className="
@@ -35,7 +41,7 @@ export function SkillsSection() {
 					md:grid-cols-2
 				"
 			>
-				{CV_SKILL_GROUPS.map((skill) => (
+				{groups.map((skill) => (
 					<article
 						className={`
 							rounded-2xl

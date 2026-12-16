@@ -1,9 +1,13 @@
 import homepageJson from './experience/homepage.json';
 import forTargetsJson from './experience/for-targets.json';
 import {
+	SKILL_TAGS,
 	filterPreExpandWithoutLorem,
 	matchingHighlightIds,
+	roleEffectiveTags,
+	skillGroupsFromPresentTags,
 	type ExperienceHighlight,
+	type SkillGroup,
 	type SkillTag,
 } from './experience-skills';
 import { professionalExperience } from './experience';
@@ -23,7 +27,7 @@ export type ForTargetConfig = {
 	/** Hero / framing title. Truthful framing, not a fake employer title claim. */
 	headline: string;
 	blurb: string;
-	/** Skills used for reverse-inheritance match → pre-expand. */
+	/** Skills used for reverse-inheritance match → pre-expand, and for `/for` `#skills`. */
 	skillSet: readonly SkillTag[];
 	/** Optional explicit pre-expand; default = all matching highlight ids. */
 	preExpandHighlightIds?: readonly string[];
@@ -63,6 +67,34 @@ export const DEFAULT_HOMEPAGE_TAILOR: HomepageTailorConfig = {
 export const FOR_TARGETS: Record<string, ForTargetConfig> = Object.fromEntries(
 	forTargetsFile.targets.map((target) => [target.slug, target]),
 );
+
+const REGISTERED_SKILL_TAGS = new Set<string>(SKILL_TAGS);
+
+/** Union of leaf tags on every experience role, registry ids only. */
+export function skillTagsFromAllExperience(): SkillTag[] {
+	const set = new Set<SkillTag>();
+	for(const role of professionalExperience) {
+		for(const tag of roleEffectiveTags(role)) {
+			if(REGISTERED_SKILL_TAGS.has(tag)) {
+				set.add(tag as SkillTag);
+			}
+		}
+	}
+	return [...set];
+}
+
+/**
+ * Homepage `#skills` set. Empty `skillSet` means every experience leaf tag.
+ * A `/for` target with a non-empty `skillSet` shows that selection only.
+ */
+export function skillGroupsForHomepage(
+	skillSet: readonly SkillTag[],
+): SkillGroup[] {
+	const present = skillSet.length === 0
+		? skillTagsFromAllExperience()
+		: skillSet.filter((tag) => REGISTERED_SKILL_TAGS.has(tag));
+	return skillGroupsFromPresentTags(present);
+}
 
 export function preExpandIdsForSkillSet(
 	skillSet: readonly SkillTag[],

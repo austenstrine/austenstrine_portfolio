@@ -5,6 +5,7 @@ import { FeaturedBuildSection } from './FeaturedBuildSection';
 import { HeroSection } from './HeroSection';
 import { SiteFooter } from './SiteFooter';
 import { SkillsSection } from './SkillsSection';
+import { resolveHomepageTailor } from '../../data/for-targets';
 import {
 	HomepageTailorProvider,
 	type HomepageTailorConfig,
@@ -18,6 +19,7 @@ export function HomepageShell({
 }: {
 	tailor?: Partial<HomepageTailorConfig> | null;
 } = {}) {
+	const resolved = resolveHomepageTailor(tailor);
 	return (
 		<HomepageTailorProvider tailor={tailor}>
 			<main className="main-grid min-h-screen">
@@ -40,7 +42,7 @@ export function HomepageShell({
 					<HeroSection />
 					<ExperienceSection />
 					<AboutSection />
-					<SkillsSection />
+					<SkillsSection skillSet={resolved.skillSet} />
 					<FeaturedBuildSection />
 					<ContactSection />
 					<SiteFooter />

@@ -3,6 +3,11 @@ import skillTagsJson from './experience/skill-tags.json';
 import { CV_SKILL_GROUPS } from './cv-content';
 import { professionalExperience } from './experience';
 import {
+	DEFAULT_HOMEPAGE_TAILOR,
+	getForTarget,
+	skillGroupsForHomepage,
+} from './for-targets';
+import {
 	branchTagPaths,
 	highlightEffectiveTags,
 	normalizeRolesLeafTags,
@@ -49,7 +54,7 @@ describe('experience leaf tags', () => {
 		expect(missing).toEqual([]);
 	});
 
-	it('shows software leaf tags in grouped skills and CV lists', () => {
+	it('shows software leaf tags in CV skill groups', () => {
 		const grouped = CV_SKILL_GROUPS.map((group) => group.list).join(', ');
 		const softwareTags = new Set<string>();
 		for(const role of professionalExperience) {
@@ -79,6 +84,34 @@ describe('experience leaf tags', () => {
 		expect(grouped).toContain('API');
 		expect(grouped).toContain('SQL');
 		expect(grouped).toContain('Regex');
+		expect(grouped).not.toContain('Woodworking');
+	});
+
+	it('shows every experience leaf skill on the untailored homepage', () => {
+		const grouped = skillGroupsForHomepage(DEFAULT_HOMEPAGE_TAILOR.skillSet)
+			.map((group) => group.list)
+			.join(', ');
+		expect(grouped).toContain('Woodworking');
+		expect(grouped).toContain('Customer service');
+		expect(grouped).toContain('SQL');
+		expect(grouped).toContain('Next.js');
+	});
+
+	it('shows only the for-target skillSet on a tailored homepage', () => {
+		const redo = getForTarget('REDO-Senior-Staff-Software-Engineer');
+		expect(redo).not.toBeNull();
+		const grouped = skillGroupsForHomepage(redo!.skillSet)
+			.map((group) => `${group.label}: ${group.list}`)
+			.join('\n');
+		expect(grouped).toContain('TypeScript');
+		expect(grouped).toContain('React');
+		expect(grouped).toContain('REST APIs');
+		expect(grouped).toContain('Node.js');
+		expect(grouped).toContain('Junior mentorship');
+		expect(grouped).not.toContain('Woodworking');
+		expect(grouped).not.toContain('SQL');
+		expect(grouped).not.toContain('Next.js');
+		expect(grouped).not.toContain('Customer service');
 	});
 
 	it('gives every newly registered roles tag a category', () => {
