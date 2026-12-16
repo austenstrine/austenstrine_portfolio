@@ -263,23 +263,41 @@ function ExperienceHighlightRow({
 					gap-3
 				"
 			>
-				{open
-					? (
-						<div
-							className="
+				<button
+					aria-controls={panelId}
+					aria-expanded={open}
+					className={(
+						open
+							?
+								`
 								min-w-0
 								flex-1
 								border-l-2
 								border-asgreen/25
 								pl-3
+								text-left
 								text-sm
 								leading-relaxed
 								text-asgreen
 								whitespace-pre-wrap
-							"
-							id={panelId}
-						>
-							{isLoremIpsum(detailText)
+							`
+							:
+								`
+								min-w-0
+								flex-1
+								text-left
+								text-sm
+								leading-relaxed
+								text-asgreen-dark
+							`
+					)}
+					id={panelId}
+					onClick={() => setOpen((prev) => !prev)}
+					type="button"
+				>
+					{open
+						? (
+							isLoremIpsum(detailText)
 								? (
 									<span
 										className="
@@ -291,23 +309,10 @@ function ExperienceHighlightRow({
 										{detailText}
 									</span>
 								)
-								: detailText}
-						</div>
-					)
-					: (
-						<p
-							className="
-								min-w-0
-								flex-1
-								text-sm
-								leading-relaxed
-								text-asgreen-dark
-							"
-							id={panelId}
-						>
-							{highlight.summary}
-						</p>
-					)}
+								: detailText
+						)
+						: highlight.summary}
+				</button>
 				<button
 					aria-controls={panelId}
 					aria-expanded={open}
