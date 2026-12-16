@@ -5,7 +5,7 @@
 		"category": "professional",
 		"title": "Door Builder",
 		"organization": "Timberline Cabinets (via Express Employment Professionals)",
-		"dates": "Jul 2026 – Sep 2026 · 3 mos",
+		"dates": "Jul 2026 - Sep 2026 · 3 mos",
 		"location": "Cedar City, UT",
 		"highlights": [
 			{
@@ -53,7 +53,7 @@
 		"category": "professional",
 		"title": "Team Member",
 		"organization": "Burger King (New Era Management, LLC)",
-		"dates": "Aug 2025 – May 2026 · 10 mos",
+		"dates": "Aug 2025 - May 2026 · 10 mos",
 		"location": "Cedar City, UT",
 		"highlights": [
 			{
@@ -115,7 +115,7 @@
 		"category": "professional",
 		"title": "Full-stack Developer",
 		"organization": "Lumber Marketplace",
-		"dates": "Jan 2024 – Jun 2025 · 1 yr 6 mos",
+		"dates": "Jan 2024 - Jun 2025 · 1 yr 6 mos",
 		"location": "Remote · Columbia, TN",
 		"tags": [
 			"full-stack",
@@ -232,77 +232,60 @@
 							"backend",
 							"api"
 						],
-						"text": "Rebuilt the core Product feature end-to-end on frontend and backend. Expanded feature to allow for complex UOM and inventory needs."
+						"text": "Near the end of my time at LumberMarketplace, the owners transitioned the team to working primarily on ProPortals - they still wanted to fulfil the vision of LumberMarketplace, and so they kept me working on certain features for that project, but they had the rest of the team working on ProPartals with a few contracted developers. One of these contracted developers spent a few months redesigning the product feature, and it appeared they had used AI exclusively to do it - there's a good chance they weren't even fluent in any programming languages. Progress was untenably slow, and they hadn't gotten a working feature yet. So they brought me into the ProPortals codebase to clean up the situation, and did not renew the contract with the temp worker. What I found was mostly unusable code - nested loops with indexes named i, I in, ix, index and so on, and values named v, V, val, vl, value and so on. The code was unreadable to human eyes, and plainly, just didn't work. It also completely glossed over the overall vision of the owners, missing a few key features that were explicitly asked for by the owners. I redesigned the entire frontend and backend, using AI to speed up the process, but tailoring each line of code to a consistent and human readable pattern, and included the features that the owners had asked for, in a far shorter period of time than the original developer. This was my first real attempt at agentic engineering, and I was impressed at how much boilerplate code I didn't have to do by hand any more."
 					}
 				]
 			},
 			{
 				"id": "lumber-h3",
 				"summary": "Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.",
-				"tags": [
-					"bash",
-					"devops",
-					"postgres"
-				],
 				"details": [
 					{
 						"id": "lumber-h3-d0",
-						"text": "Wrote Bash scripts and a companion API for PostgreSQL backups, live-data debugging, and admin operations.",
 						"tags": [
 							"bash",
 							"devops",
 							"postgres"
-						]
+						],
+						"text": "LumberMarketplace never had the resources for a dedicated DevOps engineer, and much of the server maintainence and debugging was a shared task. The team was also scattered across a few timezones in the US, so there wasn't much room for waiting for one of us to be available to take care of an issue. My contribution to this shared difficulty was writing some bash scripts that allowed us to do a full backup of the PostgreSQL database so that if critical live data was lost, or live data was needed to replicate an issue locally, we had safety nets that triggered automatically within the deployment script that made versioned backups available. I also wrote some basic bash scripts that gave us a unified feed of debug data when we had a bug on the live site, and an API that allowed authenticated admin users to perform maintainence operations on the live site from the CRM/admin portal (including triggering a cookie/session clear on all client devices, initiating a full Redis wipe, and performing an atomic reindex of the search indexes). These scripts were used by the team to perform maintainence operations on the live site, and were also used by the owners to perform maintainence operations on the live site from the CRM/admin portal."
 					}
 				]
 			},
 			{
 				"id": "lumber-h4",
 				"summary": "Worked without a CTO, reporting to the owners.",
-				"tags": [
-					"delivery",
-					"product-collaboration"
-				],
 				"details": [
 					{
 						"id": "lumber-h4-d0",
-						"text": "Worked without a CTO, reporting to the owners. I showed ownership and initiative that compensated for the team’s lack of technical direction.",
 						"tags": [
 							"delivery",
-							"product-collaboration"
-						]
+							"product collaboration",
+							"ownership",
+							"initiative"
+						],
+						"text": "About a month into my employment, the CTO was somewhat ungracefully booted from LumberMarketplace, and it was just me and the other two developers left who had any technical knowledge or skills. Each of us were mature, self-motivated, skilled, and had positive attitudes, though not without flaws and need for leadership. In absence of a formal CTO, I took initiative in meetings and technical discussions to keep the team on task, aligned with the owner's goals, and excited about the future of the company. I used whatever moments I could to build consensus and ensure that each of our strengths were brought to the fore, and guided the team away from the typical pitfalls of disunity, technical drift, bloat, and fragmented focus that usually occur without formal technical leadership. I also took the time to unify the codestyles, linting rules, and other development conventions across the team, to make the codebase more readable and maintainable, in a way that was maximally consistent and minimally disruptive to the team's workflow and habits. All of this was done under the invaluable guidance and investment of the COO Anthony Gallegos, who provided the necessary authority to support my efforts."
 					}
 				]
 			},
 			{
 				"id": "lumber-h5",
-				"summary": "Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.",
-				"tags": [
-					"delivery"
-				],
+				"summary": "Pushed hotfixes for critical site-breaking issues and unblocked teammates in the midst of difficult project-direction changes.",
 				"details": [
 					{
 						"id": "lumber-h5-d0",
-						"text": "Delivered hotfixes for site-breaking issues and unblocked teammates after earlier project-direction changes.",
 						"tags": [
-							"delivery"
-						]
+							"delivery",
+							"hotfix",
+							"unblock",
+							"project direction change"
+						],
+						"text": "A common pain among agile and fast paced startups is the relatively relentless issues that pop up from fast delivery. Whether it's bugs or simply less-than-ideal implementation of vision, it's critical to be as quick to locate the source of an issue and push a hotfix as you are to build a feature and put it on the live site. We had a breakneck \"test on live\" approach to development (encouraged by the owners) that gave good results fast, and also put me in the position to show my chops when it comes to debugging issues fast, and being hyper-responsive to urgent issues. I became the go-to person for live bugfixes, regardless of whether it was code I wrote or not. Near the end of my time at the company, there was a build error that completely prevented deployment to the live server, as well as local builds. All three of us were blocked, even on local, and this was on a branch with 3 weeks worth of feature development on it. The team decided to revert back to a version of the codebase from 3 weeks ago, and try rebuilding all of those features from there, but I had a strong intuition that whatever was going wrong was not because of the code itself, and I wasn't willing to throw away 3 weeks worth of progress. So I stopped working on my assigned features and put all of my efforts into debugging the build error, which mostly meant figuring out how to get decent debug logs from the build when debug was turned off. After two days of relentless (painful) work, I found the source of the issue - it turned out to be a webpack bug, completely unrelated to the code we had written, and one that was not guaranteed to be resolved by reverting the code. I was able to find a workaround for the issue (on github) that resolved the build error, unblocked the entire team, and enabled us to move forward with the development branch that contained the 3 weeks worth of work on it without trying to implement cherry picks on a rebased development branch."
 					}
 				]
 			},
 			{
 				"id": "lumber-h6",
 				"summary": "Owned the Next/Nest stack transition from JS/MUI frontend to TypeScript/Tailwind + custom components.",
-				"tags": [
-					"nextjs",
-					"nestjs",
-					"typescript",
-					"javascript",
-					"react",
-					"mui",
-					"tailwind",
-					"full-stack"
-				],
 				"details": [
 					{
 						"id": "lumber-h6-d0",
@@ -315,74 +298,60 @@
 							"react",
 							"mui",
 							"tailwind",
-							"full-stack"
+							"full-stack",
+							"frontend",
+							"framework transition"
 						]
 					}
 				]
 			},
 			{
 				"id": "lumber-h7",
-				"summary": "Owned search on AWS OpenSearch, applying Elasticsearch experience from GO Green / plumbersstock.com.",
-				"tags": [
-					"aws",
-					"opensearch",
-					"search",
-					"elasticsearch",
-					"api-integrations"
-				],
+				"summary": "End-to-end responsibility for re-implementation and maintainence/optimization of indexes in AWS OpenSearch, including products, vendors, attributes, and pricing.",
 				"details": [
 					{
 						"id": "lumber-h7-d0",
-						"text": "AWS was part of the Lumber Marketplace platform; OpenSearch was the search stack. I was the search person there because I already had Elasticsearch experience from plumbersstock.com at GO Green Enterprises.",
 						"tags": [
 							"aws",
 							"opensearch",
 							"search",
 							"elasticsearch",
 							"api-integrations"
-						]
+						],
+						"text": "One of the more valuable ways I was able to contribute to LumberMarketplace was by redesigning their search index to match their needs. The way the owners needed search to work on Lumber Marketplace was essentially a product search that returned results scored and grouped by vendor. The prior development team had accomplished this through a standard product index grouped/scored through aggregations - technically a solution, but one that was not even slightly scalable. Every search had to iterate through the entire product index to get a usable scored result, and then filter and group the results, which was a bottleneck that made the search painfully slow. I was finally able to get the owners to allow me to redesign the search index itself as a vendor index with nested products, so that product matches were performed on a per-vendor basis rather than a per-product basis. This allowed accurate relevance scoring and pagination, and sped up search by a few orders of magnitude even in the absence of caching. The search system got fast enough that it was used throughout the app for a variety of purposes, from products, attributes, and pricing, to vendors and shipping options."
 					}
 				]
 			},
 			{
 				"id": "lumber-h8",
-				"summary": "Used Stripe on marketplace payment / checkout flows.",
-				"tags": [
-					"stripe",
-					"api-integrations",
-					"ecommerce"
-				],
+				"summary": "Maintained and optimized Stripe integration and transactions for payment / checkout flows.",
 				"details": [
 					{
 						"id": "lumber-h8-d0",
-						"text": "Used Stripe on marketplace payment and checkout flows at Lumber Marketplace.",
 						"tags": [
 							"stripe",
 							"api-integrations",
 							"ecommerce"
-						]
+						],
+						"text": "While a coworker of mine was temporarily displaced due to the hurricane that hit georgia in 2025, I had to take on a good share of her responsibilities including stripe integration and transactions. The feature was implemented already, but there were some bugs that needed urgent attention, and I took the opportunity to clean up and organize the files, and rename some of the variables and functions to make the flow and intent of the code clearer (mostly to make it easier for everyone to understand and debug), and then document everything so that I wouldn't be lost the next time I had to work on the feature. This gave me a basic understanding of how the stripe API works, the kinds of things it's picky about, and general strategies for error handling in checkout scenarios (i.e. telling the customer that everything worked via the ux, but forwarding errors to the CRM team to follow up on as needed)."
 					}
 				]
 			},
 			{
 				"id": "lumber-h9",
-				"summary": "Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping.",
-				"tags": [
-					"aws",
-					"ci-cd",
-					"devops",
-					"delivery"
-				],
+				"summary": "Maintained AWS-hosted services with CI/CD as part of daily feature deployment.",
 				"details": [
 					{
 						"id": "lumber-h9-d0",
-						"text": "Delivered against AWS-hosted services with CI/CD as part of day-to-day shipping on the Lumber Marketplace stack.",
 						"tags": [
 							"aws",
 							"ci-cd",
 							"devops",
-							"delivery"
-						]
+							"delivery",
+							"shipping",
+							"deployment"
+						],
+						"text": "As part of daily feature deployment on the Lumber Marketplace stack, we had a github actions script set up with linting, build checks, and deployment to the live server. As the stack changed, I participated in maintaining the script and ensuring that it was working as expected, and troubleshooting/fixing any issues that arose. Mostly, this meant making the linter a bit more forgiving to increase our throughput, but there were occasional \"it works on my local machine\" issues that required some digging into the logs and refinement of the script to make deployment more robust."
 					}
 				]
 			}
@@ -451,7 +420,7 @@
 		"category": "professional",
 		"title": "Senior Application Developer",
 		"organization": "GO Green Enterprises",
-		"dates": "Nov 2018 – Nov 2023 · 5 yrs 1 mo",
+		"dates": "Nov 2018 - Nov 2023 · 5 yrs 1 mo",
 		"location": "Southwest Utah · On-site",
 		"tags": [
 			"full-stack",
@@ -466,20 +435,10 @@
 		"highlights": [
 			{
 				"id": "gogreen-h0",
-				"summary": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).",
-				"tags": [
-					"ecommerce",
-					"php",
-					"laravel",
-					"javascript",
-					"jquery",
-					"html",
-					"css"
-				],
+				"summary": "Senior developer for web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel/Blade, JavaScript, CSS, SCSS, jQuery, HTML).",
 				"details": [
 					{
 						"id": "gogreen-h0-d0",
-						"text": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery).",
 						"tags": [
 							"ecommerce",
 							"php",
@@ -488,121 +447,84 @@
 							"jquery",
 							"html",
 							"css"
-						]
+						],
+						"text": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery)."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h1",
 				"summary": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).",
-				"tags": [
-					"mobile",
-					"ios",
-					"swift",
-					"sqlite",
-					"ecommerce"
-				],
 				"details": [
 					{
 						"id": "gogreen-h1-d0",
-						"text": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite).",
 						"tags": [
 							"mobile",
 							"ios",
 							"swift",
 							"sqlite",
 							"ecommerce"
-						]
+						],
+						"text": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite)."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h2",
 				"summary": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized…",
-				"tags": [
-					"api-integrations",
-					"search",
-					"elasticsearch",
-					"unbxd",
-					"ecommerce"
-				],
 				"details": [
 					{
 						"id": "gogreen-h2-d0",
-						"text": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation.",
 						"tags": [
 							"api-integrations",
 							"search",
 							"elasticsearch",
 							"unbxd",
 							"ecommerce"
-						]
+						],
+						"text": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h3",
 				"summary": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch…",
-				"tags": [
-					"api-integrations",
-					"search",
-					"elasticsearch",
-					"unbxd",
-					"ecommerce"
-				],
 				"details": [
 					{
 						"id": "gogreen-h3-d0",
-						"text": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast.",
 						"tags": [
 							"api-integrations",
 							"search",
 							"elasticsearch",
 							"unbxd",
 							"ecommerce"
-						]
+						],
+						"text": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h4",
 				"summary": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.",
-				"tags": [
-					"api-integrations",
-					"search",
-					"elasticsearch",
-					"chartjs"
-				],
 				"details": [
 					{
 						"id": "gogreen-h4-d0",
-						"text": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js.",
 						"tags": [
 							"api-integrations",
 							"search",
 							"elasticsearch",
 							"chartjs"
-						]
+						],
+						"text": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h5",
 				"summary": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB).",
-				"tags": [
-					"mentorship",
-					"mongodb",
-					"mysql",
-					"bash",
-					"devops",
-					"apache",
-					"ubuntu",
-					"git"
-				],
 				"details": [
 					{
 						"id": "gogreen-h5-d0",
-						"text": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB). Mentored junior developers; helped establish pull-request culture.",
 						"tags": [
 							"mentorship",
 							"mongodb",
@@ -612,151 +534,103 @@
 							"apache",
 							"ubuntu",
 							"git"
-						]
+						],
+						"text": "Junior server admin (Apache/Ubuntu, Bash) and junior database admin (MySQL, MongoDB). Mentored junior developers; helped establish pull-request culture."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h6",
-				"summary": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to…",
-				"tags": [
-					"ecommerce",
-					"mongodb",
-					"php",
-					"laravel"
-				],
+				"summary": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to leroy-merlin-br/mongolid ODM",
 				"details": [
 					{
 						"id": "gogreen-h6-d0",
-						"text": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to leroy-merlin-br/mongolid by wrapping the new ODM in a light zizaco-like layer so the Laravel app could upgrade PHP without rewriting every mongolid-style call (jenssegers/mongodb was not an option).",
 						"tags": [
 							"ecommerce",
 							"mongodb",
 							"php",
-							"laravel"
-						]
-					}
-				]
-			},
-			{
-				"id": "gogreen-h7",
-				"summary": "Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about…",
-				"tags": [
-					"mysql"
-				],
-				"details": [
-					{
-						"id": "gogreen-h7-d0",
-						"text": "Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about 9× the original zizaco performance, though it still didn’t really compete with MySQL for speed; MySQL was a messy Epicor Eclipse dump/CSV copy of a copy of the source of truth.",
-						"tags": [
+							"laravel",
 							"mysql"
-						]
+						],
+						"text": "Migrated plumbersstock.com MongoDB product data from abandoned zizaco/mongolid (ext-mongo only) to leroy-merlin-br/mongolid by wrapping the new ODM in a light zizaco-like layer so the Laravel app could upgrade PHP without rewriting every mongolid-style call (jenssegers/mongodb was not an option). Optimized that ODM wrapper’s document access (including optional select-style retrieval) to about 9× the original zizaco performance, though it still didn’t really compete with MySQL for speed; MySQL was a messy Epicor Eclipse dump/CSV copy of a copy of the source of truth."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h8",
-				"summary": "Fixed a widespread Laravel app() helper pattern that constructed a heavy default instance on every…",
-				"tags": [
-					"php",
-					"laravel"
-				],
+				"summary": "Optimized internal use of Laravel's app() helper pattern throughout the codebase; about 18% faster than prior speeds.",
 				"details": [
 					{
 						"id": "gogreen-h8-d0",
-						"text": "Fixed a widespread Laravel app() helper pattern that constructed a heavy default instance on every class lookup by adding a static singleton (with ->fresh() for a new instance; later cheap clones); measured about 20% aggregate backend speedup and built a benchmark/logging suite to prove it.",
 						"tags": [
 							"php",
 							"laravel"
-						]
+						],
+						"text": "During our big optimization month, I fixed a bottleneck I discovered in the Laravel app() helper pattern that we used heavily throughout the codebase. The way the app() helper worked (at least in our highly customized codebase), it generates an instance of a class that you can then use to call both instance methods and static methods of that class. So the habit in the office was, if you needed a method, call the class with app() so you always had access and didn't have to worry about static vs non-static. The performance problem occurred on classes with heavy default constructors - we'd end up with hundreds of heavy operations in situations where static lookup would have completely eliminated the issues, but we also had a deep, complicated namespace system that made using the fully qualified names of classes prohibitive. So I fixed the lookup by adding a static singleton (with ->fresh() for a new instance using the clone language construct), and modified the constructors of the heavy classes so that they could optionally be constructed without the heavy operations. This way nobody had to worry about changing how they wrote code, or about updating existing code to use a new pattern. The net change was about 18% improvement in speed on heavy tasks in the backend, (measured/proven by benchmarks.)"
 					}
 				]
 			},
 			{
 				"id": "gogreen-h9",
-				"summary": "Built a Redis cache ORM (remember/set/get/delete) that sped up certain pages by about 5×–7×.",
-				"tags": [
-					"redis"
-				],
+				"summary": "Built a Redis cache ORM (remember/set/get/delete) that sped up certain pages by about 5-7x.",
 				"details": [
 					{
 						"id": "gogreen-h9-d0",
-						"text": "Built a Redis cache ORM (remember/set/get/delete) that sped up certain pages by about 5×–7×.",
 						"tags": [
 							"redis"
-						]
+						],
+						"text": "At GoGreen, the tech stack used included Redis, but nobody had installed a cache ORM utilizing Redis, or any kind of caching strategy into the code itself. So during a drive as a department to get pageloads site-wide below 1 second, I built a cache ORM utilizing Redis with remember/set/get/delete functions, and implemented it throughout the codebase. It sped up specific pages with heavy database operations on non-live data by about 5-7x after the first visit. I also added an internal admin api and some cronjobs that called the api to refresh the cache when it was due to expire so that it was the server, and never the users, that experienced that \"first visit\" delay. (GoGreen had their own server hardware and the resources were readily available for that strategy to be acceptable/cheap at scale for that specific data to be cached.)"
 					}
 				]
 			},
 			{
 				"id": "gogreen-h10",
-				"summary": "On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths…",
-				"tags": [
-					"ecommerce",
-					"product-collaboration"
-				],
+				"summary": "On adamsandco.net: built a session click recorder/viewer so CRM could inspect the exact path customers were taking when encountering issues on the site.",
 				"details": [
 					{
 						"id": "gogreen-h10-d0",
-						"text": "On adamsandco.net: built a session click-path viewer so CRM could inspect customer paths and diagnose issues customers could not describe—including reports days after the fact.",
 						"tags": [
 							"ecommerce",
 							"product-collaboration"
-						]
+						],
+						"text": "I was the lead developer for adamsandco.net pretty much from the start of my tenure at GoGreen. That didn't necessarily mean that site was a priority on a daily basis, but it did mean when it was a priority, I was the one assigned to it. I had a good relationship with the Adams & Co. team, and they occasionally requested features to help them better manage both their site and their customers. One such feature was a per-session click recorder and viewer that recorded and displayed the exact path a client in a particular session took. This helped them diagnose issues customers could not accurately describe or remember, even if the customer encountered the issue days before calling in, because they could go back and look at the session to see exactly what the customer did to trigger the issue."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h11",
-				"summary": "On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.",
-				"tags": [
-					"ecommerce",
-					"product-collaboration"
-				],
+				"summary": "On adamsandco.net: built an admin tool for seasonal homepage layout and content modification so staff no longer needed to rely on a programmer ~9+ times a year to make changes.",
 				"details": [
 					{
 						"id": "gogreen-h11-d0",
-						"text": "On adamsandco.net: built an admin tool for seasonal homepage layout and content changes so staff no longer needed a programmer ~9+ times a year.",
 						"tags": [
 							"ecommerce",
 							"product-collaboration"
-						]
+						],
+						"text": "The first feature that the Adams & Co. team requested was a way for their product development team to change the layout and content of the homepage whenever a new season or promotion was available. So I redesigned the homepage to have the content and layout determined by entries in the database, and gave them an admin page that allowed them to modify the content and layout as needed. For them, it was a big deal because prior to having this tool, they would have to contact the programming department for literally every change to the homepage, and there was no guarantee the response would be fast. With this tool, they were able to make changes instantly as-needed. Relatively elementary from a coding standpoint, but high valdue for the Adams & Co. team."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h12",
-				"summary": "On plumbersstock.com: built a system to push a cookie/session clear to clients so stale cookie or…",
-				"tags": [
-					"ecommerce",
-					"devops"
-				],
+				"summary": "On plumbersstock.com: built a system to push a cookie/session clear to clients so stale cookie or session problems could be wiped whenever (or ideally before) they caused issues.",
 				"details": [
 					{
 						"id": "gogreen-h12-d0",
-						"text": "On plumbersstock.com: built a system to push a cookie/session clear to clients so stale cookie or session problems could be wiped before they caused issues.",
 						"tags": [
 							"ecommerce",
 							"devops"
-						]
+						],
+						"text": "Once we had caching and other similar systems in place, both on the backend with Redis, and on the frontend with heavier use of cookies, and though a mixure of both wherever sessions were used, we started to encounter exactly the kinds of issues caching causes: stale data causing bugs or unexpected/unintended results. Much of the backend issues were worked out quickly, but the frontend was a separate difficulty on it's own, because it's traditionally up to the user to clear cache/cookies/sessions to fix problems caused by stale data. I didn't really see this as an acceptable situation, so I built a script into the frontend that we could trigger on our end to clear the cache/cookies/sessions for specific users or for ALL users when they next visited any page on the site. Essentially it was just a matter of updating a value in the database that made it's way on to every page, which the script inspected and compared with the last known value, and if they differed, it would clear the cache/cookies/sessions for the user. The value was on a part of the frontend that was by necessity never cached and always generated on every page request, so it would always work. This also resolved a lot of headache for the CRM team, who no longer had to tell a user to clear their cache/cookies/sessions to fix problems caused by stale data - they now had a button to clear the cache/cookies/sessions for that customer, and that customer only, no matter their level of tech proficiency."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h13",
 				"summary": "Also used Dart/Flutter, TypeScript, Node.js, and React during this period.",
-				"tags": [
-					"typescript",
-					"nodejs",
-					"react",
-					"flutter",
-					"dart",
-					"mobile"
-				],
 				"details": [
 					{
 						"id": "gogreen-h13-d0",
-						"text": "Also used Dart/Flutter, TypeScript, Node.js, and React during this period.",
 						"tags": [
 							"typescript",
 							"nodejs",
@@ -764,25 +638,22 @@
 							"flutter",
 							"dart",
 							"mobile"
-						]
+						],
+						"text": "vAlso used Dart/Flutter, TypeScript, Node.js, and React during this period."
 					}
 				]
 			},
 			{
 				"id": "gogreen-h14",
 				"summary": "Maintained decades-old production systems that the company still depended on.",
-				"tags": [
-					"delivery",
-					"seniority"
-				],
 				"details": [
 					{
 						"id": "gogreen-h14-d0",
-						"text": "Maintained decades-old production systems that the company still depended on.",
 						"tags": [
 							"delivery",
 							"seniority"
-						]
+						],
+						"text": "Maintained decades-old production systems that the company still depended on."
 					}
 				]
 			}
@@ -802,7 +673,7 @@
 		"highlights": [
 			{
 				"id": "care-and-share-h0",
-				"summary": "Stock and Sort: food warehouse sorting, restocking, and prep for group volunteers (Wednesdays 3–5 pm).",
+				"summary": "Stock and Sort: food warehouse sorting, restocking, and prep for group volunteers (Wednesdays 3-5 pm).",
 				"details": [
 					{
 						"id": "care-and-share-h0-d0",
@@ -818,7 +689,7 @@
 		"category": "professional",
 		"title": "Territory Sales Lead",
 		"organization": "Anderson Merchandisers",
-		"dates": "Jul–Nov 2018",
+		"dates": "Jul-Nov 2018",
 		"tags": [
 			"leadership",
 			"sales"
@@ -842,7 +713,7 @@
 		"category": "education",
 		"title": "Technical Certificate, Computer Science",
 		"organization": "Southwest Applied Technology College (now Southwest Technical College)",
-		"dates": "2016–2018",
+		"dates": "2016-2018",
 		"location": "Cedar City, UT",
 		"tags": [
 			"cs-foundation",
@@ -885,7 +756,7 @@
 		"category": "education",
 		"title": "Introductory Web Development — Refcode (pilot student)",
 		"organization": "Refcode",
-		"dates": "August–November 2016",
+		"dates": "August-November 2016",
 		"tags": [
 			"education",
 			"javascript"
@@ -967,7 +838,7 @@
 		"category": "professional",
 		"title": "Smart Secure Specialist",
 		"organization": "Vivint Smart Home",
-		"dates": "Oct–Dec 2017",
+		"dates": "Oct-Dec 2017",
 		"tags": [
 			"support"
 		],
@@ -990,7 +861,7 @@
 		"category": "extracurricular",
 		"title": "Usher",
 		"organization": "Utah Shakespeare Festival",
-		"dates": "2016–2017",
+		"dates": "2016-2017",
 		"highlights": [
 			{
 				"id": "usher-usf-h0",
@@ -1010,7 +881,7 @@
 		"category": "professional",
 		"title": "Tech Support",
 		"organization": "Infowest Inc.",
-		"dates": "Mar 2016 – Oct 2017 · 1 yr 7 mos",
+		"dates": "Mar 2016 - Oct 2017 · 1 yr 7 mos",
 		"location": "Cedar City, UT",
 		"tags": [
 			"support",
@@ -1061,7 +932,7 @@
 		"category": "extracurricular",
 		"title": "Glen Guglia",
 		"organization": "The Wedding Singer · Cedar Valley Community Theatre",
-		"dates": "Late 2015 – early 2016",
+		"dates": "Late 2015 - early 2016",
 		"highlights": [
 			{
 				"id": "wedding-singer-h0",
@@ -1081,7 +952,7 @@
 		"category": "education",
 		"title": "Musical Theater — pursued",
 		"organization": "Southern Utah University (SUU)",
-		"dates": "2015–2016",
+		"dates": "2015-2016",
 		"location": "Cedar City, UT",
 		"tags": [
 			"education",
@@ -1106,7 +977,7 @@
 		"category": "professional",
 		"title": "House Manager",
 		"organization": "Utah Shakespeare Festival",
-		"dates": "Jun–Nov 2015",
+		"dates": "Jun-Nov 2015",
 		"location": "Cedar City, UT",
 		"tags": [
 			"ops",
@@ -1131,7 +1002,7 @@
 		"category": "professional",
 		"title": "Dishwasher",
 		"organization": "Centro's Woodfired Pizza",
-		"dates": "May–August 2015",
+		"dates": "May-August 2015",
 		"location": "Cedar City, UT area",
 		"tags": [
 			"ops"
@@ -1232,7 +1103,7 @@
 		"category": "professional",
 		"title": "Sales Representative",
 		"organization": "Gateway Management Group",
-		"dates": "Oct 2013–Jun 2014",
+		"dates": "Oct 2013-Jun 2014",
 		"tags": [
 			"sales",
 			"mentorship",
@@ -1283,7 +1154,7 @@
 		"category": "extracurricular",
 		"title": "Billy Crocker (lead)",
 		"organization": "Anything Goes · Chico Theater Company",
-		"dates": "Jul–Aug 2013",
+		"dates": "Jul-Aug 2013",
 		"highlights": [
 			{
 				"id": "anything-goes-h0",
@@ -1303,7 +1174,7 @@
 		"category": "extracurricular",
 		"title": "Theater & Worship leadership",
 		"organization": "Campus City Connection",
-		"dates": "2012–2013",
+		"dates": "2012-2013",
 		"highlights": [
 			{
 				"id": "ccc-theater-worship-h0",
@@ -1323,7 +1194,7 @@
 		"category": "extracurricular",
 		"title": "Community service",
 		"organization": "Campus City Connection",
-		"dates": "2011–2013",
+		"dates": "2011-2013",
 		"highlights": [
 			{
 				"id": "ccc-community-service-h0",
@@ -1343,7 +1214,7 @@
 		"category": "education",
 		"title": "B.S. in Music (Composition) — pursued",
 		"organization": "Simpson University",
-		"dates": "2010–2013",
+		"dates": "2010-2013",
 		"location": "Redding, CA",
 		"tags": [
 			"education"
@@ -1377,7 +1248,7 @@
 		"category": "professional",
 		"title": "Salesman / Cashier",
 		"organization": "Gap Inc. / Old Navy",
-		"dates": "Oct 2012–Jan 2013",
+		"dates": "Oct 2012-Jan 2013",
 		"location": "Chico, CA",
 		"tags": [
 			"sales"
@@ -1424,11 +1295,11 @@
 		"category": "extracurricular",
 		"title": "Choir tours",
 		"organization": "High school and college",
-		"dates": "2007–2012",
+		"dates": "2007-2012",
 		"highlights": [
 			{
 				"id": "choir-tours-h0",
-				"summary": "New York City and San Francisco (2007, 2009); Portland, Seattle, and Northwest coast (2010–2012).",
+				"summary": "New York City and San Francisco (2007, 2009); Portland, Seattle, and Northwest coast (2010-2012).",
 				"details": [
 					{
 						"id": "choir-tours-h0-d0",
@@ -1444,7 +1315,7 @@
 		"category": "extracurricular",
 		"title": "Drama Club President",
 		"organization": "Simpson University",
-		"dates": "2010–2011",
+		"dates": "2010-2011",
 		"highlights": [
 			{
 				"id": "drama-club-simpson-h0",
@@ -1504,7 +1375,7 @@
 		"category": "education",
 		"title": "High School Diploma",
 		"organization": "Chico Sr. High School",
-		"dates": "2005–2009",
+		"dates": "2005-2009",
 		"location": "Chico, CA",
 		"tags": [
 			"education"
@@ -1517,7 +1388,7 @@
 		"category": "extracurricular",
 		"title": "High school choir",
 		"organization": "Chico Sr. High School",
-		"dates": "2005–2009",
+		"dates": "2005-2009",
 		"location": "Chico, CA",
 		"highlights": [
 			{
