@@ -9,12 +9,13 @@
  * over hardcoding skill lists in `cv-content.ts` or section JSX.
  *
  * Thin vs rich (same highlight node):
- * - Homepage `/` and `/for/[slug]` show `summary` as the first line of the
- *   detail paragraph. Details follow in that same node. Summary stays visible.
+ * - Collapsed homepage `/` and `/for/[slug]` show the bold `summary` only.
+ * - Expanded keeps that bold summary as the first line of the detail paragraph;
+ *   details follow in the same node.
  * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
  * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
  * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
- *   Do not delete the short summary — it is the first line of the detail paragraph.
+ *   Do not delete the short summary — collapsed UI still needs it.
  */
 
 import skillTagsJson from './experience/skill-tags.json';
