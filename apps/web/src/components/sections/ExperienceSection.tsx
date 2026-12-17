@@ -276,7 +276,7 @@ function ExperienceHighlightRow({
 								text-left
 								text-sm
 								leading-relaxed
-								text-asgreen
+								text-ink
 							`
 							:
 								`
@@ -306,7 +306,7 @@ function ExperienceHighlightRow({
 											className="
 												font-mono
 												text-xs
-												text-asgreen/50
+												text-ink/50
 											"
 										>
 											{detailText}
