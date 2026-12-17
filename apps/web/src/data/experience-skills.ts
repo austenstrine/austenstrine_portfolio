@@ -10,8 +10,8 @@
  *
  * Thin vs rich (same highlight node):
  * - Collapsed homepage `/` and `/for/[slug]` show the bold `summary` only.
- * - Expanded keeps that bold summary as the first line of the detail paragraph;
- *   details follow in the same node.
+ * - Expanded keeps that bold summary, then the details, as one inline paragraph.
+ *   No left rule. No newline between the summary and the details.
  * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
  * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
  * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
@@ -436,8 +436,8 @@ export function highlightDisplayParagraph(
 	}
 	return [
 		highlight.summary,
-		...details,
-	].join('\n\n');
+		...details.map((text) => text.replace(/\s+/g, ' ').trim()),
+	].join(' ');
 }
 
 /**

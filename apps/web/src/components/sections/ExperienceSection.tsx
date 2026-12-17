@@ -249,8 +249,9 @@ function ExperienceHighlightRow({
 }) {
 	const [open, setOpen] = useState(defaultOpen);
 	const detailText = highlight.details
-		.map((detail) => detail.text)
-		.join('\n\n');
+		.map((detail) => detail.text.replace(/\s+/g, ' ').trim())
+		.filter((text) => text.length > 0)
+		.join(' ');
 	const panelId = `${highlight.id}-detail`;
 
 	return (
@@ -272,14 +273,10 @@ function ExperienceHighlightRow({
 								`
 								min-w-0
 								flex-1
-								border-l-2
-								border-asgreen/25
-								pl-3
 								text-left
 								text-sm
 								leading-relaxed
 								text-asgreen
-								whitespace-pre-wrap
 							`
 							:
 								`
@@ -302,7 +299,7 @@ function ExperienceHighlightRow({
 						&& detailText
 						? (
 							<>
-								{'\n\n'}
+								{' '}
 								{isLoremIpsum(detailText)
 									? (
 										<span

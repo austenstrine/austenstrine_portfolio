@@ -200,13 +200,14 @@ describe('experience leaf tags', () => {
 		expect(roleEffectiveTags(normalized[0])).toEqual(['sales', 'ops']);
 	});
 
-	it('keeps summary as the first line of the detail paragraph', () => {
+	it('keeps summary and details as one inline paragraph', () => {
 		const lumber = professionalExperience.find((role) => role.id === 'lumber');
 		const highlight = lumber!.highlights[0];
 		const paragraph = highlightDisplayParagraph(highlight);
-		expect(paragraph.startsWith(highlight.summary)).toBe(true);
-		expect(paragraph).toContain(highlight.details[0].text);
-		expect(paragraph.split('\n\n')[0]).toBe(highlight.summary);
+		const detail = highlight.details[0].text.replace(/\s+/g, ' ').trim();
+		expect(paragraph.startsWith(`${highlight.summary} `)).toBe(true);
+		expect(paragraph).toContain(detail);
+		expect(paragraph.includes('\n')).toBe(false);
 	});
 
 	it('puts helper tags on the detail leaf', () => {
