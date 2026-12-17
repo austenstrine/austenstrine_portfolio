@@ -9,6 +9,7 @@ import {
 } from './for-targets';
 import {
 	branchTagPaths,
+	highlightDisplayParagraph,
 	highlightEffectiveTags,
 	normalizeRolesLeafTags,
 	roleEffectiveTags,
@@ -197,6 +198,15 @@ describe('experience leaf tags', () => {
 			'ops',
 		]);
 		expect(roleEffectiveTags(normalized[0])).toEqual(['sales', 'ops']);
+	});
+
+	it('keeps summary as the first line of the detail paragraph', () => {
+		const lumber = professionalExperience.find((role) => role.id === 'lumber');
+		const highlight = lumber!.highlights[0];
+		const paragraph = highlightDisplayParagraph(highlight);
+		expect(paragraph.startsWith(highlight.summary)).toBe(true);
+		expect(paragraph).toContain(highlight.details[0].text);
+		expect(paragraph.split('\n\n')[0]).toBe(highlight.summary);
 	});
 
 	it('puts helper tags on the detail leaf', () => {

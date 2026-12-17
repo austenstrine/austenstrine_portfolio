@@ -8,13 +8,13 @@
  * `experience/roles.json`). Prefer editing JSON (or the admin HUD Save)
  * over hardcoding skill lists in `cv-content.ts` or section JSX.
  *
- * Thin vs rich (same highlight node — both presentations always exist):
- * - Collapsed UI → `summary` (thin / condensed); details are hidden.
- * - Expanded UI → `details[].text` replaces the summary.
+ * Thin vs rich (same highlight node):
+ * - Homepage `/` and `/for/[slug]` show `summary` as the first line of the
+ *   detail paragraph. Details follow in that same node. Summary stays visible.
  * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
  * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
  * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
- *   Do not delete the short summary — collapsed UI still needs it.
+ *   Do not delete the short summary — it is the first line of the detail paragraph.
  */
 
 import skillTagsJson from './experience/skill-tags.json';
@@ -418,6 +418,25 @@ export function thinHighlight(
 			},
 		],
 	};
+}
+
+/**
+ * Homepage / for-page highlight paragraph: summary first, then detail text.
+ * One string for one node. Empty details leave the summary alone.
+ */
+export function highlightDisplayParagraph(
+	highlight: ExperienceHighlight,
+): string {
+	const details = highlight.details
+		.map((detail) => detail.text)
+		.filter((text) => text.trim().length > 0);
+	if(details.length === 0) {
+		return highlight.summary;
+	}
+	return [
+		highlight.summary,
+		...details,
+	].join('\n\n');
 }
 
 /**
