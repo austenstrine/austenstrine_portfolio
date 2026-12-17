@@ -292,7 +292,13 @@ function ExperienceHighlightRow({
 					onClick={() => setOpen((prev) => !prev)}
 					type="button"
 				>
-					<span className="font-bold">
+					<span
+						className={
+							open
+								? 'font-bold'
+								: undefined
+						}
+					>
 						{highlight.summary}
 					</span>
 					{open

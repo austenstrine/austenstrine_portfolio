@@ -12,9 +12,9 @@ import {
  *   `professionalExperience` — do not hardcode duplicate job bullets in the CV.
  * - Verbosity target = full CV: expanding+selecting every node then printing
  *   should match `/cv`. Prefer CV-length **detail** text; keep **summary** thin.
- * - Thin ‖ rich on every highlight: collapsed homepage and `/for` show the bold
- *   `summary` only. Expanded keeps that bold summary, then rich `details`, as
- *   one inline paragraph. Print uses rich details. Filling a
+ * - Thin ‖ rich on every highlight: collapsed homepage and `/for` show the
+ *   `summary` only, normal weight. Expanded keeps that summary bold, then rich
+ *   `details`, as one inline paragraph. Print uses rich details. Filling a
  *   leaf means writing rich detail — do not erase the thin summary.
  * - Tags belong only on leaves (detail nodes; or a role/highlight with no
  *   children). `normalizeRolesLeafTags` pushes any leftover branch tags down.
