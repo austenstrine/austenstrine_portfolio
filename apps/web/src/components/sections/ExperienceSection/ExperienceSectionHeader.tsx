@@ -1,0 +1,31 @@
+export function ExperienceSectionHeader() {
+	return (
+		<div
+			className="
+				max-w-3xl
+			"
+		>
+			<p
+				className="
+					text-xs
+					font-semibold
+					uppercase
+					tracking-[0.18em]
+					text-sky
+				"
+			>
+				Background
+			</p>
+			<h2
+				className="
+					mt-2
+					text-3xl
+					font-semibold
+					text-ink
+				"
+			>
+				Experience
+			</h2>
+		</div>
+	);
+}
