@@ -4,7 +4,14 @@ import {
 	Injectable,
 	ServiceUnavailableException,
 } from '@nestjs/common';
-import { accessSync, constants, existsSync, mkdirSync, writeFileSync } from 'fs';
+import {
+	accessSync,
+	constants,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	writeFileSync,
+} from 'fs';
 import { dirname, join, resolve } from 'path';
 import { SUPERVENDOR_ADMIN_EMAIL } from '../catalog/ensure-supervendor';
 import { SecurityService } from '../auth/security/security.service';
@@ -24,6 +31,9 @@ const WRITE_UNAVAILABLE =
 
 const FOR_SLUG_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
+/** Gitignored local credential file. Production never reads it. */
+export const LOCAL_EXPERIENCE_ADMIN_FILE = '.experience-local-admin.json';
+
 export type ExperienceAdminStatus = {
 	dir: string;
 	writable: boolean;
@@ -35,11 +45,15 @@ export class ExperienceAdminService {
 	constructor(private readonly security: SecurityService) {}
 
 	assertAdminEmail(email: string): void {
-		const want = this.security.normalizeEmail(SUPERVENDOR_ADMIN_EMAIL);
 		const got = this.security.normalizeEmail(email);
-		if(got !== want) {
-			throw new ForbiddenException('Experience admin is reserved.');
+		if(got === this.security.normalizeEmail(SUPERVENDOR_ADMIN_EMAIL)) {
+			return;
 		}
+		const local = this.readLocalExperienceAdminEmail();
+		if(local && got === this.security.normalizeEmail(local)) {
+			return;
+		}
+		throw new ForbiddenException('Experience admin is reserved.');
 	}
 
 	/** Absolute path to `apps/web/src/data/experience` when writes are allowed. */
@@ -182,6 +196,50 @@ export class ExperienceAdminService {
 			}
 			seen.add(key);
 		}
+	}
+
+	/**
+	 * Local-only experience admin email from a gitignored file.
+	 * Production ignores the file even if it is present.
+	 */
+	readLocalExperienceAdminEmail(): string | null {
+		if(process.env.NODE_ENV === 'production') {
+			return null;
+		}
+		for(const file of this.localExperienceAdminFileCandidates()) {
+			if(!existsSync(file)) {
+				continue;
+			}
+			try {
+				const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
+					email?: unknown;
+				};
+				if(typeof parsed.email !== 'string') {
+					continue;
+				}
+				const email = parsed.email.trim();
+				if(email.length === 0) {
+					continue;
+				}
+				return email;
+			}
+			catch {
+				continue;
+			}
+		}
+		return null;
+	}
+
+	private localExperienceAdminFileCandidates(): string[] {
+		const override = process.env.EXPERIENCE_LOCAL_ADMIN_FILE?.trim();
+		if(override) {
+			return [resolve(override)];
+		}
+		return [
+			join('/app', LOCAL_EXPERIENCE_ADMIN_FILE),
+			join(process.cwd(), LOCAL_EXPERIENCE_ADMIN_FILE),
+			join(process.cwd(), '../../', LOCAL_EXPERIENCE_ADMIN_FILE),
+		];
 	}
 
 	/**
