@@ -54,12 +54,14 @@ describe('SaveExperienceDto', () => {
 		const payload = basePayload();
 		payload.roles.push({
 			id: 'role',
-			kind: 'software',
-			category: 'professional',
+			kind: 'non-software',
+			category: 'education',
 			title: '',
 			organization: '',
 			highlights: [],
 		});
+		payload.roles[0].kind = 'non-software';
+		payload.roles[0].category = 'extracurricular';
 		const dto = plainToInstance(SaveExperienceDto, payload);
 		const errors = await validate(dto, {
 			whitelist: true,

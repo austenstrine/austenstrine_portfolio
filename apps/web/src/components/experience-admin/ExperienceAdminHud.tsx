@@ -1200,6 +1200,43 @@ export function ExperienceAdminHud() {
 							})}
 						/>
 					</label>
+					<label style={labelStyle}>
+						kind
+						<select
+							style={fieldStyle}
+							value={role.kind}
+							onChange={(e) => updateRole(role.id, {
+								kind: e.target.value as RoleDraft['kind'],
+							})}
+						>
+							<option value="software">
+								Software
+							</option>
+							<option value="non-software">
+								Non-software
+							</option>
+						</select>
+					</label>
+					<label style={labelStyle}>
+						timeline
+						<select
+							style={fieldStyle}
+							value={role.category}
+							onChange={(e) => updateRole(role.id, {
+								category: e.target.value as RoleDraft['category'],
+							})}
+						>
+							<option value="professional">
+								Work experience
+							</option>
+							<option value="education">
+								Education
+							</option>
+							<option value="extracurricular">
+								Extra-Curricular
+							</option>
+						</select>
+					</label>
 				</div>
 			);
 		}
