@@ -140,7 +140,7 @@ export class ExperienceAdminService {
 			highlights: Array<{
 				id: string;
 				tags?: string[];
-				details: Array<{ tags?: string[] }>;
+				details?: Array<{ tags?: string[] }> | null;
 			}>;
 		}>,
 	): void {
@@ -150,8 +150,9 @@ export class ExperienceAdminService {
 				paths.push(`role:${role.id}`);
 			}
 			for(const highlight of role.highlights) {
+				const details = highlight.details ?? [];
 				if(
-					highlight.details.length > 0
+					details.length > 0
 					&& highlight.tags !== undefined
 				) {
 					paths.push(`highlight:${highlight.id}`);

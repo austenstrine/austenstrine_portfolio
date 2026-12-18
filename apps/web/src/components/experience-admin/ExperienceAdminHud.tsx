@@ -55,11 +55,11 @@ type HighlightDraft = {
 	id: string;
 	summary: string;
 	tags?: string[];
-	details: Array<{
+	details?: Array<{
 		id: string;
-		text: string;
+		text: string | null;
 		tags?: string[];
-	}>;
+	}> | null;
 };
 
 type HomepageDraft = HomepageTailorConfig;
@@ -834,9 +834,10 @@ export function ExperienceAdminHud() {
 		const highlight = selection.highlightId
 			? findHighlight(roles, selection.roleId, selection.highlightId)
 			: null;
+		const highlightDetails = highlight?.details ?? [];
 		const detail = highlight && selection.detailId
-			? highlight.details.find((row) => row.id === selection.detailId)
-			: highlight?.details[0];
+			? highlightDetails.find((row) => row.id === selection.detailId)
+			: highlightDetails[0];
 		const current = detail
 			? (detail.tags ?? [])
 			: highlight
@@ -856,7 +857,7 @@ export function ExperienceAdminHud() {
 							.filter(Boolean);
 						const tags = next.length > 0 ? next : undefined;
 						if(selection.highlightId && highlight) {
-							if(highlight.details.length === 0) {
+							if(highlightDetails.length === 0) {
 								updateHighlight(
 									selection.roleId,
 									selection.highlightId,
@@ -865,10 +866,10 @@ export function ExperienceAdminHud() {
 								return;
 							}
 							const detailId = selection.detailId
-								?? highlight.details[0]?.id;
+								?? highlightDetails[0]?.id;
 							updateHighlight(selection.roleId, selection.highlightId, {
 								tags: undefined,
-								details: highlight.details.map((row) => (
+								details: highlightDetails.map((row) => (
 									row.id === detailId
 										? { ...row, tags }
 										: row
@@ -913,7 +914,9 @@ export function ExperienceAdminHud() {
 			selection.roleId,
 			selection.highlightId,
 		);
-		const detailText = highlight?.details.map((d) => d.text).join('\n\n') ?? '';
+		const detailText = (highlight?.details ?? [])
+			.map((d) => d.text ?? '')
+			.join('\n\n');
 		if(highlight) {
 			editor = (
 				<label style={labelStyle}>
@@ -922,8 +925,9 @@ export function ExperienceAdminHud() {
 						style={{ ...fieldStyle, minHeight: 120, resize: 'vertical' }}
 						value={detailText}
 						onChange={(e) => {
-							const text = e.target.value;
-							const first = highlight.details[0];
+							const raw = e.target.value;
+							const text = raw.trim().length > 0 ? raw : null;
+							const first = (highlight.details ?? [])[0];
 							updateHighlight(selection.roleId, selection.highlightId, {
 								details: [
 									{
@@ -1356,7 +1360,7 @@ export function ExperienceAdminHud() {
 																			kind: 'tags',
 																			roleId: role.id,
 																			highlightId: highlight.id,
-																			detailId: highlight.details[0]?.id,
+																			detailId: highlight.details?.[0]?.id,
 																		}
 																		: {
 																			kind,

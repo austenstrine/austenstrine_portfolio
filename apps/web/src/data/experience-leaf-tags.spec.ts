@@ -11,6 +11,7 @@ import {
 	branchTagPaths,
 	highlightDisplayParagraph,
 	highlightEffectiveTags,
+	highlightHasExpandableDetail,
 	normalizeRolesLeafTags,
 	roleEffectiveTags,
 	richHighlight,
@@ -34,7 +35,7 @@ function rolesTagIds(roles: ExperienceRoleTree[]): string[] {
 		add(role.tags);
 		for(const highlight of role.highlights) {
 			add(highlight.tags);
-			for(const detail of highlight.details) {
+			for(const detail of highlight.details ?? []) {
 				add(detail.tags);
 			}
 		}
@@ -153,6 +154,8 @@ describe('experience leaf tags', () => {
 		const first = lumber!.highlights[0];
 		expect(first.tags).toBeUndefined();
 		expect(highlightEffectiveTags(first).length).toBeGreaterThan(0);
+		expect(first.details?.[0]?.text).toEqual(expect.any(String));
+		expect(highlightHasExpandableDetail(first)).toBe(true);
 	});
 
 	it('keeps tags on a leaf role that has no highlights', () => {
@@ -188,7 +191,7 @@ describe('experience leaf tags', () => {
 		expect(normalized[0].tags).toBeUndefined();
 		expect(normalized[0].highlights[0].tags).toBeUndefined();
 		expect(
-			normalized[0].highlights[0].details[0].tags,
+			normalized[0].highlights[0].details?.[0]?.tags,
 		).toEqual([
 			'sales',
 			'ops',
@@ -204,18 +207,56 @@ describe('experience leaf tags', () => {
 		const lumber = professionalExperience.find((role) => role.id === 'lumber');
 		const highlight = lumber!.highlights[0];
 		const paragraph = highlightDisplayParagraph(highlight);
-		const detail = highlight.details[0].text.replace(/\s+/g, ' ').trim();
+		const detail = (highlight.details?.[0]?.text ?? '')
+			.replace(/\s+/g, ' ')
+			.trim();
 		expect(paragraph.startsWith(`${highlight.summary} `)).toBe(true);
 		expect(paragraph).toContain(detail);
 		expect(paragraph.includes('\n')).toBe(false);
 	});
 
+	it('keeps leaf tags when unenriched detail text is null', () => {
+		const gogreen = professionalExperience.find((role) => role.id === 'gogreen');
+		const copied = gogreen!.highlights.find((h) => h.id === 'gogreen-h1');
+		expect(copied).toBeDefined();
+		expect(copied!.details?.[0]?.text).toBeNull();
+		expect(copied!.tags).toBeUndefined();
+		expect(highlightEffectiveTags(copied!).length).toBeGreaterThan(0);
+		expect(highlightHasExpandableDetail(copied!)).toBe(false);
+		expect(highlightDisplayParagraph(copied!)).toBe(copied!.summary);
+		expect(copied!.summary.includes('…')).toBe(false);
+	});
+
+	it('restores ellipsis summaries and leaves the detail text null', () => {
+		const gogreen = professionalExperience.find((role) => role.id === 'gogreen');
+		const restored = gogreen!.highlights.find((h) => h.id === 'gogreen-h2');
+		expect(restored).toBeDefined();
+		expect(restored!.summary.endsWith('…')).toBe(false);
+		expect(restored!.summary.endsWith('...')).toBe(false);
+		expect(restored!.summary).toContain('normalized plumbersstock.com');
+		expect(restored!.details?.[0]?.text).toBeNull();
+		expect(highlightHasExpandableDetail(restored!)).toBe(false);
+	});
+
+	it('treats missing details as a non-expandable summary leaf', () => {
+		expect(highlightHasExpandableDetail({
+			id: 'h-missing',
+			summary: 'Only the summary.',
+		})).toBe(false);
+		expect(highlightHasExpandableDetail({
+			id: 'h-null-details',
+			summary: 'Only the summary.',
+			details: null,
+		})).toBe(false);
+	});
+
 	it('puts helper tags on the detail leaf', () => {
 		const rich = richHighlight('h', 'thin', 'rich', ['delivery']);
 		expect(rich.tags).toBeUndefined();
-		expect(rich.details[0].tags).toEqual(['delivery']);
+		expect(rich.details?.[0]?.tags).toEqual(['delivery']);
 		const thin = thinHighlight('h2', 'thin', ['support']);
 		expect(thin.tags).toBeUndefined();
-		expect(thin.details[0].tags).toEqual(['support']);
+		expect(thin.details?.[0]?.tags).toEqual(['support']);
+		expect(thin.details?.[0]?.text).toBeNull();
 	});
 });

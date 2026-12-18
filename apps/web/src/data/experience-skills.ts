@@ -12,8 +12,10 @@
  * - Collapsed homepage `/` and `/for/[slug]` show the `summary` only, normal weight.
  * - Expanded keeps that summary bold, then the details, as one inline paragraph.
  *   No left rule. No newline between the summary and the details.
+ * - Unenriched detail text is JSON `null` (JSON cannot store `undefined`).
+ *   Missing/null/empty details: summary only, no expand control.
  * - Print/PDF → rich detail when non-lorem; else summary (`highlightPrintLine`).
- * - `thinHighlight()` = known thin summary + LOREM detail until rich copy lands.
+ * - `thinHighlight()` = known summary + null detail text until rich copy lands.
  * - `richHighlight(summary, detailText)` = keep summary thin; put full prose in detail.
  *   Do not delete the short summary — collapsed UI still needs it.
  */
@@ -125,7 +127,8 @@ export function skillGroupsFromPresentTags(
 
 export type ExperienceDetail = {
 	id: string;
-	text: string;
+	/** `null` when this leaf has no expanded body. JSON cannot store undefined. */
+	text: string | null;
 	/** Leaf tags. Free-form ids; registry `SkillTag` is a subset. */
 	tags?: readonly string[];
 };
@@ -136,10 +139,12 @@ export type ExperienceHighlight = {
 	summary: string;
 	/**
 	 * Rich: expanded body when the row is open.
+	 * Missing, null, or empty means the highlight is summary-only.
+	 * Detail `text` may be `null` (unenriched leaf; tags stay on that leaf).
 	 * May include `LOREM_IPSUM:<id>` until filled; print prefers non-lorem text.
 	 */
-	details: readonly ExperienceDetail[];
-	/** Allowed only when `details` is empty (this highlight is a leaf). */
+	details?: readonly ExperienceDetail[] | null;
+	/** Allowed only when `details` is missing, null, or empty (this highlight is a leaf). */
 	tags?: readonly string[];
 };
 
@@ -148,6 +153,37 @@ export type ExperienceRoleTree = {
 	tags?: readonly string[];
 	highlights: readonly ExperienceHighlight[];
 };
+
+export function highlightDetails(
+	highlight: ExperienceHighlight,
+): readonly ExperienceDetail[] {
+	return highlight.details ?? [];
+}
+
+/** Trimmed non-null detail strings, in leaf order. */
+export function highlightDetailTexts(
+	highlight: ExperienceHighlight,
+): string[] {
+	const texts: string[] = [];
+	for(const detail of highlightDetails(highlight)) {
+		if(typeof detail.text !== 'string') {
+			continue;
+		}
+		const text = detail.text.replace(/\s+/g, ' ').trim();
+		if(text.length === 0) {
+			continue;
+		}
+		texts.push(text);
+	}
+	return texts;
+}
+
+/** True when at least one detail leaf has real expanded body text. */
+export function highlightHasExpandableDetail(
+	highlight: ExperienceHighlight,
+): boolean {
+	return highlightDetailTexts(highlight).length > 0;
+}
 
 function uniqueTags(tags: readonly string[]): string[] {
 	const seen = new Set<string>();
@@ -179,11 +215,13 @@ export function normalizeRolesLeafTags<T extends ExperienceRoleTree>(
 ): T[] {
 	return roles.map((role) => {
 		const highlights: ExperienceHighlight[] = role.highlights.map((highlight) => {
-			const details = highlight.details.map((detail) => ({ ...detail }));
+			const details = highlightDetails(highlight).map((detail) => ({ ...detail }));
 			if(details.length === 0) {
 				return {
 					...highlight,
-					details,
+					details: highlight.details == null
+						? highlight.details
+						: details,
 				};
 			}
 			const inherited = highlight.tags ?? [];
@@ -211,7 +249,7 @@ export function normalizeRolesLeafTags<T extends ExperienceRoleTree>(
 
 		const inherited = role.tags ?? [];
 		const nextHighlights: ExperienceHighlight[] = highlights.map((highlight) => {
-			if(highlight.details.length === 0) {
+			if(highlightDetails(highlight).length === 0) {
 				const tags = mergeTags(highlight.tags, inherited);
 				if(tags) {
 					return { ...highlight, tags };
@@ -221,7 +259,7 @@ export function normalizeRolesLeafTags<T extends ExperienceRoleTree>(
 			}
 			return {
 				...highlight,
-				details: highlight.details.map((detail) => {
+				details: highlightDetails(highlight).map((detail) => {
 					const tags = mergeTags(detail.tags, inherited);
 					if(tags) {
 						return { ...detail, tags };
@@ -250,7 +288,7 @@ export function branchTagPaths(
 		}
 		for(const highlight of role.highlights) {
 			if(
-				highlight.details.length > 0
+				highlightDetails(highlight).length > 0
 				&& highlight.tags !== undefined
 			) {
 				paths.push(`highlight:${highlight.id}`);
@@ -260,12 +298,12 @@ export function branchTagPaths(
 	return paths;
 }
 
-export function isLoremIpsum(text: string): boolean {
-	return text.startsWith('LOREM_IPSUM:');
+export function isLoremIpsum(text: string | null | undefined): boolean {
+	return typeof text === 'string' && text.startsWith('LOREM_IPSUM:');
 }
 
-export function loremIdFromText(text: string): string | null {
-	if(!isLoremIpsum(text)) {
+export function loremIdFromText(text: string | null | undefined): string | null {
+	if(!isLoremIpsum(text) || typeof text !== 'string') {
 		return null;
 	}
 	return text.slice('LOREM_IPSUM:'.length);
@@ -275,7 +313,7 @@ export function loremIdFromText(text: string): string | null {
 export function highlightHasLorem(
 	highlight: ExperienceHighlight,
 ): boolean {
-	return highlight.details.some((detail) => isLoremIpsum(detail.text));
+	return highlightDetails(highlight).some((detail) => isLoremIpsum(detail.text));
 }
 
 /**
@@ -291,7 +329,8 @@ export function filterPreExpandWithoutLorem(
 		if(!highlight) {
 			return false;
 		}
-		return !highlightHasLorem(highlight);
+		return highlightHasExpandableDetail(highlight)
+			&& !highlightHasLorem(highlight);
 	});
 }
 
@@ -299,11 +338,12 @@ export function filterPreExpandWithoutLorem(
 export function highlightEffectiveTags(
 	highlight: ExperienceHighlight,
 ): readonly string[] {
-	if(highlight.details.length === 0) {
+	const details = highlightDetails(highlight);
+	if(details.length === 0) {
 		return uniqueTags(highlight.tags ?? []);
 	}
 	const set = new Set<string>();
-	for(const detail of highlight.details) {
+	for(const detail of details) {
 		for(const tag of detail.tags ?? []) {
 			set.add(tag);
 		}
@@ -397,7 +437,7 @@ export function richHighlight(
 }
 
 /**
- * Thin known fact only: collapsed summary is truth; expanded body is LOREM until
+ * Thin known fact only: collapsed summary is truth; detail text is null until
  * upgraded via `richHighlight` (same id) with CV-length detail.
  * Tags go on the detail leaf.
  */
@@ -412,7 +452,7 @@ export function thinHighlight(
 		details: [
 			{
 				id: `${id}-d0`,
-				text: `LOREM_IPSUM:${id}-d0`,
+				text: null,
 				...(tags && tags.length > 0
 					? { tags: uniqueTags(tags) }
 					: {}),
@@ -428,15 +468,13 @@ export function thinHighlight(
 export function highlightDisplayParagraph(
 	highlight: ExperienceHighlight,
 ): string {
-	const details = highlight.details
-		.map((detail) => detail.text)
-		.filter((text) => text.trim().length > 0);
+	const details = highlightDetailTexts(highlight);
 	if(details.length === 0) {
 		return highlight.summary;
 	}
 	return [
 		highlight.summary,
-		...details.map((text) => text.replace(/\s+/g, ' ').trim()),
+		...details,
 	].join(' ');
 }
 
@@ -445,8 +483,7 @@ export function highlightDisplayParagraph(
  * Keeps print free of LOREM_IPSUM tokens.
  */
 export function highlightPrintLine(highlight: ExperienceHighlight): string {
-	const real = highlight.details
-		.map((detail) => detail.text)
+	const real = highlightDetailTexts(highlight)
 		.filter((text) => !isLoremIpsum(text));
 	if(real.length > 0) {
 		return real.join(' ');

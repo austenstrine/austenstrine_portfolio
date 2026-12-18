@@ -512,7 +512,7 @@
 				"details": [
 					{
 						"id": "impac-white-christmas-h1-d0",
-						"text": "LOREM_IPSUM:impac-white-christmas-h1-d0",
+						"text": null,
 						"tags": [
 							"mentorship",
 							"theater"
@@ -522,11 +522,11 @@
 			},
 			{
 				"id": "impac-white-christmas-h2",
-				"summary": "Guided the acting technique, character development, and performance skills of my mentee; it was an…",
+				"summary": "Guided the acting technique, character development, and performance skills of my mentee; it was an outstanding production and a successful educational experience.",
 				"details": [
 					{
 						"id": "impac-white-christmas-h2-d0",
-						"text": "Guided the acting technique, character development, and performance skills of my mentee; it was an outstanding production and a successful educational experience.",
+						"text": null,
 						"tags": [
 							"mentorship",
 							"theater"
@@ -564,7 +564,7 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "Senior developer on web applications including plumbersstock.com, adamsandco.net, and swplumbing.com (PHP/Laravel, JavaScript, CSS, jQuery)."
+						"text": null
 					}
 				]
 			},
@@ -588,13 +588,13 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "Sole/lead developer for adamsandco.net and an in-house iOS order-processing app (Swift, SQLite)."
+						"text": null
 					}
 				]
 			},
 			{
 				"id": "gogreen-h2",
-				"summary": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized…",
+				"summary": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation.",
 				"details": [
 					{
 						"id": "gogreen-h2-d0",
@@ -612,13 +612,13 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "Sole/lead developer for in-house and third-party search (Elasticsearch, Unbxd): normalized plumbersstock.com product data into the Unbxd API; kept the Unbxd integration script updated, functional, and compatible with other site scripts after the team moved plumbersstock.com search off a prior in-house Elasticsearch implementation."
+						"text": null
 					}
 				]
 			},
 			{
 				"id": "gogreen-h3",
-				"summary": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch…",
+				"summary": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast.",
 				"details": [
 					{
 						"id": "gogreen-h3-d0",
@@ -636,7 +636,7 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "Previous search coworker trained him on Elasticsearch before leaving; then inherited Elasticsearch and Unbxd ownership; kept Elasticsearch working regularly and reliably for sites such as adamsandco.net so it stayed stable and fast."
+						"text": null
 					}
 				]
 			},
@@ -660,7 +660,7 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "Built reporting tools that used Elasticsearch indexes to pull sales and inventory data and visualize them with Chart.js."
+						"text": null
 					}
 				]
 			},
@@ -839,7 +839,7 @@
 							"delivery",
 							"seniority"
 						],
-						"text": "vAlso used Dart/Flutter, TypeScript, Node.js, and React during this period."
+						"text": null
 					}
 				]
 			},
@@ -859,7 +859,7 @@
 							"javascript",
 							"mentorship"
 						],
-						"text": "Maintained decades-old production systems that the company still depended on."
+						"text": null
 					}
 				]
 			}
@@ -880,7 +880,7 @@
 				"details": [
 					{
 						"id": "care-and-share-h0-d0",
-						"text": "LOREM_IPSUM:care-and-share-h0-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -903,7 +903,7 @@
 				"details": [
 					{
 						"id": "anderson-h0-d0",
-						"text": "LOREM_IPSUM:anderson-h0-d0",
+						"text": null,
 						"tags": [
 							"leadership",
 							"sales"
@@ -928,7 +928,7 @@
 				"details": [
 					{
 						"id": "edu-swatc-h0-d0",
-						"text": "Certified proficiency in C++, Python, Java, and Swift.",
+						"text": null,
 						"tags": [
 							"mobile",
 							"ios",
@@ -954,11 +954,11 @@
 		"highlights": [
 			{
 				"id": "edu-refcode-h0",
-				"summary": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and…",
+				"summary": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties).",
 				"details": [
 					{
 						"id": "edu-refcode-h0-d0",
-						"text": "First student of brother Brenton Strine's Refcode coding bootcamp (used to test curriculum flow and identify common beginner questions and difficulties).",
+						"text": null,
 						"tags": [
 							"education",
 							"javascript"
@@ -972,7 +972,7 @@
 				"details": [
 					{
 						"id": "edu-refcode-h1-d0",
-						"text": "Core project: rock-paper-scissors web game (posted to GitHub November 2016).",
+						"text": null,
 						"tags": [
 							"javascript",
 							"git",
@@ -987,7 +987,7 @@
 				"details": [
 					{
 						"id": "edu-refcode-h2-d0",
-						"text": "Covered foundational HTML, CSS, JavaScript, Git/GitHub, and related web-development practices.",
+						"text": null,
 						"tags": [
 							"html",
 							"css",
@@ -1004,7 +1004,7 @@
 				"details": [
 					{
 						"id": "edu-refcode-h3-d0",
-						"text": "By early 2017 had progressed to formal C++ coursework and fluent technical discussion.",
+						"text": null,
 						"tags": [
 							"cpp",
 							"cs-foundation",
@@ -1030,7 +1030,7 @@
 				"details": [
 					{
 						"id": "vivint-h0-d0",
-						"text": "LOREM_IPSUM:vivint-h0-d0",
+						"text": null,
 						"tags": [
 							"support"
 						]
@@ -1053,7 +1053,7 @@
 				"details": [
 					{
 						"id": "usher-usf-h0-d0",
-						"text": "LOREM_IPSUM:usher-usf-h0-d0"
+						"text": null
 					}
 				]
 			}
@@ -1074,7 +1074,7 @@
 				"details": [
 					{
 						"id": "infowest-h0-d0",
-						"text": "Troubleshot Ubiquiti wireless ISP equipment at customer and tower levels; multi-brand router setup, PPPoE, IMAP/POP email, VoIP ATA.",
+						"text": null,
 						"tags": [
 							"support",
 							"devops"
@@ -1088,7 +1088,7 @@
 				"details": [
 					{
 						"id": "infowest-h1-d0",
-						"text": "Built an internal troubleshooting flow app (WISP-T) that reached beta.",
+						"text": null,
 						"tags": [
 							"support",
 							"devops"
@@ -1108,11 +1108,11 @@
 		"highlights": [
 			{
 				"id": "wedding-singer-h0",
-				"summary": "Played Glen Guglia; production photos: https://utahtheatrebloggers.com/22772/something-to-celebrate-…",
+				"summary": "Played Glen Guglia; production photos: https://utahtheatrebloggers.com/22772/something-to-celebrate-at-the-wedding-singer · https://www.cvct.online/projects-7-6",
 				"details": [
 					{
 						"id": "wedding-singer-h0-d0",
-						"text": "Played Glen Guglia; production photos: https://utahtheatrebloggers.com/22772/something-to-celebrate-at-the-wedding-singer · https://www.cvct.online/projects-7-6"
+						"text": null
 					}
 				]
 			}
@@ -1133,7 +1133,7 @@
 				"details": [
 					{
 						"id": "edu-suu-h0-d0",
-						"text": "LOREM_IPSUM:edu-suu-h0-d0",
+						"text": null,
 						"tags": [
 							"education",
 							"theater"
@@ -1158,7 +1158,7 @@
 				"details": [
 					{
 						"id": "shakespeare-h0-d0",
-						"text": "LOREM_IPSUM:shakespeare-h0-d0",
+						"text": null,
 						"tags": [
 							"ops",
 							"leadership"
@@ -1183,7 +1183,7 @@
 				"details": [
 					{
 						"id": "centros-h0-d0",
-						"text": "LOREM_IPSUM:centros-h0-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -1196,7 +1196,7 @@
 				"details": [
 					{
 						"id": "centros-h1-d0",
-						"text": "LOREM_IPSUM:centros-h1-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -1209,7 +1209,7 @@
 				"details": [
 					{
 						"id": "centros-h2-d0",
-						"text": "LOREM_IPSUM:centros-h2-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -1222,7 +1222,7 @@
 				"details": [
 					{
 						"id": "centros-h3-d0",
-						"text": "LOREM_IPSUM:centros-h3-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -1246,7 +1246,7 @@
 				"details": [
 					{
 						"id": "convergys-h0-d0",
-						"text": "LOREM_IPSUM:convergys-h0-d0",
+						"text": null,
 						"tags": [
 							"support"
 						]
@@ -1269,7 +1269,7 @@
 				"details": [
 					{
 						"id": "local-verifications-h0-d0",
-						"text": "LOREM_IPSUM:local-verifications-h0-d0",
+						"text": null,
 						"tags": [
 							"sales"
 						]
@@ -1292,7 +1292,7 @@
 				"details": [
 					{
 						"id": "gateway-h0-d0",
-						"text": "LOREM_IPSUM:gateway-h0-d0",
+						"text": null,
 						"tags": [
 							"mentorship",
 							"sales",
@@ -1313,11 +1313,11 @@
 		"highlights": [
 			{
 				"id": "les-mis-h0",
-				"summary": "Lead role as Marius; press: https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-…",
+				"summary": "Lead role as Marius; press: https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/ (archive: https://web.archive.org/web/20240408180702/https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/)",
 				"details": [
 					{
 						"id": "les-mis-h0-d0",
-						"text": "Lead role as Marius; press: https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/ (archive: https://web.archive.org/web/20240408180702/https://www.chicoer.com/2013/10/10/french-revolution-experienced-in-les-miserables/)"
+						"text": null
 					}
 				]
 			}
@@ -1333,11 +1333,11 @@
 		"highlights": [
 			{
 				"id": "anything-goes-h0",
-				"summary": "Lead role as Billy Crocker; press: https://www.timesheraldonline.com/2013/07/18/anything-goes-at-chi…",
+				"summary": "Lead role as Billy Crocker; press: https://www.timesheraldonline.com/2013/07/18/anything-goes-at-chico-theater/",
 				"details": [
 					{
 						"id": "anything-goes-h0-d0",
-						"text": "Lead role as Billy Crocker; press: https://www.timesheraldonline.com/2013/07/18/anything-goes-at-chico-theater/"
+						"text": null
 					}
 				]
 			}
@@ -1357,7 +1357,7 @@
 				"details": [
 					{
 						"id": "ccc-theater-worship-h0-d0",
-						"text": "LOREM_IPSUM:ccc-theater-worship-h0-d0"
+						"text": null
 					}
 				]
 			}
@@ -1373,11 +1373,11 @@
 		"highlights": [
 			{
 				"id": "ccc-community-service-h0",
-				"summary": "Weekly food service to the homeless (2012); Torres Shelter cooking and serving for ~65 people (Dec…",
+				"summary": "Weekly food service to the homeless (2012); Torres Shelter cooking and serving for ~65 people (Dec 2013); comedy night fundraiser for an Africa missions trip (2011).",
 				"details": [
 					{
 						"id": "ccc-community-service-h0-d0",
-						"text": "Weekly food service to the homeless (2012); Torres Shelter cooking and serving for ~65 people (Dec 2013); comedy night fundraiser for an Africa missions trip (2011)."
+						"text": null
 					}
 				]
 			}
@@ -1398,7 +1398,7 @@
 				"details": [
 					{
 						"id": "edu-simpson-h0-d0",
-						"text": "LOREM_IPSUM:edu-simpson-h0-d0",
+						"text": null,
 						"tags": [
 							"education"
 						]
@@ -1411,7 +1411,7 @@
 				"details": [
 					{
 						"id": "edu-simpson-h1-d0",
-						"text": "LOREM_IPSUM:edu-simpson-h1-d0",
+						"text": null,
 						"tags": [
 							"education"
 						]
@@ -1435,7 +1435,7 @@
 				"details": [
 					{
 						"id": "old-navy-h0-d0",
-						"text": "LOREM_IPSUM:old-navy-h0-d0",
+						"text": null,
 						"tags": [
 							"sales"
 						]
@@ -1458,7 +1458,7 @@
 				"details": [
 					{
 						"id": "chartwells-h0-d0",
-						"text": "LOREM_IPSUM:chartwells-h0-d0",
+						"text": null,
 						"tags": [
 							"ops"
 						]
@@ -1481,7 +1481,7 @@
 				"details": [
 					{
 						"id": "choir-tours-h0-d0",
-						"text": "LOREM_IPSUM:choir-tours-h0-d0"
+						"text": null
 					}
 				]
 			}
@@ -1501,7 +1501,7 @@
 				"details": [
 					{
 						"id": "drama-club-simpson-h0-d0",
-						"text": "LOREM_IPSUM:drama-club-simpson-h0-d0"
+						"text": null
 					}
 				]
 			}
@@ -1521,7 +1521,7 @@
 				"details": [
 					{
 						"id": "taming-of-the-shrew-h0-d0",
-						"text": "Role as Petruchio; video: https://www.youtube.com/playlist?list=PLF38A98137436629F"
+						"text": null
 					}
 				]
 			}
@@ -1541,7 +1541,7 @@
 				"details": [
 					{
 						"id": "john-his-story-h0-d0",
-						"text": "Roles as John and Jesus; video: https://www.youtube.com/playlist?list=PL02749288672392F2"
+						"text": null
 					}
 				]
 			}
@@ -1575,7 +1575,7 @@
 				"details": [
 					{
 						"id": "high-school-choir-h0-d0",
-						"text": "LOREM_IPSUM:high-school-choir-h0-d0"
+						"text": null
 					}
 				]
 			}

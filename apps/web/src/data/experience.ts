@@ -12,12 +12,15 @@ import {
  *   `professionalExperience` — do not hardcode duplicate job bullets in the CV.
  * - Verbosity target = full CV: expanding+selecting every node then printing
  *   should match `/cv`. Prefer CV-length **detail** text; keep **summary** thin.
+ * - Unenriched detail text is JSON `null`. Missing/null details: show the
+ *   summary only — no expand control, no empty detail panel.
  * - Thin ‖ rich on every highlight: collapsed homepage and `/for` show the
  *   `summary` only, normal weight. Expanded keeps that summary bold, then rich
  *   `details`, as one inline paragraph. Print uses rich details. Filling a
  *   leaf means writing rich detail — do not erase the thin summary.
- * - Tags belong only on leaves (detail nodes; or a role/highlight with no
- *   children). `normalizeRolesLeafTags` pushes any leftover branch tags down.
+ * - Tags belong only on leaves (detail nodes, including null-text leaves; or
+ *   a role/highlight with no children). `normalizeRolesLeafTags` pushes any
+ *   leftover branch tags down.
  * - Source notes / long-form memory: `linkedin-recommendations/additional-details.txt`
  *   (fold into highlights JSON; do not leave truth only in that file).
  * - Skill groups for `/cv` derive from software professional tags here +
@@ -84,8 +87,10 @@ export const cvAdditionalExperienceRoles = professionalExperience.filter(
 
 export {
 	filterPreExpandWithoutLorem,
+	highlightDetailTexts,
 	highlightDisplayParagraph,
 	highlightEffectiveTags,
+	highlightHasExpandableDetail,
 	highlightHasLorem,
 	highlightMatchesSkillSet,
 	isLoremIpsum,

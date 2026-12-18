@@ -2,19 +2,38 @@
 
 import { useState } from 'react';
 import { CaretDownIcon } from '../../icons/CaretDownIcon';
-import { isLoremIpsum } from '../../../data/experience';
+import {
+	highlightDetailTexts,
+	highlightHasExpandableDetail,
+	isLoremIpsum,
+} from '../../../data/experience';
 import type { ExperienceHighlightRowProps } from './proptype';
 
 export function ExperienceHighlightRow({
 	highlight,
 	defaultOpen,
 }: ExperienceHighlightRowProps) {
-	const [open, setOpen] = useState(defaultOpen);
-	const detailText = highlight.details
-		.map((detail) => detail.text.replace(/\s+/g, ' ').trim())
-		.filter((text) => text.length > 0)
-		.join(' ');
+	const canExpand = highlightHasExpandableDetail(highlight);
+	const [open, setOpen] = useState(defaultOpen && canExpand);
+	const detailText = highlightDetailTexts(highlight).join(' ');
 	const panelId = `${highlight.id}-detail`;
+
+	if(!canExpand) {
+		return (
+			<li className="list-none">
+				<p
+					className="
+						min-w-0
+						text-sm
+						leading-relaxed
+						text-asgreen-dark
+					"
+				>
+					{highlight.summary}
+				</p>
+			</li>
+		);
+	}
 
 	return (
 		<li className="list-none">

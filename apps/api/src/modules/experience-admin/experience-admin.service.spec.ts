@@ -25,6 +25,30 @@ describe('ExperienceAdminService leaf tags', () => {
 		])).not.toThrow();
 	});
 
+	it('accepts tags on a null-text detail leaf and on a highlight with no details', () => {
+		expect(() => service.assertLeafOnlyTags([
+			{
+				id: 'gogreen',
+				highlights: [
+					{
+						id: 'gogreen-h1',
+						details: [{ tags: ['ios'] }],
+					},
+				],
+			},
+			{
+				id: 'plain',
+				highlights: [
+					{
+						id: 'plain-h0',
+						tags: ['support'],
+						details: null,
+					},
+				],
+			},
+		])).not.toThrow();
+	});
+
 	it('rejects tags on a role or highlight branch', () => {
 		expect(() => service.assertLeafOnlyTags([
 			{

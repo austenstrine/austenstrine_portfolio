@@ -1,6 +1,9 @@
 'use client';
 
-import { highlightHasLorem } from '../../../data/experience';
+import {
+	highlightHasExpandableDetail,
+	highlightHasLorem,
+} from '../../../data/experience';
 import { useHomepageTailor } from '../../../lib/homepage-tailor';
 import { SOFT_HERO_WASH_BG_CLASS } from '../softHeroWash';
 import { ExperienceHighlightRow } from './ExperienceHighlightRow';
@@ -97,6 +100,7 @@ export function ExperienceRoleCard({
 							<ExperienceHighlightRow
 								defaultOpen={
 									preExpand.has(highlight.id)
+									&& highlightHasExpandableDetail(highlight)
 									&& !highlightHasLorem(highlight)
 								}
 								highlight={highlight}

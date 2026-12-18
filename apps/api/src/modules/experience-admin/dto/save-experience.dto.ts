@@ -7,6 +7,7 @@ import {
 	IsOptional,
 	IsString,
 	Matches,
+	ValidateIf,
 	ValidateNested,
 } from 'class-validator';
 
@@ -24,8 +25,10 @@ class ExperienceDetailDto {
 	@IsString()
 	id!: string;
 
+	@IsOptional()
+	@ValidateIf((_, value) => value !== null)
 	@IsString()
-	text!: string;
+	text?: string | null;
 
 	@IsOptional()
 	@IsArray()
@@ -40,10 +43,12 @@ class ExperienceHighlightDto {
 	@IsString()
 	summary!: string;
 
+	@IsOptional()
+	@ValidateIf((_, value) => value !== null)
 	@IsArray()
 	@ValidateNested({ each: true })
 	@Type(() => ExperienceDetailDto)
-	details!: ExperienceDetailDto[];
+	details?: ExperienceDetailDto[] | null;
 
 	@IsOptional()
 	@IsArray()

@@ -11,7 +11,8 @@
  * - Skill groups: derived from experience skill tags (`experience/skill-tags.json`
  *   via `experience-skills.ts`) — do not hardcode a parallel skill list here.
  * - Verbosity: CV-complete rich **details**; keep highlight **summaries** thin
- *   (collapsed). Fill lorem details from CV / `additional-details.txt`.
+ *   (collapsed). Unenriched detail text is `null`; fill from CV /
+ *   `additional-details.txt` when a real expansion exists.
  */
 
 import { cvPrimaryExperienceRoles } from './experience';
