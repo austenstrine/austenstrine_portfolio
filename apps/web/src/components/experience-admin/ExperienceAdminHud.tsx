@@ -100,10 +100,12 @@ function slugFieldError(
 }
 
 function parseIdList(raw: string): string[] {
-	return raw
+	return (
+		raw
 		.split(',')
 		.map((part) => part.trim())
-		.filter(Boolean);
+		.filter(Boolean)
+	);
 }
 
 function cloneRoles(): RoleDraft[] {

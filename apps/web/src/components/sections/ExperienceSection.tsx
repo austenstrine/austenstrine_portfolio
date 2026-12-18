@@ -60,12 +60,10 @@ function matchesKindInclude(
 ) {
 	return selected.includes(kind);
 }
-
-function DateConnector({
-	range,
-}: {
+type DateConnectorRangeProps = {
 	range: string;
-}) {
+};
+function DateConnector({ range }: DateConnectorRangeProps) {
 	return (
 		<div
 			className="
@@ -147,17 +145,18 @@ function DateConnectorTail() {
 	);
 }
 
+type PeekToggleProps = {
+	expanded: boolean;
+	onClick: () => void;
+	range: string;
+	title: string;
+};
 function PeekToggle({
 	expanded,
 	onClick,
 	range,
 	title,
-}: {
-	expanded: boolean;
-	onClick: () => void;
-	range: string;
-	title: string;
-}) {
+}: PeekToggleProps) {
 	return (
 		<button
 			aria-expanded={expanded}
