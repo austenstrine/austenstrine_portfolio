@@ -9,6 +9,8 @@ import {
 	type ReactNode,
 } from 'react';
 import { professionalExperience } from '../../data/experience';
+import { CloseIcon } from '../icons/CloseIcon';
+import { PlusIcon } from '../icons/PlusIcon';
 import {
 	SKILL_CATEGORIES,
 	SKILL_TAG_DEFS,
@@ -180,6 +182,51 @@ function findHighlight(
 	return role.highlights.find((h) => h.id === highlightId) ?? null;
 }
 
+function usedNodeIds(roles: RoleDraft[]): Set<string> {
+	const used = new Set<string>();
+	for(const role of roles) {
+		used.add(role.id);
+		for(const highlight of role.highlights) {
+			used.add(highlight.id);
+			for(const detail of highlight.details ?? []) {
+				used.add(detail.id);
+			}
+		}
+	}
+	return used;
+}
+
+function nextUniqueId(preferred: string, used: Set<string>): string {
+	if(!used.has(preferred)) {
+		return preferred;
+	}
+	let n = 1;
+	while(used.has(`${preferred}-${n}`)) {
+		n += 1;
+	}
+	return `${preferred}-${n}`;
+}
+
+function withLeafTags(roles: RoleDraft[]): RoleDraft[] {
+	return normalizeRolesLeafTags(roles) as RoleDraft[];
+}
+
+function menuNodeLabel(
+	title: string | null | undefined,
+	text: string | null | undefined,
+	emptyLabel: string,
+): string {
+	const titled = (title ?? '').replace(/\s+/g, ' ').trim();
+	if(titled.length > 0) {
+		return titled;
+	}
+	const body = (text ?? '').replace(/\s+/g, ' ').trim();
+	if(body.length > 0) {
+		return body;
+	}
+	return emptyLabel;
+}
+
 const paneShellStyle: CSSProperties = {
 	position: 'fixed',
 	zIndex: 80,
@@ -242,6 +289,231 @@ function HudButton({
 	);
 }
 
+function HudAddButton({
+	label,
+	onClick,
+}: {
+	label: string;
+	onClick: () => void;
+}) {
+	return (
+		<button
+			type="button"
+			aria-label={label}
+			title={label}
+			onClick={(event) => {
+				event.preventDefault();
+				event.stopPropagation();
+				onClick();
+			}}
+			style={{
+				display: 'inline-flex',
+				alignItems: 'center',
+				justifyContent: 'center',
+				flex: '0 0 auto',
+				width: 22,
+				height: 22,
+				padding: 0,
+				borderRadius: 999,
+				border: '1px solid #64748b',
+				background: '#1b263b',
+				color: '#257257',
+				cursor: 'pointer',
+			}}
+		>
+			<PlusIcon className="h-3.5 w-3.5" />
+		</button>
+	);
+}
+
+function tagMatchesQuery(
+	tag: { id: string; label: string },
+	query: string,
+): boolean {
+	const q = query.trim().toLowerCase();
+	if(q.length === 0) {
+		return false;
+	}
+	return (
+		tag.id.toLowerCase().includes(q)
+		|| tag.label.toLowerCase().includes(q)
+	);
+}
+
+function HudTagEditor({
+	tags,
+	catalog,
+	draft,
+	onDraftChange,
+	onChange,
+	inputRef,
+}: {
+	tags: string[];
+	catalog: Array<{ id: string; label: string }>;
+	draft: string;
+	onDraftChange: (value: string) => void;
+	onChange: (next: string[] | undefined) => void;
+	inputRef?: (node: HTMLInputElement | null) => void;
+}) {
+	const taken = new Set(tags);
+	const suggestions = catalog
+		.filter((tag) => !taken.has(tag.id) && tagMatchesQuery(tag, draft))
+		.slice(0, 8);
+
+	const commit = (raw: string) => {
+		const id = raw.trim();
+		if(id.length === 0 || taken.has(id)) {
+			onDraftChange('');
+			return;
+		}
+		onChange([...tags, id]);
+		onDraftChange('');
+	};
+
+	return (
+		<div style={{ display: 'grid', gap: 8 }}>
+			<ul
+				style={{
+					listStyle: 'none',
+					margin: 0,
+					padding: 0,
+					display: 'flex',
+					flexWrap: 'wrap',
+					gap: 6,
+				}}
+			>
+				{tags.map((tag) => (
+					<li
+						key={tag}
+						style={{
+							display: 'inline-flex',
+							alignItems: 'center',
+							gap: 4,
+							border: '1px solid #64748b',
+							borderRadius: 999,
+							background: '#1b263b',
+							padding: '2px 4px 2px 8px',
+						}}
+					>
+						<span>
+							{tag}
+						</span>
+						<button
+							type="button"
+							aria-label={`Remove ${tag}`}
+							onClick={() => {
+								const next = tags.filter((row) => row !== tag);
+								onChange(next.length > 0 ? next : undefined);
+							}}
+							style={{
+								display: 'inline-flex',
+								alignItems: 'center',
+								justifyContent: 'center',
+								width: 18,
+								height: 18,
+								padding: 0,
+								border: 'none',
+								borderRadius: 999,
+								background: 'transparent',
+								color: '#e8eef5',
+								cursor: 'pointer',
+							}}
+						>
+							<CloseIcon className="h-3 w-3" />
+						</button>
+					</li>
+				))}
+			</ul>
+			<input
+				ref={inputRef}
+				style={fieldStyle}
+				value={draft}
+				onChange={(e) => onDraftChange(e.target.value)}
+				onKeyDown={(e) => {
+					if(e.key === 'Enter') {
+						e.preventDefault();
+						const typed = draft.trim();
+						const exact = catalog.find((tag) => (
+							tag.id === typed
+							|| tag.label.toLowerCase() === typed.toLowerCase()
+						));
+						commit(exact?.id ?? typed);
+					}
+				}}
+			/>
+			<div>
+				<HudAddButton
+					label="Add tag"
+					onClick={() => {
+						const typed = draft.trim();
+						const exact = catalog.find((tag) => (
+							tag.id === typed
+							|| tag.label.toLowerCase() === typed.toLowerCase()
+						));
+						commit(exact?.id ?? typed);
+					}}
+				/>
+			</div>
+			{suggestions.length > 0
+				? (
+					<ul
+						style={{
+							listStyle: 'none',
+							margin: 0,
+							padding: 0,
+							display: 'grid',
+							gap: 2,
+						}}
+					>
+						{suggestions.map((tag) => (
+							<li key={tag.id}>
+								<button
+									type="button"
+									onClick={() => commit(tag.id)}
+									style={treeBtnStyle(false)}
+								>
+									{tag.id === tag.label
+										? tag.id
+										: `${tag.id} · ${tag.label}`}
+								</button>
+							</li>
+						))}
+					</ul>
+				)
+				: null}
+		</div>
+	);
+}
+
+function HudListHead({
+	label,
+	addLabel,
+	onAdd,
+}: {
+	label: string;
+	addLabel: string;
+	onAdd: () => void;
+}) {
+	return (
+		<div
+			style={{
+				display: 'flex',
+				alignItems: 'center',
+				gap: 6,
+				marginBottom: 4,
+			}}
+		>
+			<span style={{ flex: 1, opacity: 0.8 }}>
+				{label}
+			</span>
+			<HudAddButton
+				label={addLabel}
+				onClick={onAdd}
+			/>
+		</div>
+	);
+}
+
 export function ExperienceAdminHud() {
 	const [editMode, setEditMode] = useState(false);
 	const [clickthrough, setClickthrough] = useState(false);
@@ -255,6 +527,8 @@ export function ExperienceAdminHud() {
 	);
 	const [newSlugDraft, setNewSlugDraft] = useState('');
 	const [slugError, setSlugError] = useState<string | null>(null);
+	const [tagDraft, setTagDraft] = useState('');
+	const [skillTagDraft, setSkillTagDraft] = useState('');
 	const [dirty, setDirty] = useState(false);
 	const [narrow, setNarrow] = useState(false);
 	const [selection, setSelection] = useState<Selection | null>(null);
@@ -470,6 +744,10 @@ export function ExperienceAdminHud() {
 			otpRef.current?.focus();
 		}
 	}, [editMode, showLogin, loginStep]);
+
+	useEffect(() => {
+		setTagDraft('');
+	}, [selection]);
 
 	useEffect(() => {
 		if(!showPanes || !selection) {
@@ -706,6 +984,103 @@ export function ExperienceAdminHud() {
 		}));
 	};
 
+	const addRole = () => {
+		const id = nextUniqueId('role', usedNodeIds(roles));
+		const next: RoleDraft = {
+			id,
+			kind: 'software',
+			category: 'professional',
+			title: '',
+			organization: '',
+			highlights: [],
+		};
+		markDirty();
+		setRoles((prev) => [...prev, next]);
+		setSelection({ kind: 'role', roleId: id });
+		setSaveState('Unsaved');
+	};
+
+	const addHighlight = (roleId: string) => {
+		const role = findRole(roles, roleId);
+		if(!role) {
+			return;
+		}
+		const used = usedNodeIds(roles);
+		const highlightId = nextUniqueId(
+			`${roleId}-h${role.highlights.length}`,
+			used,
+		);
+		used.add(highlightId);
+		const detailId = nextUniqueId(`${highlightId}-d0`, used);
+		const highlight: HighlightDraft = {
+			id: highlightId,
+			summary: '',
+			details: [
+				{
+					id: detailId,
+					text: null,
+				},
+			],
+		};
+		markDirty();
+		setRoles((prev) => withLeafTags(prev.map((row) => (
+			row.id === roleId
+				? {
+					...row,
+					highlights: [...row.highlights, highlight],
+				}
+				: row
+		))));
+		setSelection({
+			kind: 'highlight',
+			roleId,
+			highlightId,
+		});
+		setSaveState('Unsaved');
+	};
+
+	const addDetail = (roleId: string, highlightId: string) => {
+		const highlight = findHighlight(roles, roleId, highlightId);
+		if(!highlight) {
+			return;
+		}
+		const details = highlight.details ?? [];
+		const detailId = nextUniqueId(
+			`${highlightId}-d${details.length}`,
+			usedNodeIds(roles),
+		);
+		markDirty();
+		setRoles((prev) => withLeafTags(prev.map((role) => {
+			if(role.id !== roleId) {
+				return role;
+			}
+			return {
+				...role,
+				highlights: role.highlights.map((row) => (
+					row.id === highlightId
+						? {
+							...row,
+							details: [
+								...(row.details ?? []),
+								{
+									id: detailId,
+									text: null,
+								},
+							],
+						}
+						: row
+				)),
+			};
+		})));
+		setSelection({
+			kind: 'tags',
+			roleId,
+			highlightId,
+			detailId,
+		});
+		setSaveState('Unsaved');
+	};
+
 	const skillIdOptions = skillTags.tags.map((tag) => tag.id);
 	const highlightIdOptions = allHighlightIds(roles);
 
@@ -843,46 +1218,41 @@ export function ExperienceAdminHud() {
 			: highlight
 				? (highlight.tags ?? [])
 				: (role?.tags ?? []);
-		const joined = current.join(', ');
+		const writeTags = (tags: string[] | undefined) => {
+			if(selection.highlightId && highlight) {
+				if(highlightDetails.length === 0) {
+					updateHighlight(
+						selection.roleId,
+						selection.highlightId,
+						{ tags },
+					);
+					return;
+				}
+				const detailId = selection.detailId
+					?? highlightDetails[0]?.id;
+				updateHighlight(selection.roleId, selection.highlightId, {
+					tags: undefined,
+					details: highlightDetails.map((row) => (
+						row.id === detailId
+							? { ...row, tags }
+							: row
+					)),
+				});
+				return;
+			}
+			if(role && role.highlights.length === 0) {
+				updateRole(selection.roleId, { tags });
+			}
+		};
 		editor = (
-			<label style={labelStyle}>
-				tags (comma-separated ids)
-				<input
-					style={fieldStyle}
-					value={joined}
-					onChange={(e) => {
-						const next = e.target.value
-							.split(',')
-							.map((part) => part.trim())
-							.filter(Boolean);
-						const tags = next.length > 0 ? next : undefined;
-						if(selection.highlightId && highlight) {
-							if(highlightDetails.length === 0) {
-								updateHighlight(
-									selection.roleId,
-									selection.highlightId,
-									{ tags },
-								);
-								return;
-							}
-							const detailId = selection.detailId
-								?? highlightDetails[0]?.id;
-							updateHighlight(selection.roleId, selection.highlightId, {
-								tags: undefined,
-								details: highlightDetails.map((row) => (
-									row.id === detailId
-										? { ...row, tags }
-										: row
-								)),
-							});
-							return;
-						}
-						if(role && role.highlights.length === 0) {
-							updateRole(selection.roleId, { tags });
-						}
-					}}
-				/>
-			</label>
+			<HudTagEditor
+				tags={[...current]}
+				catalog={skillTags.tags}
+				draft={tagDraft}
+				onDraftChange={setTagDraft}
+				onChange={writeTags}
+				inputRef={setEditorFirstRef}
+			/>
 		);
 	}
 	else if(selection?.kind === 'thin') {
@@ -1295,13 +1665,26 @@ export function ExperienceAdminHud() {
 						</p>
 					)
 					: null}
+				<HudListHead
+					label="roles"
+					addLabel="Add role"
+					onAdd={addRole}
+				/>
 				<ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
 					{roles.map((role) => (
 						<li
 							key={role.id}
 							style={{ marginBottom: 6 }}
 						>
-							<details>
+							<details
+								open={
+									selection != null
+									&& 'roleId' in selection
+									&& selection.roleId === role.id
+										? true
+										: undefined
+								}
+							>
 								<summary
 									style={{
 										...treeBtnStyle(
@@ -1317,92 +1700,153 @@ export function ExperienceAdminHud() {
 										}
 									}}
 								>
-									{role.id}
+									{menuNodeLabel(role.title, null, role.id)}
 								</summary>
-								<ul style={{ listStyle: 'none', margin: '4px 0 0', paddingLeft: 10 }}>
-									{role.highlights.map((highlight, index) => (
-										<li
-											key={highlight.id}
-											style={{ marginBottom: 4 }}
-										>
-											<details>
-												<summary
-													style={{
-														...treeBtnStyle(
-															selection?.kind === 'highlight'
-															&& selection.highlightId === highlight.id,
-														),
-														cursor: 'pointer',
-														listStyle: 'none',
-													}}
-													onClick={() => setSelection({
-														kind: 'highlight',
-														roleId: role.id,
-														highlightId: highlight.id,
-													})}
+								<div style={{ paddingLeft: 10, marginTop: 4 }}>
+									<HudListHead
+										label="highlights"
+										addLabel="Add highlight"
+										onAdd={() => addHighlight(role.id)}
+									/>
+									<ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+										{role.highlights.map((highlight, index) => (
+											<li
+												key={highlight.id}
+												style={{ marginBottom: 4 }}
+											>
+												<details
+													open={
+														selection != null
+														&& 'highlightId' in selection
+														&& selection.highlightId === highlight.id
+															? true
+															: undefined
+													}
 												>
-													{`h${index}`}
-												</summary>
-												<ul style={{ listStyle: 'none', margin: '2px 0 0', paddingLeft: 10 }}>
-													{(
-														[
-															['tags', 'tags'],
-															['thin', 'thin'],
-															['rich', 'rich'],
-														] as const
-													).map(([kind, label]) => (
-														<li key={kind}>
-															<button
-																type="button"
-																onClick={() => setSelection(
-																	kind === 'tags'
-																		? {
+													<summary
+														style={{
+															...treeBtnStyle(
+																selection?.kind === 'highlight'
+																&& selection.highlightId === highlight.id,
+															),
+															cursor: 'pointer',
+															listStyle: 'none',
+														}}
+														onClick={() => setSelection({
+															kind: 'highlight',
+															roleId: role.id,
+															highlightId: highlight.id,
+														})}
+													>
+														{menuNodeLabel(
+															null,
+															highlight.summary,
+															`h${index}`,
+														)}
+													</summary>
+													<div style={{ paddingLeft: 10, marginTop: 2 }}>
+														<HudListHead
+															label="details"
+															addLabel="Add detail"
+															onAdd={() => addDetail(role.id, highlight.id)}
+														/>
+														<ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+															{(highlight.details ?? []).map((detail, detailIndex) => (
+																<li key={detail.id}>
+																	<button
+																		type="button"
+																		onClick={() => setSelection({
 																			kind: 'tags',
 																			roleId: role.id,
 																			highlightId: highlight.id,
-																			detailId: highlight.details?.[0]?.id,
-																		}
-																		: {
-																			kind,
-																			roleId: role.id,
-																			highlightId: highlight.id,
-																		},
-																)}
-																style={treeBtnStyle(
-																	selection?.kind === kind
-																	&& 'highlightId' in selection
-																	&& selection.highlightId === highlight.id,
-																)}
-															>
-																{label}
-															</button>
-														</li>
-													))}
-												</ul>
-											</details>
-										</li>
-									))}
-									{role.highlights.length === 0
-										? (
-											<li>
-												<button
-													type="button"
-													onClick={() => setSelection({
-														kind: 'tags',
-														roleId: role.id,
-													})}
-													style={treeBtnStyle(
-														selection?.kind === 'tags'
-														&& selection.roleId === role.id
-														&& !selection.highlightId,
-													)}
-												>
-													tags
-												</button>
+																			detailId: detail.id,
+																		})}
+																		style={treeBtnStyle(
+																			selection?.kind === 'tags'
+																			&& selection.highlightId === highlight.id
+																			&& selection.detailId === detail.id,
+																		)}
+																	>
+																		{menuNodeLabel(
+																			null,
+																			detail.text,
+																			`d${detailIndex}`,
+																		)}
+																	</button>
+																</li>
+															))}
+															{(
+																[
+																	['tags', 'tags'],
+																	['thin', 'thin'],
+																	['rich', 'rich'],
+																] as const
+															).map(([kind, label]) => (
+																<li key={kind}>
+																	<button
+																		type="button"
+																		onClick={() => setSelection(
+																			kind === 'tags'
+																				? {
+																					kind: 'tags',
+																					roleId: role.id,
+																					highlightId: highlight.id,
+																					detailId: highlight.details?.[0]?.id,
+																				}
+																				: {
+																					kind,
+																					roleId: role.id,
+																					highlightId: highlight.id,
+																				},
+																		)}
+																		style={treeBtnStyle(
+																			kind === 'tags'
+																				? (
+																					selection?.kind === 'tags'
+																					&& selection.highlightId === highlight.id
+																					&& (
+																						!selection.detailId
+																						|| selection.detailId === highlight.details?.[0]?.id
+																					)
+																				)
+																				: (
+																					selection?.kind === kind
+																					&& 'highlightId' in selection
+																					&& selection.highlightId === highlight.id
+																				),
+																		)}
+																	>
+																		{label}
+																	</button>
+																</li>
+															))}
+														</ul>
+													</div>
+												</details>
 											</li>
-										)
-										: null}
-								</ul>
+										))}
+										{role.highlights.length === 0
+											? (
+												<li>
+													<button
+														type="button"
+														onClick={() => setSelection({
+															kind: 'tags',
+															roleId: role.id,
+														})}
+														style={treeBtnStyle(
+															selection?.kind === 'tags'
+															&& selection.roleId === role.id
+															&& !selection.highlightId,
+														)}
+													>
+														tags
+													</button>
+												</li>
+											)
+											: null}
+									</ul>
+								</div>
 							</details>
 						</li>
 					))}
@@ -1411,27 +1855,34 @@ export function ExperienceAdminHud() {
 					<summary style={{ cursor: 'pointer' }}>
 						skill-tags.json
 					</summary>
-					<textarea
-						style={{ ...fieldStyle, minHeight: 100, marginTop: 6 }}
-						value={JSON.stringify(skillTags, null, '\t')}
-						onChange={(e) => {
-							try {
-								const parsed = JSON.parse(e.target.value) as ReturnType<
-									typeof cloneSkillTags
-								>;
-								if(
-									Array.isArray(parsed.categories)
-									&& Array.isArray(parsed.tags)
-								) {
-									markDirty();
-									setSkillTags(parsed);
-								}
-							}
-							catch {
-								// keep typing until valid JSON
-							}
-						}}
-					/>
+					<div style={{ marginTop: 6 }}>
+						<HudTagEditor
+							tags={skillTags.tags.map((tag) => tag.id)}
+							catalog={skillTags.tags}
+							draft={skillTagDraft}
+							onDraftChange={setSkillTagDraft}
+							onChange={(next) => {
+								markDirty();
+								const ids = next ?? [];
+								const byId = new Map(
+									skillTags.tags.map((tag) => [tag.id, tag]),
+								);
+								setSkillTags((prev) => ({
+									...prev,
+									tags: ids.map((id) => {
+										const existing = byId.get(id);
+										if(existing) {
+											return existing;
+										}
+										return {
+											id,
+											label: id,
+										};
+									}),
+								}));
+							}}
+						/>
+					</div>
 				</details>
 				<details
 					style={{ marginTop: 10 }}
@@ -1527,5 +1978,8 @@ function treeBtnStyle(active: boolean): CSSProperties {
 		padding: '2px 4px',
 		cursor: 'pointer',
 		font: 'inherit',
+		whiteSpace: 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
 	};
 }

@@ -49,6 +49,29 @@ describe('ExperienceAdminService leaf tags', () => {
 		])).not.toThrow();
 	});
 
+	it('accepts a newly added leaf role, with or without tags', () => {
+		expect(() => service.assertLeafOnlyTags([
+			{
+				id: 'lumber',
+				highlights: [
+					{
+						id: 'lumber-h0',
+						details: [{ tags: ['nestjs'] }],
+					},
+				],
+			},
+			{
+				id: 'role',
+				highlights: [],
+			},
+			{
+				id: 'role-1',
+				tags: ['support'],
+				highlights: [],
+			},
+		])).not.toThrow();
+	});
+
 	it('rejects tags on a role or highlight branch', () => {
 		expect(() => service.assertLeafOnlyTags([
 			{
@@ -76,4 +99,20 @@ describe('ExperienceAdminService leaf tags', () => {
 			},
 		])).toThrow(/Tags belong only on leaves/);
 	});
+
+	it('rejects tags left on a role after it gains a highlight', () => {
+		expect(() => service.assertLeafOnlyTags([
+			{
+				id: 'role',
+				tags: ['support'],
+				highlights: [
+					{
+						id: 'role-h0',
+						details: [{}],
+					},
+				],
+			},
+		])).toThrow(/Tags belong only on leaves/);
+	});
 });
+
