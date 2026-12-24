@@ -79,6 +79,9 @@ export function ExperienceHighlightRow({
 								? 'font-bold'
 								: undefined
 						}
+						style={{
+							letterSpacing: open ? undefined : '0.02323em',
+						}}
 					>
 						{highlight.summary}
 					</span>
