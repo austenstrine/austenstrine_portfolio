@@ -17,49 +17,76 @@ type EditorBridgeState = {
 	selection: ExperienceEditorSelection | null;
 };
 
-let state: EditorBridgeState = {
-	editMode: false,
-	selection: null,
+type BridgeStore = {
+	state: EditorBridgeState;
+	listeners: Set<() => void>;
+	selectListeners: Set<(selection: ExperienceEditorSelection) => void>;
 };
 
-const listeners = new Set<() => void>();
-const selectListeners = new Set<(selection: ExperienceEditorSelection) => void>();
+const FALLBACK_STORE: BridgeStore = {
+	state: {
+		editMode: false,
+		selection: null,
+	},
+	listeners: new Set(),
+	selectListeners: new Set(),
+};
+
+function bridgeStore(): BridgeStore {
+	if(typeof window === 'undefined') {
+		return FALLBACK_STORE;
+	}
+	const host = window as Window & {
+		__experienceEditorBridge?: BridgeStore;
+	};
+	if(!host.__experienceEditorBridge) {
+		host.__experienceEditorBridge = {
+			state: {
+				editMode: false,
+				selection: null,
+			},
+			listeners: new Set(),
+			selectListeners: new Set(),
+		};
+	}
+	return host.__experienceEditorBridge;
+}
 
 function emit() {
-	for(const listener of listeners) {
+	for(const listener of bridgeStore().listeners) {
 		listener();
 	}
 }
 
 export function publishExperienceEditorState(next: EditorBridgeState) {
-	state = next;
+	bridgeStore().state = next;
 	emit();
 }
 
 export function subscribeExperienceEditor(listener: () => void) {
-	listeners.add(listener);
+	bridgeStore().listeners.add(listener);
 	return () => {
-		listeners.delete(listener);
+		bridgeStore().listeners.delete(listener);
 	};
 }
 
 export function getExperienceEditorState() {
-	return state;
+	return bridgeStore().state;
 }
 
 export function subscribeExperienceEditorSelect(
 	listener: (selection: ExperienceEditorSelection) => void,
 ) {
-	selectListeners.add(listener);
+	bridgeStore().selectListeners.add(listener);
 	return () => {
-		selectListeners.delete(listener);
+		bridgeStore().selectListeners.delete(listener);
 	};
 }
 
 export function requestExperienceEditorSelect(
 	selection: ExperienceEditorSelection,
 ) {
-	for(const listener of selectListeners) {
+	for(const listener of bridgeStore().selectListeners) {
 		listener(selection);
 	}
 }
