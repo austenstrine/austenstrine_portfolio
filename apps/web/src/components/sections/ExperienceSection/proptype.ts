@@ -7,12 +7,14 @@ import type {
 
 export type DateConnectorRangeProps = {
 	range: string;
+	roleId: string;
 };
 
 export type PeekToggleProps = {
 	expanded: boolean;
 	onClick: () => void;
 	range: string;
+	roleId: string;
 	title: string;
 };
 

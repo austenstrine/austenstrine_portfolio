@@ -1,5 +1,6 @@
 'use client';
 
+import type { MouseEvent } from 'react';
 import {
 	highlightHasExpandableDetail,
 	highlightHasLorem,
@@ -25,6 +26,15 @@ export function ExperienceRoleCard({
 	const preExpand = new Set(preExpandHighlightIds);
 	const { editMode, selection } = useExperienceEditorBridge();
 	const roleSelected = editMode && selectionTouchesRole(selection, role.id);
+	const roleFieldsSelected = editMode
+		&& selection?.kind === 'role'
+		&& selection.roleId === role.id;
+	const selectRole = (event: MouseEvent) => {
+		handleExperienceEditorCtrlClick(event, {
+			kind: 'role',
+			roleId: role.id,
+		});
+	};
 
 	return (
 		<article
@@ -39,12 +49,7 @@ export function ExperienceRoleCard({
 				${experienceEditorSelectClass(roleSelected)}
 			`}
 			data-experience-role={role.id}
-			onClick={(event) => {
-				handleExperienceEditorCtrlClick(event, {
-					kind: 'role',
-					roleId: role.id,
-				});
-			}}
+			onClick={selectRole}
 		>
 			<div
 				className="
@@ -56,23 +61,31 @@ export function ExperienceRoleCard({
 				"
 			>
 				<h3
-					className="
+					className={`
 						min-w-0
+						rounded-sm
 						text-lg
 						font-semibold
 						text-ink
-					"
+						${experienceEditorSelectClass(roleFieldsSelected)}
+					`}
+					data-experience-title={role.id}
+					onClick={selectRole}
 				>
 					{role.title}
 				</h3>
 				{duration
 					? (
 						<p
-							className="
+							className={`
 								shrink-0
+								rounded-sm
 								text-sm
 								text-asgreen
-							"
+								${experienceEditorSelectClass(roleFieldsSelected)}
+							`}
+							data-experience-duration={role.id}
+							onClick={selectRole}
 						>
 							{duration}
 						</p>
@@ -80,25 +93,33 @@ export function ExperienceRoleCard({
 					: null}
 			</div>
 			<p
-				className="
+				className={`
 					mt-1
+					rounded-sm
 					text-sm
 					font-semibold
 					text-sky
-				"
+					${experienceEditorSelectClass(roleFieldsSelected)}
+				`}
+				data-experience-organization={role.id}
+				onClick={selectRole}
 			>
 				{role.organization}
 			</p>
 			{role.location
 				? (
 					<p
-						className="
+						className={`
+							rounded-sm
 							text-xs
 							font-medium
 							uppercase
 							tracking-wide
 							text-asgreen
-						"
+							${experienceEditorSelectClass(roleFieldsSelected)}
+						`}
+						data-experience-location={role.id}
+						onClick={selectRole}
 					>
 						{role.location}
 					</p>
