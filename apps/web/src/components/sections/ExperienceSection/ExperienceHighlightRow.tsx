@@ -42,7 +42,7 @@ export function ExperienceHighlightRow({
 		if(expandForEditor && canExpand) {
 			setOpen(true);
 		}
-	}, [expandForEditor, canExpand]);
+	}, [expandForEditor, canExpand, selection]);
 
 	if(!canExpand) {
 		return (
