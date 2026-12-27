@@ -1,20 +1,29 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { CdnImg } from '../CdnImg';
 import { NavigatePersistentArrow } from '../catalog/NavigatePersistentArrow';
 import { PILL_CTA_BASE_CLASS } from '../catalog/pillCta';
 import { useHomepageTailor } from '../../lib/homepage-tailor';
 import {
+	experienceEditorPageTailorSelection,
 	experienceEditorSelectClass,
+	experienceEditorTailorSelected,
 	handleExperienceEditorCtrlClick,
 	useExperienceEditorBridge,
 } from '../../lib/experience-editor-bridge';
 import { SITE_LOCATION_TAG } from '../../lib/site';
 
 export function HeroSection() {
+	const pathname = usePathname();
 	const { headline, blurb } = useHomepageTailor();
 	const { editMode, selection } = useExperienceEditorBridge();
-	const homepageSelected = editMode && selection?.kind === 'homepage';
+	const pageSelection = experienceEditorPageTailorSelection(pathname);
+	const homepageSelected = experienceEditorTailorSelected(
+		editMode,
+		selection,
+		pageSelection,
+	);
 
 	return (
 		<section
@@ -102,7 +111,7 @@ export function HeroSection() {
 							${experienceEditorSelectClass(homepageSelected)}
 						`}
 						onClick={(event) => {
-							handleExperienceEditorCtrlClick(event, { kind: 'homepage' });
+							handleExperienceEditorCtrlClick(event, pageSelection);
 						}}
 					>
 						{headline}
@@ -117,7 +126,7 @@ export function HeroSection() {
 							${experienceEditorSelectClass(homepageSelected)}
 						`}
 						onClick={(event) => {
-							handleExperienceEditorCtrlClick(event, { kind: 'homepage' });
+							handleExperienceEditorCtrlClick(event, pageSelection);
 						}}
 					>
 						{blurb}

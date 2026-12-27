@@ -99,9 +99,8 @@ export function useExperienceEditorBridge(): EditorBridgeState {
 	);
 }
 
-/** Soft inset cue. Static class so Tailwind keeps it. */
-export const EXPERIENCE_EDITOR_SELECT_CLASS =
-	'shadow-[inset_0_0_0_999px_rgba(56,126,184,0.18)]';
+/** Soft inset cue. Class lives in globals.css (Tailwind does not scan src/lib). */
+export const EXPERIENCE_EDITOR_SELECT_CLASS = 'experience-editor-select';
 
 export function experienceEditorSelectClass(active: boolean) {
 	return active ? EXPERIENCE_EDITOR_SELECT_CLASS : '';
@@ -154,4 +153,34 @@ export function handleExperienceEditorCtrlClick(
 	event.stopPropagation();
 	requestExperienceEditorSelect(selection);
 	return true;
+}
+
+export function experienceEditorPageTailorSelection(
+	pathname: string | null,
+): ExperienceEditorSelection {
+	if(pathname?.startsWith('/for/')) {
+		const key = decodeURIComponent(
+			pathname.slice('/for/'.length).split('/')[0] ?? '',
+		);
+		if(key) {
+			return { kind: 'for-target', key };
+		}
+	}
+	return { kind: 'homepage' };
+}
+
+export function experienceEditorTailorSelected(
+	editMode: boolean,
+	selection: ExperienceEditorSelection | null,
+	pageSelection: ExperienceEditorSelection,
+) {
+	if(!editMode || !selection) {
+		return false;
+	}
+	if(pageSelection.kind === 'homepage') {
+		return selection.kind === 'homepage';
+	}
+	return selection.kind === 'for-target'
+		&& pageSelection.kind === 'for-target'
+		&& selection.key === pageSelection.key;
 }
