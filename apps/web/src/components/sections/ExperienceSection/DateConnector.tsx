@@ -1,6 +1,21 @@
+'use client';
+
+import {
+	experienceEditorSelectClass,
+	handleExperienceEditorCtrlClick,
+	useExperienceEditorBridge,
+} from '../../../lib/experience-editor-bridge';
 import type { DateConnectorRangeProps } from './proptype';
 
-export function DateConnector({ range }: DateConnectorRangeProps) {
+export function DateConnector({
+	range,
+	roleId,
+}: DateConnectorRangeProps) {
+	const { editMode, selection } = useExperienceEditorBridge();
+	const datesSelected = editMode
+		&& selection?.kind === 'role'
+		&& selection.roleId === roleId;
+
 	return (
 		<div
 			className="
@@ -18,14 +33,23 @@ export function DateConnector({ range }: DateConnectorRangeProps) {
 				"
 			>
 				<p
-					className="
+					className={`
 						col-start-1
+						rounded-sm
 						pl-2
 						pr-2
 						text-sm
 						leading-none
 						text-slate-500
-					"
+						${experienceEditorSelectClass(datesSelected)}
+					`}
+					data-experience-dates={roleId}
+					onClick={(event) => {
+						handleExperienceEditorCtrlClick(event, {
+							kind: 'role',
+							roleId,
+						});
+					}}
 				>
 					{range}
 				</p>

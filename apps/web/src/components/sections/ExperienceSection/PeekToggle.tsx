@@ -1,13 +1,24 @@
 'use client';
 
+import {
+	experienceEditorSelectClass,
+	handleExperienceEditorCtrlClick,
+	useExperienceEditorBridge,
+} from '../../../lib/experience-editor-bridge';
 import type { PeekToggleProps } from './proptype';
 
 export function PeekToggle({
 	expanded,
 	onClick,
 	range,
+	roleId,
 	title,
 }: PeekToggleProps) {
+	const { editMode, selection } = useExperienceEditorBridge();
+	const roleSelected = editMode
+		&& selection?.kind === 'role'
+		&& selection.roleId === roleId;
+
 	return (
 		<button
 			aria-expanded={expanded}
@@ -47,18 +58,29 @@ export function PeekToggle({
 						hover:text-slate-600
 					`
 			}
-			onClick={onClick}
+			onClick={(event) => {
+				if(handleExperienceEditorCtrlClick(event, {
+					kind: 'role',
+					roleId,
+				})) {
+					return;
+				}
+				onClick();
+			}}
 			type="button"
 		>
 			{expanded
 				? (
 					<>
 						<span
-							className="
+							className={`
 								col-start-1
+								rounded-sm
 								pl-2
 								pr-2
-							"
+								${experienceEditorSelectClass(roleSelected)}
+							`}
+							data-experience-dates={roleId}
 						>
 							{range}
 						</span>
@@ -75,13 +97,26 @@ export function PeekToggle({
 				)
 				: (
 					<>
-						<span className="font-medium">
+						<span
+							className={`
+								rounded-sm
+								font-medium
+								${experienceEditorSelectClass(roleSelected)}
+							`}
+							data-experience-title={roleId}
+						>
 							{title}
 						</span>
 						<span aria-hidden="true">
 							·
 						</span>
-						<span>
+						<span
+							className={`
+								rounded-sm
+								${experienceEditorSelectClass(roleSelected)}
+							`}
+							data-experience-dates={roleId}
+						>
 							{range}
 						</span>
 					</>

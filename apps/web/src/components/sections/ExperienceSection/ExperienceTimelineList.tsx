@@ -193,6 +193,7 @@ export function ExperienceTimelineList({
 										expanded={expanded}
 										onClick={() => togglePeek(role.id)}
 										range={dateRange || role.organization}
+										roleId={role.id}
 										title={role.title}
 									/>
 								)
@@ -210,6 +211,7 @@ export function ExperienceTimelineList({
 										? (
 											<DateConnector
 												range={dateRange}
+												roleId={role.id}
 											/>
 										)
 										: (
