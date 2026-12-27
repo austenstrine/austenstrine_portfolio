@@ -1,7 +1,15 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { skillGroupsForHomepage } from '../../data/for-targets';
 import type { SkillTag } from '../../data/experience-skills';
+import {
+	experienceEditorPageTailorSelection,
+	experienceEditorSelectClass,
+	experienceEditorTailorSelected,
+	handleExperienceEditorCtrlClick,
+	useExperienceEditorBridge,
+} from '../../lib/experience-editor-bridge';
 import { useExperienceLive } from '../../lib/use-experience-live';
 import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
@@ -12,10 +20,18 @@ export function SkillsSection({
 	skillSet: readonly SkillTag[];
 }) {
 	useExperienceLive();
+	const pathname = usePathname();
+	const { editMode, selection } = useExperienceEditorBridge();
+	const pageSelection = experienceEditorPageTailorSelection(pathname);
+	const skillsSelected = experienceEditorTailorSelected(
+		editMode,
+		selection,
+		pageSelection,
+	);
 	const groups = skillGroupsForHomepage(skillSet);
 	return (
 		<section
-			className="
+			className={`
 				rounded-none
 				border
 				border-slate-200
@@ -25,8 +41,13 @@ export function SkillsSection({
 				shadow-sm
 				sm:rounded-2xl
 				sm:p-8
-			"
+				${experienceEditorSelectClass(skillsSelected)}
+			`}
+			data-experience-skills=""
 			id="skills"
+			onClick={(event) => {
+				handleExperienceEditorCtrlClick(event, pageSelection);
+			}}
 		>
 			<h2
 				className="
