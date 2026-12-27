@@ -1,5 +1,8 @@
+'use client';
+
 import { skillGroupsForHomepage } from '../../data/for-targets';
 import type { SkillTag } from '../../data/experience-skills';
+import { useExperienceLive } from '../../lib/use-experience-live';
 import { SOFT_HERO_WASH_BG_CLASS } from './softHeroWash';
 
 /** Homepage `#skills`: all experience tags on `/`; `/for` uses that target's skillSet. */
@@ -8,6 +11,7 @@ export function SkillsSection({
 }: {
 	skillSet: readonly SkillTag[];
 }) {
+	useExperienceLive();
 	const groups = skillGroupsForHomepage(skillSet);
 	return (
 		<section

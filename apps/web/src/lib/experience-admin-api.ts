@@ -49,6 +49,20 @@ function errorMessageFromBody(body: unknown): string {
 	return rawMessage ?? 'Save failed.';
 }
 
+export async function fetchExperienceRolesJson(): Promise<unknown[]> {
+	const response = await fetch('/api/experience-roles', {
+		cache: 'no-store',
+	});
+	const body = await parseJson(response);
+	if(!response.ok) {
+		throw new AuthApiError(errorMessageFromBody(body), response.status);
+	}
+	if(!Array.isArray(body)) {
+		throw new AuthApiError('roles.json is not an array.', 500);
+	}
+	return body;
+}
+
 export async function fetchExperienceAdminStatus(): Promise<ExperienceAdminStatus> {
 	const response = await authedFetch('/experience-admin/status');
 	const body = await parseJson(response);

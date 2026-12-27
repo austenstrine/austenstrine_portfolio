@@ -8,7 +8,11 @@ import {
 	type FormEvent,
 	type ReactNode,
 } from 'react';
-import { professionalExperience } from '../../data/experience';
+import {
+	applyExperienceRoles,
+	professionalExperience,
+	type ExperienceRole,
+} from '../../data/experience';
 import { CloseIcon } from '../icons/CloseIcon';
 import { PlusIcon } from '../icons/PlusIcon';
 import {
@@ -33,6 +37,7 @@ import {
 } from '../../lib/auth-api';
 import {
 	fetchExperienceAdminStatus,
+	fetchExperienceRolesJson,
 	saveExperienceJson,
 } from '../../lib/experience-admin-api';
 
@@ -550,6 +555,8 @@ export function ExperienceAdminHud() {
 	const eTaps = useRef<number[]>([]);
 	const altTaps = useRef<number[]>([]);
 	const dirtyRef = useRef(false);
+	const reloadRolesRef = useRef<() => void>(() => {});
+	const reloadInFlight = useRef(false);
 	const loginEmailRef = useRef<HTMLInputElement | null>(null);
 	const otpRef = useRef<HTMLInputElement | null>(null);
 	const editorFirstRef = useRef<HTMLInputElement | null>(null);
@@ -649,6 +656,39 @@ export function ExperienceAdminHud() {
 		setDirty(true);
 	};
 
+	const reloadExperienceRoles = async () => {
+		if(reloadInFlight.current) {
+			return;
+		}
+		reloadInFlight.current = true;
+		try {
+			const fetched = await fetchExperienceRolesJson();
+			applyExperienceRoles(fetched as ExperienceRole[]);
+			const nextRoles = cloneRoles();
+			setRoles(nextRoles);
+			setSelection((prev) => {
+				if(!prev || !('roleId' in prev)) {
+					return prev;
+				}
+				return findRole(nextRoles, prev.roleId) ? prev : null;
+			});
+			setSaveState('Reloaded roles JSON');
+		}
+		catch(error) {
+			setSaveState(
+				error instanceof AuthApiError
+					? error.message
+					: 'Reload failed.',
+			);
+		}
+		finally {
+			reloadInFlight.current = false;
+		}
+	};
+	reloadRolesRef.current = () => {
+		void reloadExperienceRoles();
+	};
+
 	const openOrToggleEdit = () => {
 		setEditMode((prev) => {
 			const next = !prev;
@@ -702,13 +742,16 @@ export function ExperienceAdminHud() {
 				return;
 			}
 			if(event.key === 'Alt') {
+				if(!editMode || event.repeat) {
+					return;
+				}
 				event.preventDefault();
 				altTaps.current = altTaps.current
 					.filter((t) => now - t < DOUBLE_TAP_MS)
 					.concat(now);
 				if(altTaps.current.length >= 2) {
 					altTaps.current = [];
-					setClickthrough((prev) => !prev);
+					reloadRolesRef.current();
 				}
 			}
 		};

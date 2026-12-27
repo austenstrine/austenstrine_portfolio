@@ -1,7 +1,11 @@
+'use client';
+
 import {
-	CV_SKILL_GROUPS,
 	CV_SUMMARY_PARAGRAPHS,
+	skillTagsFromSoftwareExperience,
 } from '../../data/cv-content';
+import { skillGroupsFromPresentTags } from '../../data/experience-skills';
+import { useExperienceLive } from '../../lib/use-experience-live';
 import {
 	cvAdditionalExperienceRoles,
 	cvPrimaryExperienceRoles,
@@ -24,6 +28,10 @@ import {
 } from '../../lib/site';
 
 export function CvDocument() {
+	useExperienceLive();
+	const cvSkillGroups = skillGroupsFromPresentTags(
+		skillTagsFromSoftwareExperience(),
+	);
 	const siteHost = SITE_URL.replace(/^https?:\/\//, '');
 	const linkedInPath = SITE_LINKEDIN
 		.replace(/^https?:\/\//, '')
@@ -234,7 +242,7 @@ export function CvDocument() {
 						Skills
 					</h2>
 					<div className="cv-skills-grid">
-						{CV_SKILL_GROUPS.map((group) => (
+						{cvSkillGroups.map((group) => (
 							<div
 								className="cv-skill-group"
 								key={group.label}
