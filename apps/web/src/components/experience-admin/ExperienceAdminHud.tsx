@@ -40,6 +40,11 @@ import {
 	fetchExperienceRolesJson,
 	saveExperienceJson,
 } from '../../lib/experience-admin-api';
+import {
+	publishExperienceEditorState,
+	subscribeExperienceEditorSelect,
+	type ExperienceEditorSelection,
+} from '../../lib/experience-editor-bridge';
 
 const DOUBLE_TAP_MS = 450;
 const FOR_SLUG_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
@@ -72,15 +77,7 @@ type HighlightDraft = {
 type HomepageDraft = HomepageTailorConfig;
 type ForTargetDraft = ForTargetConfig & { key: string };
 
-type Selection =
-	| { kind: 'role'; roleId: string }
-	| { kind: 'highlight'; roleId: string; highlightId: string }
-	| { kind: 'tags'; roleId: string; highlightId?: string; detailId?: string }
-	| { kind: 'thin'; roleId: string; highlightId: string }
-	| { kind: 'rich'; roleId: string; highlightId: string }
-	| { kind: 'homepage' }
-	| { kind: 'for-target'; key: string }
-	| { kind: 'for-new' };
+type Selection = ExperienceEditorSelection;
 
 type LoginStep = 'credentials' | 'otp';
 
@@ -708,6 +705,32 @@ export function ExperienceAdminHud() {
 			return next;
 		});
 	};
+
+	useEffect(() => {
+		publishExperienceEditorState({
+			editMode,
+			selection,
+		});
+	}, [editMode, selection]);
+
+	useEffect(() => {
+		return subscribeExperienceEditorSelect((next) => {
+			setEditMode((prev) => {
+				if(!prev && !dirtyRef.current) {
+					setRoles(cloneRoles());
+					setSkillTags(cloneSkillTags());
+					setHomepage(cloneHomepage());
+					setForTargets(cloneForTargets());
+					setNewSlugDraft('');
+					setSlugError(null);
+					setSaveState(null);
+				}
+				return true;
+			});
+			setClickthrough(false);
+			setSelection(next);
+		});
+	}, []);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {

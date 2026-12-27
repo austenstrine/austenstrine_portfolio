@@ -19,6 +19,7 @@ export type PeekToggleProps = {
 export type ExperienceHighlightRowProps = {
 	highlight: ExperienceHighlight;
 	defaultOpen: boolean;
+	roleId: string;
 };
 
 export type ExperienceRoleCardProps = {

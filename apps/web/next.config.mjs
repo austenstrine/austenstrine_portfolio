@@ -1,6 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	webpack: (config, { dev }) => {
+		if(dev) {
+			config.watchOptions = {
+				...config.watchOptions,
+				ignored: [
+					'**/node_modules/**',
+					'**/.git/**',
+					'**/src/data/experience/*.json',
+				],
+			};
+		}
+		return config;
+	},
 	images: {
 		remotePatterns: [
 			{ protocol: 'https', hostname: 'cdn.local.austenstrine.dev' },

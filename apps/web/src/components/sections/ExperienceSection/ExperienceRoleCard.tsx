@@ -5,6 +5,12 @@ import {
 	highlightHasLorem,
 } from '../../../data/experience';
 import { useHomepageTailor } from '../../../lib/homepage-tailor';
+import {
+	experienceEditorSelectClass,
+	handleExperienceEditorCtrlClick,
+	selectionTouchesRole,
+	useExperienceEditorBridge,
+} from '../../../lib/experience-editor-bridge';
 import { SOFT_HERO_WASH_BG_CLASS } from '../softHeroWash';
 import { ExperienceHighlightRow } from './ExperienceHighlightRow';
 import { splitRoleDates } from './experienceSectionHelpers';
@@ -17,6 +23,8 @@ export function ExperienceRoleCard({
 	const { duration } = splitRoleDates(role.dates);
 	const { preExpandHighlightIds } = useHomepageTailor();
 	const preExpand = new Set(preExpandHighlightIds);
+	const { editMode, selection } = useExperienceEditorBridge();
+	const roleSelected = editMode && selectionTouchesRole(selection, role.id);
 
 	return (
 		<article
@@ -28,7 +36,15 @@ export function ExperienceRoleCard({
 				p-inset
 				md:p-6
 				${className}
+				${experienceEditorSelectClass(roleSelected)}
 			`}
+			data-experience-role={role.id}
+			onClick={(event) => {
+				handleExperienceEditorCtrlClick(event, {
+					kind: 'role',
+					roleId: role.id,
+				});
+			}}
 		>
 			<div
 				className="
@@ -105,6 +121,7 @@ export function ExperienceRoleCard({
 								}
 								highlight={highlight}
 								key={highlight.id}
+								roleId={role.id}
 							/>
 						))}
 					</ul>
