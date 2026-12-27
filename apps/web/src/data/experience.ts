@@ -85,6 +85,79 @@ export const cvAdditionalExperienceRoles = professionalExperience.filter(
 	(role) => role.kind === 'non-software' && role.category === 'professional',
 );
 
+let experienceDataVersion = 0;
+const experienceDataListeners = new Set<() => void>();
+
+function replaceRoleList(
+	target: ExperienceRole[],
+	next: readonly ExperienceRole[],
+) {
+	target.splice(0, target.length, ...next);
+}
+
+function rebuildDerivedExperienceLists() {
+	replaceRoleList(
+		softwareExperience,
+		professionalExperience.filter((role) => role.kind === 'software'),
+	);
+	replaceRoleList(
+		otherRecentExperience,
+		professionalExperience.filter((role) => role.kind === 'non-software'),
+	);
+	replaceRoleList(
+		workExperienceRoles,
+		professionalExperience.filter((role) => role.category === 'professional'),
+	);
+	replaceRoleList(
+		educationExperienceRoles,
+		professionalExperience.filter((role) => role.category === 'education'),
+	);
+	replaceRoleList(
+		extracurricularExperienceRoles,
+		professionalExperience.filter(
+			(role) => role.category === 'extracurricular',
+		),
+	);
+	replaceRoleList(
+		cvPrimaryExperienceRoles,
+		professionalExperience.filter(
+			(role) => role.kind === 'software' && role.category === 'professional',
+		),
+	);
+	replaceRoleList(
+		cvAdditionalExperienceRoles,
+		professionalExperience.filter(
+			(role) => (
+				role.kind === 'non-software' && role.category === 'professional'
+			),
+		),
+	);
+}
+
+/** Replace in-memory roles from a fresh `roles.json` read. Does not write disk. */
+export function applyExperienceRoles(roles: readonly ExperienceRole[]) {
+	replaceRoleList(
+		professionalExperience,
+		normalizeRolesLeafTags(roles as ExperienceRole[]),
+	);
+	rebuildDerivedExperienceLists();
+	experienceDataVersion += 1;
+	for(const listener of experienceDataListeners) {
+		listener();
+	}
+}
+
+export function subscribeExperienceData(listener: () => void) {
+	experienceDataListeners.add(listener);
+	return () => {
+		experienceDataListeners.delete(listener);
+	};
+}
+
+export function getExperienceDataVersion() {
+	return experienceDataVersion;
+}
+
 export {
 	filterPreExpandWithoutLorem,
 	highlightDetailTexts,

@@ -3,13 +3,21 @@ import {
 	type ExperienceKind,
 } from '../../../data/experience';
 
-export const SOFTWARE_COUNT = professionalExperience.filter(
-	(role) => role.kind === 'software',
-).length;
-export const NON_SOFTWARE_COUNT = professionalExperience.filter(
-	(role) => role.kind === 'non-software',
-).length;
-export const ROLE_COUNT = professionalExperience.length;
+export function softwareRoleCount() {
+	return professionalExperience.filter(
+		(role) => role.kind === 'software',
+	).length;
+}
+
+export function nonSoftwareRoleCount() {
+	return professionalExperience.filter(
+		(role) => role.kind === 'non-software',
+	).length;
+}
+
+export function experienceRoleCount() {
+	return professionalExperience.length;
+}
 export const PIN_MS = 360;
 /** Match CatalogHeader / SellerPageActionPane scroll chrome. */
 export const STICKY_SCROLL_DELTA = 8;

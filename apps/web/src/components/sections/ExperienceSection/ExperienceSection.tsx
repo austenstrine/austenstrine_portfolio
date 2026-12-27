@@ -8,6 +8,7 @@ import {
 	type ExperienceKind,
 	type ExperienceRole,
 } from '../../../data/experience';
+import { useExperienceLive } from '../../../lib/use-experience-live';
 import { ExperiencePrintSheet } from '../ExperiencePrintSheet';
 import { ExperienceFilterBar } from './ExperienceFilterBar';
 import { ExperienceSectionHeader } from './ExperienceSectionHeader';
@@ -18,6 +19,7 @@ import { useExperienceStickyDock } from './useExperienceStickyDock';
 import type { ExperienceTimelineBlock } from './proptype';
 
 export function ExperienceSection() {
+	useExperienceLive();
 	const [selectedKinds, setSelectedKinds] = useState<ExperienceKind[]>([
 		'software',
 	]);

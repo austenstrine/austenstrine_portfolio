@@ -7,9 +7,11 @@ import {
 	type ExperienceRole,
 } from '../../data/experience';
 import {
-	CV_SKILL_GROUPS,
 	CV_SUMMARY_PARAGRAPHS,
+	skillTagsFromSoftwareExperience,
 } from '../../data/cv-content';
+import { skillGroupsFromPresentTags } from '../../data/experience-skills';
+import { useExperienceLive } from '../../lib/use-experience-live';
 import { printWithDocumentTitle } from '../../lib/print-document';
 import {
 	SITE_EMAIL,
@@ -65,8 +67,12 @@ export function ExperiencePrintSheet({
 }: {
 	roles: ExperienceRole[];
 }) {
+	useExperienceLive();
 	const [mounted, setMounted] = useState(false);
 	const siteHost = SITE_URL.replace(/^https?:\/\//, '');
+	const cvSkillGroups = skillGroupsFromPresentTags(
+		skillTagsFromSoftwareExperience(),
+	);
 	const workRoles = roles.filter((role) => role.category !== 'education');
 	const educationRoles = roles.filter((role) => role.category === 'education');
 	const closingHasEducation = educationRoles.length > 0;
@@ -157,7 +163,7 @@ export function ExperiencePrintSheet({
 						Skills
 					</h2>
 					<div className="experience-print-skills">
-						{CV_SKILL_GROUPS.map((group) => (
+						{cvSkillGroups.map((group) => (
 							<div
 								className="experience-print-skill-group"
 								key={group.label}

@@ -2,10 +2,11 @@
 
 import { printSelectedExperience } from '../ExperiencePrintSheet';
 import {
-	NON_SOFTWARE_COUNT,
-	ROLE_COUNT,
-	SOFTWARE_COUNT,
+	experienceRoleCount,
+	nonSoftwareRoleCount,
+	softwareRoleCount,
 } from './experienceSectionHelpers';
+import { useExperienceLive } from '../../../lib/use-experience-live';
 import { FacetCheck } from './FacetCheck';
 import { SaveSelectedPdfButton } from './SaveSelectedPdfButton';
 import type { ExperienceFilterBarProps } from './proptype';
@@ -21,6 +22,10 @@ export function ExperienceFilterBar({
 	slotRef,
 	stickyRef,
 }: ExperienceFilterBarProps) {
+	useExperienceLive();
+	const softwareCount = softwareRoleCount();
+	const nonSoftwareCount = nonSoftwareRoleCount();
+	const roleCount = experienceRoleCount();
 	return (
 		<>
 			<div
@@ -82,13 +87,13 @@ export function ExperienceFilterBar({
 							>
 								<FacetCheck
 									checked={selectedKinds.includes('software')}
-									count={SOFTWARE_COUNT}
+									count={softwareCount}
 									label="Software"
 									onChange={() => onToggleKind('software')}
 								/>
 								<FacetCheck
 									checked={selectedKinds.includes('non-software')}
-									count={NON_SOFTWARE_COUNT}
+									count={nonSoftwareCount}
 									label="Non-software"
 									onChange={() => onToggleKind('non-software')}
 								/>
@@ -103,7 +108,7 @@ export function ExperienceFilterBar({
 									text-slate-600
 								"
 							>
-								{`${selectedForPrintCount} of ${ROLE_COUNT} selected for print`}
+								{`${selectedForPrintCount} of ${roleCount} selected for print`}
 							</p>
 						)}
 					<div
@@ -152,13 +157,13 @@ export function ExperienceFilterBar({
 					>
 						<FacetCheck
 							checked={selectedKinds.includes('software')}
-							count={SOFTWARE_COUNT}
+							count={softwareCount}
 							label="Software"
 							onChange={() => onToggleKind('software')}
 						/>
 						<FacetCheck
 							checked={selectedKinds.includes('non-software')}
-							count={NON_SOFTWARE_COUNT}
+							count={nonSoftwareCount}
 							label="Non-software"
 							onChange={() => onToggleKind('non-software')}
 						/>
@@ -177,7 +182,7 @@ export function ExperienceFilterBar({
 								text-slate-600
 							"
 						>
-							{`${selectedForPrintCount} of ${ROLE_COUNT} selected for print`}
+							{`${selectedForPrintCount} of ${roleCount} selected for print`}
 						</p>
 						<SaveSelectedPdfButton
 							disabled={!canPrintSelected}
