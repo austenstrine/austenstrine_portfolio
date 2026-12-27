@@ -1,33 +1,69 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CaretDownIcon } from '../../icons/CaretDownIcon';
 import {
 	highlightDetailTexts,
 	highlightHasExpandableDetail,
 	isLoremIpsum,
 } from '../../../data/experience';
+import {
+	experienceEditorSelectClass,
+	handleExperienceEditorCtrlClick,
+	selectionExpandsDetail,
+	selectionTouchesHighlight,
+	useExperienceEditorBridge,
+} from '../../../lib/experience-editor-bridge';
 import type { ExperienceHighlightRowProps } from './proptype';
 
 export function ExperienceHighlightRow({
 	highlight,
 	defaultOpen,
+	roleId,
 }: ExperienceHighlightRowProps) {
 	const canExpand = highlightHasExpandableDetail(highlight);
 	const [open, setOpen] = useState(defaultOpen && canExpand);
 	const detailText = highlightDetailTexts(highlight).join(' ');
 	const panelId = `${highlight.id}-detail`;
+	const { editMode, selection } = useExperienceEditorBridge();
+	const highlightSelected = editMode
+		&& selectionTouchesHighlight(selection, roleId, highlight.id);
+	const summarySelected = highlightSelected
+		&& selection?.kind !== 'rich';
+	const detailSelected = highlightSelected
+		&& (
+			selection?.kind === 'rich'
+			|| selection?.kind === 'tags'
+		);
+	const expandForEditor = editMode
+		&& selectionExpandsDetail(selection, roleId, highlight.id);
+
+	useEffect(() => {
+		if(expandForEditor && canExpand) {
+			setOpen(true);
+		}
+	}, [expandForEditor, canExpand]);
 
 	if(!canExpand) {
 		return (
 			<li className="list-none">
 				<p
-					className="
+					data-experience-highlight={highlight.id}
+					className={`
 						min-w-0
+						rounded-sm
 						text-sm
 						leading-relaxed
 						text-asgreen-dark
-					"
+						${experienceEditorSelectClass(Boolean(summarySelected))}
+					`}
+					onClick={(event) => {
+						handleExperienceEditorCtrlClick(event, {
+							kind: 'thin',
+							roleId,
+							highlightId: highlight.id,
+						});
+					}}
 				>
 					{highlight.summary}
 				</p>
@@ -70,17 +106,36 @@ export function ExperienceHighlightRow({
 							`
 					)}
 					id={panelId}
-					onClick={() => setOpen((prev) => !prev)}
+					onClick={(event) => {
+						if(handleExperienceEditorCtrlClick(event, {
+							kind: open && detailSelected ? 'rich' : 'thin',
+							roleId,
+							highlightId: highlight.id,
+						})) {
+							return;
+						}
+						setOpen((prev) => !prev);
+					}}
 					type="button"
 				>
 					<span
-						className={
-							open
+						data-experience-highlight={highlight.id}
+						className={`
+							rounded-sm
+							${open
 								? 'font-bold'
-								: undefined
-						}
+								: ''}
+							${experienceEditorSelectClass(Boolean(summarySelected))}
+						`}
 						style={{
 							letterSpacing: open ? undefined : '0.02323em',
+						}}
+						onClick={(event) => {
+							handleExperienceEditorCtrlClick(event, {
+								kind: 'thin',
+								roleId,
+								highlightId: highlight.id,
+							});
 						}}
 					>
 						{highlight.summary}
@@ -90,19 +145,30 @@ export function ExperienceHighlightRow({
 						? (
 							<>
 								{' '}
-								{isLoremIpsum(detailText)
-									? (
-										<span
-											className="
+								<span
+									data-experience-detail={highlight.id}
+									className={`
+										rounded-sm
+										${isLoremIpsum(detailText)
+											?
+												`
 												font-mono
 												text-xs
 												text-ink/50
-											"
-										>
-											{detailText}
-										</span>
-									)
-									: detailText}
+											`
+											: ''}
+										${experienceEditorSelectClass(Boolean(detailSelected))}
+									`}
+									onClick={(event) => {
+										handleExperienceEditorCtrlClick(event, {
+											kind: 'rich',
+											roleId,
+											highlightId: highlight.id,
+										});
+									}}
+								>
+									{detailText}
+								</span>
 							</>
 						)
 						: null}
@@ -126,7 +192,16 @@ export function ExperienceHighlightRow({
 						hover:border-sky
 						hover:text-sky
 					"
-					onClick={() => setOpen((prev) => !prev)}
+					onClick={(event) => {
+						if(handleExperienceEditorCtrlClick(event, {
+							kind: 'rich',
+							roleId,
+							highlightId: highlight.id,
+						})) {
+							return;
+						}
+						setOpen((prev) => !prev);
+					}}
 					type="button"
 				>
 					<span className="sr-only">

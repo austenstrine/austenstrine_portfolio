@@ -4,10 +4,17 @@ import { CdnImg } from '../CdnImg';
 import { NavigatePersistentArrow } from '../catalog/NavigatePersistentArrow';
 import { PILL_CTA_BASE_CLASS } from '../catalog/pillCta';
 import { useHomepageTailor } from '../../lib/homepage-tailor';
+import {
+	experienceEditorSelectClass,
+	handleExperienceEditorCtrlClick,
+	useExperienceEditorBridge,
+} from '../../lib/experience-editor-bridge';
 import { SITE_LOCATION_TAG } from '../../lib/site';
 
 export function HeroSection() {
 	const { headline, blurb } = useHomepageTailor();
+	const { editMode, selection } = useExperienceEditorBridge();
+	const homepageSelected = editMode && selection?.kind === 'homepage';
 
 	return (
 		<section
@@ -86,22 +93,32 @@ export function HeroSection() {
 						Austen Strine
 					</h1>
 					<p
-						className="
+						className={`
 							mt-4
 							max-w-2xl
+							rounded-sm
 							text-lg
 							text-slate-100
-						"
+							${experienceEditorSelectClass(homepageSelected)}
+						`}
+						onClick={(event) => {
+							handleExperienceEditorCtrlClick(event, { kind: 'homepage' });
+						}}
 					>
 						{headline}
 					</p>
 					<p
-						className="
+						className={`
 							mt-4
 							max-w-2xl
+							rounded-sm
 							text-base
 							text-slate-100
-						"
+							${experienceEditorSelectClass(homepageSelected)}
+						`}
+						onClick={(event) => {
+							handleExperienceEditorCtrlClick(event, { kind: 'homepage' });
+						}}
 					>
 						{blurb}
 					</p>
