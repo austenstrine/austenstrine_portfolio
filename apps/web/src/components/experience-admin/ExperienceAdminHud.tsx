@@ -757,14 +757,33 @@ export function ExperienceAdminHud() {
 					return;
 				}
 				event.preventDefault();
+				if(event.shiftKey || event.getModifierState('Shift')) {
+					return;
+				}
 				altTaps.current = altTaps.current
 					.filter((t) => now - t < DOUBLE_TAP_MS)
 					.concat(now);
 				if(altTaps.current.length >= 2) {
 					altTaps.current = [];
 					setClickthrough((prev) => !prev);
-					reloadRolesRef.current();
 				}
+				return;
+			}
+			const altHeld = event.altKey || event.getModifierState('Alt');
+			const shiftHeld = event.shiftKey || event.getModifierState('Shift');
+			if(
+				controlHeld
+				&& altHeld
+				&& shiftHeld
+				&& event.code === 'KeyR'
+			) {
+				event.preventDefault();
+				event.stopPropagation();
+				if(event.repeat) {
+					return;
+				}
+				altTaps.current = [];
+				reloadRolesRef.current();
 				return;
 			}
 			if(!controlHeld) {
