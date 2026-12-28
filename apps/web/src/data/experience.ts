@@ -52,41 +52,105 @@ export type ExperienceRole = {
 	highlights: readonly ExperienceHighlight[];
 };
 
+type ExperienceLists = {
+	professionalExperience: ExperienceRole[];
+	softwareExperience: ExperienceRole[];
+	otherRecentExperience: ExperienceRole[];
+	workExperienceRoles: ExperienceRole[];
+	educationExperienceRoles: ExperienceRole[];
+	extracurricularExperienceRoles: ExperienceRole[];
+	cvPrimaryExperienceRoles: ExperienceRole[];
+	cvAdditionalExperienceRoles: ExperienceRole[];
+};
+
+type ExperienceDataStore = {
+	lists: ExperienceLists;
+	version: number;
+	listeners: Set<() => void>;
+};
+
+function makeExperienceLists(roles: ExperienceRole[]): ExperienceLists {
+	const professionalExperience = roles;
+	return {
+		professionalExperience,
+		softwareExperience: professionalExperience.filter(
+			(role) => role.kind === 'software',
+		),
+		otherRecentExperience: professionalExperience.filter(
+			(role) => role.kind === 'non-software',
+		),
+		workExperienceRoles: professionalExperience.filter(
+			(role) => role.category === 'professional',
+		),
+		educationExperienceRoles: professionalExperience.filter(
+			(role) => role.category === 'education',
+		),
+		extracurricularExperienceRoles: professionalExperience.filter(
+			(role) => role.category === 'extracurricular',
+		),
+		cvPrimaryExperienceRoles: professionalExperience.filter(
+			(role) => (
+				role.kind === 'software' && role.category === 'professional'
+			),
+		),
+		cvAdditionalExperienceRoles: professionalExperience.filter(
+			(role) => (
+				role.kind === 'non-software' && role.category === 'professional'
+			),
+		),
+	};
+}
+
+const MODULE_LISTS = makeExperienceLists(
+	normalizeRolesLeafTags(rolesJson as ExperienceRole[]),
+);
+
+const MODULE_STORE: ExperienceDataStore = {
+	lists: MODULE_LISTS,
+	version: 0,
+	listeners: new Set(),
+};
+
+/**
+ * Layout HUD and page widgets can load this module twice. Share one
+ * client store so JSON reload updates the same arrays the page reads.
+ */
+function experienceDataStore(): ExperienceDataStore {
+	if(typeof window === 'undefined') {
+		return MODULE_STORE;
+	}
+	const host = window as Window & {
+		__experienceData?: ExperienceDataStore;
+	};
+	if(!host.__experienceData) {
+		host.__experienceData = MODULE_STORE;
+	}
+	return host.__experienceData;
+}
+
+const experienceLists = experienceDataStore().lists;
+
 export const professionalExperience: ExperienceRole[] =
-	normalizeRolesLeafTags(rolesJson as ExperienceRole[]);
+	experienceLists.professionalExperience;
 
-export const softwareExperience = professionalExperience.filter(
-	(role) => role.kind === 'software',
-);
+export const softwareExperience = experienceLists.softwareExperience;
 
-export const otherRecentExperience = professionalExperience.filter(
-	(role) => role.kind === 'non-software',
-);
+export const otherRecentExperience = experienceLists.otherRecentExperience;
 
-export const workExperienceRoles = professionalExperience.filter(
-	(role) => role.category === 'professional',
-);
+export const workExperienceRoles = experienceLists.workExperienceRoles;
 
-export const educationExperienceRoles = professionalExperience.filter(
-	(role) => role.category === 'education',
-);
+export const educationExperienceRoles = experienceLists.educationExperienceRoles;
 
-export const extracurricularExperienceRoles = professionalExperience.filter(
-	(role) => role.category === 'extracurricular',
-);
+export const extracurricularExperienceRoles =
+	experienceLists.extracurricularExperienceRoles;
 
 /** `/cv` primary Experience section — software professional roles only. */
-export const cvPrimaryExperienceRoles = professionalExperience.filter(
-	(role) => role.kind === 'software' && role.category === 'professional',
-);
+export const cvPrimaryExperienceRoles =
+	experienceLists.cvPrimaryExperienceRoles;
 
 /** `/cv` Additional Experience table — non-software professional roles. */
-export const cvAdditionalExperienceRoles = professionalExperience.filter(
-	(role) => role.kind === 'non-software' && role.category === 'professional',
-);
-
-let experienceDataVersion = 0;
-const experienceDataListeners = new Set<() => void>();
+export const cvAdditionalExperienceRoles =
+	experienceLists.cvAdditionalExperienceRoles;
 
 function replaceRoleList(
 	target: ExperienceRole[],
@@ -95,38 +159,46 @@ function replaceRoleList(
 	target.splice(0, target.length, ...next);
 }
 
-function rebuildDerivedExperienceLists() {
+function rebuildDerivedExperienceLists(lists: ExperienceLists) {
 	replaceRoleList(
-		softwareExperience,
-		professionalExperience.filter((role) => role.kind === 'software'),
+		lists.softwareExperience,
+		lists.professionalExperience.filter((role) => role.kind === 'software'),
 	);
 	replaceRoleList(
-		otherRecentExperience,
-		professionalExperience.filter((role) => role.kind === 'non-software'),
+		lists.otherRecentExperience,
+		lists.professionalExperience.filter(
+			(role) => role.kind === 'non-software',
+		),
 	);
 	replaceRoleList(
-		workExperienceRoles,
-		professionalExperience.filter((role) => role.category === 'professional'),
+		lists.workExperienceRoles,
+		lists.professionalExperience.filter(
+			(role) => role.category === 'professional',
+		),
 	);
 	replaceRoleList(
-		educationExperienceRoles,
-		professionalExperience.filter((role) => role.category === 'education'),
+		lists.educationExperienceRoles,
+		lists.professionalExperience.filter(
+			(role) => role.category === 'education',
+		),
 	);
 	replaceRoleList(
-		extracurricularExperienceRoles,
-		professionalExperience.filter(
+		lists.extracurricularExperienceRoles,
+		lists.professionalExperience.filter(
 			(role) => role.category === 'extracurricular',
 		),
 	);
 	replaceRoleList(
-		cvPrimaryExperienceRoles,
-		professionalExperience.filter(
-			(role) => role.kind === 'software' && role.category === 'professional',
+		lists.cvPrimaryExperienceRoles,
+		lists.professionalExperience.filter(
+			(role) => (
+				role.kind === 'software' && role.category === 'professional'
+			),
 		),
 	);
 	replaceRoleList(
-		cvAdditionalExperienceRoles,
-		professionalExperience.filter(
+		lists.cvAdditionalExperienceRoles,
+		lists.professionalExperience.filter(
 			(role) => (
 				role.kind === 'non-software' && role.category === 'professional'
 			),
@@ -136,26 +208,28 @@ function rebuildDerivedExperienceLists() {
 
 /** Replace in-memory roles from a fresh `roles.json` read. Does not write disk. */
 export function applyExperienceRoles(roles: readonly ExperienceRole[]) {
+	const store = experienceDataStore();
 	replaceRoleList(
-		professionalExperience,
+		store.lists.professionalExperience,
 		normalizeRolesLeafTags(roles as ExperienceRole[]),
 	);
-	rebuildDerivedExperienceLists();
-	experienceDataVersion += 1;
-	for(const listener of experienceDataListeners) {
+	rebuildDerivedExperienceLists(store.lists);
+	store.version += 1;
+	for(const listener of store.listeners) {
 		listener();
 	}
 }
 
 export function subscribeExperienceData(listener: () => void) {
-	experienceDataListeners.add(listener);
+	const store = experienceDataStore();
+	store.listeners.add(listener);
 	return () => {
-		experienceDataListeners.delete(listener);
+		store.listeners.delete(listener);
 	};
 }
 
 export function getExperienceDataVersion() {
-	return experienceDataVersion;
+	return experienceDataStore().version;
 }
 
 export {
