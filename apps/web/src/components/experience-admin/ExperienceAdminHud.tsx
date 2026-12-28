@@ -744,10 +744,32 @@ export function ExperienceAdminHud() {
 				ctrlHeld.current = true;
 				return;
 			}
-			if(!ctrlHeld.current) {
+			const controlHeld = ctrlHeld.current
+				|| event.ctrlKey
+				|| event.getModifierState('Control');
+			const now = Date.now();
+			const altChord =
+				event.key === 'Alt'
+				|| event.code === 'AltLeft'
+				|| event.code === 'AltRight';
+			if(altChord) {
+				if(!controlHeld || event.repeat) {
+					return;
+				}
+				event.preventDefault();
+				altTaps.current = altTaps.current
+					.filter((t) => now - t < DOUBLE_TAP_MS)
+					.concat(now);
+				if(altTaps.current.length >= 2) {
+					altTaps.current = [];
+					setClickthrough((prev) => !prev);
+					reloadRolesRef.current();
+				}
 				return;
 			}
-			const now = Date.now();
+			if(!controlHeld) {
+				return;
+			}
 			const openChord =
 				event.code === 'Backquote'
 				|| event.key === '`'
@@ -761,20 +783,6 @@ export function ExperienceAdminHud() {
 				if(bucket.current.length >= 2) {
 					bucket.current = [];
 					openOrToggleEdit();
-				}
-				return;
-			}
-			if(event.key === 'Alt') {
-				if(!editMode || event.repeat) {
-					return;
-				}
-				event.preventDefault();
-				altTaps.current = altTaps.current
-					.filter((t) => now - t < DOUBLE_TAP_MS)
-					.concat(now);
-				if(altTaps.current.length >= 2) {
-					altTaps.current = [];
-					reloadRolesRef.current();
 				}
 			}
 		};
