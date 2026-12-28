@@ -2,6 +2,7 @@
 
 import { useState, type ImgHTMLAttributes } from 'react';
 import { CDN_BASE_URL, cdnUrl, type CdnImageOptions } from '../lib/cdn';
+import { useCdnBase } from './CdnBaseProvider';
 
 type CdnImgProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
 	src: string;
@@ -10,7 +11,8 @@ type CdnImgProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
 
 export function CdnImg({ src, cdn, onError, ...props }: CdnImgProps) {
 	const [failed, setFailed] = useState(false);
-	const resolved = !failed && CDN_BASE_URL ? cdnUrl(src, cdn) : src;
+	const cdnBase = useCdnBase() ?? CDN_BASE_URL;
+	const resolved = !failed && cdnBase ? cdnUrl(src, cdn, cdnBase) : src;
 
 	return (
 		<img

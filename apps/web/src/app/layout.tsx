@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import { BackendDownBanner } from '../components/BackendDownBanner';
+import { CdnBaseProvider } from '../components/CdnBaseProvider';
 import { ExperienceAdminHud } from '../components/experience-admin/ExperienceAdminHud';
 import { JsonLd } from '../components/JsonLd';
+import { CDN_BASE_URL, cdnBaseForRequest } from '../lib/cdn';
 import {
 	SITE_DESCRIPTION,
 	SITE_NAME,
@@ -91,16 +94,27 @@ export default function RootLayout({
 }: Readonly<{
 	children: ReactNode;
 }>) {
+	const headerStore = headers();
+	const cdnBase = cdnBaseForRequest(
+		headerStore.get('x-forwarded-host')
+			?? headerStore.get('host')
+			?? '',
+		headerStore.get('x-forwarded-proto') ?? 'http',
+		CDN_BASE_URL,
+	);
+
 	return (
 		<html lang="en">
 			<body>
-				<JsonLd
-					id="person-jsonld"
-					data={personJsonLd}
-				/>
-				<BackendDownBanner />
-				{children}
-				<ExperienceAdminHud />
+				<CdnBaseProvider base={cdnBase}>
+					<JsonLd
+						id="person-jsonld"
+						data={personJsonLd}
+					/>
+					<BackendDownBanner />
+					{children}
+					<ExperienceAdminHud />
+				</CdnBaseProvider>
 			</body>
 		</html>
 	);
