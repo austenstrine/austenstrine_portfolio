@@ -24,6 +24,16 @@ function isLocalHostname(hostname: string) {
 		|| hostname.startsWith('local.');
 }
 
+function apiPathFromBase(base: string) {
+	try {
+		const url = new URL(base);
+		return trimSlash(url.pathname) || '/api';
+	}
+	catch {
+		return '/api';
+	}
+}
+
 function internalApiBaseUrl() {
 	if(process.env.API_INTERNAL_BASE_URL) {
 		return trimSlash(process.env.API_INTERNAL_BASE_URL);
@@ -43,24 +53,36 @@ function internalApiBaseUrl() {
 }
 
 /**
- * When the page is plain HTTP on a local host, Chromium cannot call the local
- * HTTPS API base (net::ERR_FAILED). Prefer loopback HTTP for fetches only —
- * OAuth / absolute links still use PUBLIC_API_BASE_URL.
+ * Browser fetch base. Local HTTPS pages call `/api` on the page origin so
+ * `https://127.0.0.1` does not cross-origin to `https://local.austenstrine.dev`.
+ * Plain HTTP local pages still use loopback HTTP. Chromium cannot call the
+ * local HTTPS API from an HTTP page (net::ERR_FAILED). Production hosts keep
+ * NEXT_PUBLIC_API_BASE_URL (live web and API already share an origin via the
+ * proxy). OAuth / absolute links still use PUBLIC_API_BASE_URL.
  */
-function browserFetchApiBaseUrl() {
-	const configured = publicApiBaseUrl();
-	if(typeof window === 'undefined') {
+export function browserFetchApiBaseUrl(
+	location: Pick<Location, 'protocol' | 'hostname' | 'origin'> | null = typeof window === 'undefined'
+		? null
+		: window.location,
+	configured = publicApiBaseUrl(),
+) {
+	if(!location) {
 		return configured;
 	}
-	const { protocol, hostname } = window.location;
-	if(protocol !== 'http:' || !isLocalHostname(hostname)) {
+	const { protocol, hostname, origin } = location;
+	if(!isLocalHostname(hostname)) {
+		return configured;
+	}
+	if(protocol === 'https:') {
+		return `${origin}${apiPathFromBase(configured)}`;
+	}
+	if(protocol !== 'http:') {
 		return configured;
 	}
 	try {
 		const url = new URL(configured);
 		if(url.protocol === 'https:' && isLocalHostname(url.hostname)) {
-			const path = trimSlash(url.pathname) || '/api';
-			return `http://127.0.0.1:4000${path}`;
+			return `http://127.0.0.1:4000${apiPathFromBase(configured)}`;
 		}
 	}
 	catch {
@@ -74,8 +96,8 @@ export const PUBLIC_API_BASE_URL = publicApiBaseUrl();
 
 /**
  * Fetch origin. Next SSR cannot verify the local nginx TLS cert, so the server
- * talks to the API over HTTP on loopback. The browser uses the public URL on
- * HTTPS pages, and loopback HTTP when the page itself is HTTP localhost.
+ * talks to the API over HTTP on loopback. The browser uses the page origin on
+ * local HTTPS, loopback HTTP on HTTP localhost, and the public URL otherwise.
  */
 export const API_BASE_URL = typeof window === 'undefined'
 	? internalApiBaseUrl()
